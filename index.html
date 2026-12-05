@@ -1,4395 +1,1843 @@
+
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta charset="UTF-8">
+<meta name="theme-color" content="#eae7db">
+<meta name="description" content="Zaku provides academic support, physics project development, professional CV creation, typing tests and student research services.">
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+<title>Zaku | Academic & Student Services</title>
+<link rel="icon" href="m.png">
 
-<link rel="icon" type="image/x-icon" href="IMG_20250912_104016_293.webp">
-
-    <meta
-        name="description"
-        content="Zaku — affordable fashion, watches, perfumes, jerseys and lifestyle essentials."
-    >
-
-    <meta
-        name="theme-color"
-        content="#080808"
-    >
-
-    <title>ZAKU — Style Within Reach</title>
-
-    <link rel="icon" href="b.png">
-
-
-    <!-- ==========================================
-         GOOGLE FONTS
-    ========================================== -->
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-
-    <link
-        rel="preconnect"
-        href="https://fonts.gstatic.com"
-        crossorigin
-    >
-
-    <link
-        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
-        rel="stylesheet"
-    >
-
-
-    <!-- ==========================================
-         FONT AWESOME
-    ========================================== -->
-
-    <link
-        rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
-    >
-
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
 
-/* =========================================================
-   ZAKU
-   BLACK × GOLD × WHITE
-========================================================= */
+/* =====================================
+   1. ROOT & GENERAL STYLING
+===================================== */
 
 :root {
-
-    --black: #070707;
-    --black-2: #0d0d0d;
-    --dark: #111111;
-    --dark-2: #181818;
-
+    --cream: #f5f3eb;
+    --cream-light: #f5f3eb;
     --white: #ffffff;
-    --off-white: #f6f5f1;
-
-    --gold: #d4af37;
-    --gold-light: #e6c65c;
-    --gold-dark: #a98716;
-
-    --text: #151515;
-    --muted: #777777;
-
-    --line: #e5e3de;
-
-    --success: #20a862;
-    --danger: #e14d4d;
+    --green: #2f5d50;
+    --green-dark: #203f36;
+    --green-light: #e3ece6;
+    --orange: #f4a261;
+    --orange-light: #fff0e2;
+    --dark: #252b28;
+    --text: #535b56;
+    --muted: #777f79;
+    --border: rgba(47, 93, 80, .14);
 
     --container: 1200px;
-
     --radius: 18px;
-
-    --transition: .3s ease;
-
+    --shadow: 0 15px 45px rgba(35, 55, 44, .09);
 }
-
-
-/* =========================================================
-   RESET
-========================================================= */
 
 * {
-
     margin: 0;
-
     padding: 0;
-
     box-sizing: border-box;
-
 }
-
 
 html {
-
     scroll-behavior: smooth;
-
+    scroll-padding-top: 95px;
 }
-
 
 body {
-
-    font-family:
-        "DM Sans",
-        sans-serif;
-
-    color:
-        var(--text);
-
-    background:
-        var(--white);
-
-    line-height:
-        1.6;
-
+    background: var(--cream);
+    color: var(--dark);
+    font-family: 'DM Sans', Arial, sans-serif;
+    line-height: 1.7;
+    overflow-x: hidden;
 }
 
-
-body.no-scroll {
-
+body.menu-open {
     overflow: hidden;
-
 }
-
-
-img {
-
-    display: block;
-
-    width: 100%;
-
-}
-
 
 a {
-
-    color: inherit;
-
     text-decoration: none;
-
+    color: inherit;
 }
 
-
-button,
-input,
-select,
-textarea {
-
-    font: inherit;
-
+img {
+    display: block;
+    max-width: 100%;
 }
-
 
 button {
-
-    cursor: pointer;
-
+    font: inherit;
 }
 
+ul {
+    list-style: none;
+}
 
 .container {
-
-    width:
-        min(
-            var(--container),
-            calc(100% - 50px)
-        );
-
-    margin-inline:
-        auto;
-
+    width: min(90%, var(--container));
+    margin: auto;
 }
 
-
-/* =========================================================
-   HEADER
-========================================================= */
-
-.header {
-
-    position:
-        sticky;
-
-    top:
-        0;
-
-    z-index:
-        1000;
-
-    height:
-        76px;
-
-    display:
-        flex;
-
-    align-items:
-        center;
-
-    background:
-        rgba(255,255,255,.94);
-
-    backdrop-filter:
-        blur(15px);
-
-    border-bottom:
-        1px solid var(--line);
-
+h1, h2, h3, h4 {
+    font-family: 'Manrope', sans-serif;
+    line-height: 1.25;
 }
 
+section {
+    padding: 95px 0;
+}
+
+.section-label {
+    display: inline-block;
+    color: var(--green);
+    font-size: .78rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.accent {
+    color: var(--green);
+}
+
+/* =====================================
+   2. PRELOADER
+===================================== */
+
+.preloader {
+    position: fixed;
+    inset: 0;
+    background: var(--cream);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    transition: opacity .7s ease, visibility .7s ease;
+}
+
+.preloader.hide {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.preloader-text {
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(1.8rem, 6vw, 2.5rem);
+    font-weight: 800;
+    letter-spacing: 4px;
+    color: #FFD700;
+}
+
+.cursor {
+    display: inline-block;
+    margin-left: 5px;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0%, 50%, 100% { opacity: 1; }
+    25%, 75% { opacity: 0; }
+}
+
+/* =====================================
+   3. NAVIGATION
+===================================== */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(234, 231, 219, .94);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    transition: box-shadow .3s ease;
+}
 
 .nav {
-
-    display:
-        flex;
-
-    align-items:
-        center;
-
-    justify-content:
-        space-between;
-
+    min-height: 82px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
 }
-
 
 .logo {
-
-    font-family:
-        "Space Grotesk",
-        sans-serif;
-
-    font-size:
-        25px;
-
-    font-weight:
-        700;
-
-    letter-spacing:
-        -.07em;
-
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
 }
 
-
-.logo span {
-
-    color:
-        var(--gold);
-
+.logo img {
+    width: 105px;
+    height: auto;
+    object-fit: contain;
+    transition: transform .3s ease;
 }
 
+.logo img:hover {
+    transform: scale(1.04);
+}
 
 .nav-links {
-
-    display:
-        flex;
-
-    gap:
-        34px;
-
+    display: flex;
+    align-items: center;
+    gap: 30px;
 }
-
 
 .nav-links a {
-
-    position:
-        relative;
-
-    color:
-        #6d6d6d;
-
-    font-size:
-        13px;
-
-    font-weight:
-        600;
-
-    transition:
-        var(--transition);
-
+    font-size: .91rem;
+    font-weight: 600;
+    color: var(--dark);
+    transition: color .3s ease;
 }
 
-
-.nav-links a:hover,
-.nav-links a.active {
-
-    color:
-        var(--text);
-
+.nav-links a:hover {
+    color: var(--green);
 }
 
-
-.nav-links a.active::after {
-
-    content: "";
-
-    position:
-        absolute;
-
-    left:
-        0;
-
-    bottom:
-        -28px;
-
-    width:
-        100%;
-
-    height:
-        2px;
-
-    background:
-        var(--gold);
-
+.nav-links .nav-cta {
+    background: var(--green);
+    color: white;
+    padding: 11px 20px;
+    border-radius: 7px;
+    transition: .3s ease;
 }
 
-
-.nav-actions {
-
-    display:
-        flex;
-
-    align-items:
-        center;
-
-    gap:
-        8px;
-
+.nav-links .nav-cta:hover {
+    background: var(--green-dark);
+    color: white;
+    transform: translateY(-2px);
 }
 
-
-.icon-button,
-.menu-button {
-
-    position:
-        relative;
-
-    width:
-        40px;
-
-    height:
-        40px;
-
-    border:
-        0;
-
-    background:
-        transparent;
-
-    color:
-        var(--text);
-
+.menu-btn {
+    display: none;
+    width: 43px;
+    height: 43px;
+    border: 1px solid var(--border);
+    background: var(--cream-light);
+    color: var(--green);
+    border-radius: 8px;
+    font-size: 1.4rem;
+    cursor: pointer;
 }
 
-
-.icon-button:hover {
-
-    background:
-        var(--off-white);
-
-    border-radius:
-        50%;
-
-}
-
-
-#cartCount {
-
-    position:
-        absolute;
-
-    top:
-        1px;
-
-    right:
-        0;
-
-    width:
-        17px;
-
-    height:
-        17px;
-
-    display:
-        grid;
-
-    place-items:
-        center;
-
-    border-radius:
-        50%;
-
-    background:
-        var(--gold);
-
-    color:
-        var(--black);
-
-    font-size:
-        8px;
-
-    font-weight:
-        800;
-
-}
-
-
-#cartCount.bump {
-
-    animation:
-        cartCountBump .35s ease;
-
-}
-
-
-@keyframes cartCountBump {
-
-    0% {
-        transform: scale(1);
-    }
-
-    50% {
-        transform: scale(1.5);
-    }
-
-    100% {
-        transform: scale(1);
-    }
-
-}
-
-
-.menu-button {
-
-    display:
-        none;
-
-}
-
-
-/* =========================================================
-   HERO
-========================================================= */
-
-.hero {
-
-    background:
-        var(--black);
-
-    color:
-        white;
-
-    overflow:
-        hidden;
-
-}
-
-
-.hero-grid {
-
-    min-height:
-        680px;
-
-    max-width:
-        1400px;
-
-    margin:
-        auto;
-
-    display:
-        grid;
-
-    grid-template-columns:
-        1fr 1fr;
-
-}
-
-
-.hero-content {
-
-    display:
-        flex;
-
-    flex-direction:
-        column;
-
-    justify-content:
-        center;
-
-    padding:
-        80px max(25px, 6vw);
-
-}
-
-
-.eyebrow {
-
-    display:
-        block;
-
-    margin-bottom:
-        15px;
-
-    color:
-        var(--gold);
-
-    font-size:
-        9px;
-
-    font-weight:
-        700;
-
-    letter-spacing:
-        .18em;
-
-}
-
-
-.hero h1 {
-
-    max-width:
-        700px;
-
-    font-family:
-        "Space Grotesk",
-        sans-serif;
-
-    font-size:
-        clamp(48px, 6vw, 86px);
-
-    line-height:
-        .95;
-
-    letter-spacing:
-        -.07em;
-
-}
-
-
-.hero h1 span {
-
-    color:
-        var(--gold);
-
-}
-
-
-.hero-content > p {
-
-    max-width:
-        500px;
-
-    margin-top:
-        25px;
-
-    color:
-        rgba(255,255,255,.6);
-
-    font-size:
-        16px;
-
-}
-
-
-.hero-buttons {
-
-    display:
-        flex;
-
-    gap:
-        12px;
-
-    margin-top:
-        35px;
-
-}
-
+/* =====================================
+   4. BUTTONS
+===================================== */
 
 .btn {
-
-    display:
-        inline-flex;
-
-    align-items:
-        center;
-
-    justify-content:
-        center;
-
-    gap:
-        10px;
-
-    min-height:
-        48px;
-
-    padding:
-        0 20px;
-
-    border:
-        1px solid transparent;
-
-    font-size:
-        12px;
-
-    font-weight:
-        700;
-
-    transition:
-        var(--transition);
-
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 14px 25px;
+    background: var(--green);
+    color: white;
+    border: 1px solid var(--green);
+    border-radius: 7px;
+    font-size: .93rem;
+    font-weight: 700;
+    transition: .3s ease;
+    cursor: pointer;
 }
 
-
-.btn-primary {
-
-    background:
-        var(--gold);
-
-    color:
-        var(--black);
-
+.btn:hover {
+    background: var(--green-dark);
+    border-color: var(--green-dark);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(47, 93, 80, .18);
 }
-
-
-.btn-primary:hover {
-
-    background:
-        var(--gold-light);
-
-    transform:
-        translateY(-2px);
-
-}
-
 
 .btn-outline {
-
-    border-color:
-        rgba(255,255,255,.2);
-
-    color:
-        white;
-
+    background: transparent;
+    color: var(--green);
+    margin-left: 10px;
 }
-
 
 .btn-outline:hover {
+    background: var(--green);
+    color: white;
+}
 
-    background:
-        rgba(255,255,255,.08);
+.btn-light {
+    background: white;
+    color: var(--green);
+    border-color: white;
+}
 
+.btn-light:hover {
+    background: var(--cream);
+    color: var(--green-dark);
+    border-color: var(--cream);
+}
+
+/* =====================================
+   5. HERO
+===================================== */
+
+.hero {
+    padding-top: 85px;
+    padding-bottom: 90px;
+    display: grid;
+    grid-template-columns: 1.05fr .95fr;
+    align-items: center;
+    gap: 65px;
+    min-height: 620px;
+}
+
+.hero-content {
+    animation: slideLeft .9s ease both;
+}
+
+.hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    background: var(--green-light);
+    color: var(--green);
+    border-radius: 50px;
+    padding: 8px 15px;
+    font-size: .8rem;
+    font-weight: 800;
+    margin-bottom: 24px;
+}
+
+.hero-tag::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    background: var(--orange);
+    border-radius: 50%;
+}
+
+.hero h1 {
+    font-size: clamp(2.7rem, 5vw, 4.3rem);
+    letter-spacing: -2px;
+    line-height: 1.13;
+    margin-bottom: 24px;
+    color: var(--dark);
+}
+
+.hero h1 span {
+    color: var(--green);
+}
+
+.hero-description {
+    max-width: 550px;
+    color: var(--text);
+    font-size: 1.04rem;
+    margin-bottom: 32px;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.hero-image {
+    position: relative;
+    animation: slideRight 1s ease both;
 }
 
 
-.hero-trust {
 
-    display:
-        flex;
-
-    gap:
-        40px;
-
-    margin-top:
-        70px;
-
+.hero-image img {
+    width: 86%;
+    height: 530px;
+    object-fit: cover;
+    box-shadow: var(--shadow);
+    border-radius: 30px;
+    
 }
 
-
-.hero-trust div {
-
-    display:
-        flex;
-
-    flex-direction:
-        column;
-
+.hero-note {
+    position: absolute;
+    bottom: 25px;
+    left: -25px;
+    background: white;
+    padding: 15px 20px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    max-width: 220px;
 }
 
-
-.hero-trust strong {
-
-    font-family:
-        "Space Grotesk";
-
-    font-size:
-        22px;
-
+.hero-note strong {
+    display: block;
+    color: var(--green);
+    font-size: .95rem;
 }
 
-
-.hero-trust span {
-
-    color:
-        rgba(255,255,255,.4);
-
-    font-size:
-        9px;
-
+.hero-note span {
+    display: block;
+    font-size: .78rem;
+    color: var(--muted);
 }
 
+/* =====================================
+   6. INTRODUCTION STRIP
+===================================== */
 
-.hero-product {
-
-    position:
-        relative;
-
-    display:
-        grid;
-
-    place-items:
-        center;
-
-    overflow:
-        hidden;
-
-    background:
-        #111111;
-
+.intro-strip {
+    background: var(--green);
+    color: white;
+    padding: 25px 0;
 }
 
-
-.hero-product img {
-
-    position:
-        relative;
-
-    z-index:
-        2;
-
-    width:
-        78%;
-
-    height:
-        78%;
-
-    object-fit:
-        cover;
-
-    border-radius:
-        25px;
-
-    transform:
-        rotate(-4deg);
-
-    box-shadow:
-        0 40px 100px
-        rgba(0,0,0,.7);
-
+.intro-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
 }
 
-
-.hero-glow {
-
-    position:
-        absolute;
-
-    width:
-        450px;
-
-    height:
-        450px;
-
-    border-radius:
-        50%;
-
-    background:
-        var(--gold);
-
-    filter:
-        blur(140px);
-
-    opacity:
-        .15;
-
+.intro-inner p {
+    font-family: 'Manrope', sans-serif;
+    font-size: 1.08rem;
+    font-weight: 600;
 }
 
-
-.floating-card {
-
-    position:
-        absolute;
-
-    z-index:
-        5;
-
-    right:
-        8%;
-
-    bottom:
-        12%;
-
-    padding:
-        18px 22px;
-
-    min-width:
-        200px;
-
-    background:
-        rgba(255,255,255,.96);
-
-    color:
-        var(--text);
-
-    border-radius:
-        12px;
-
-    box-shadow:
-        0 20px 50px
-        rgba(0,0,0,.4);
-
+.intro-inner span {
+    color: #f7c99f;
 }
 
-
-.floating-card span {
-
-    display:
-        block;
-
-    color:
-        var(--gold-dark);
-
-    font-size:
-        8px;
-
-    font-weight:
-        700;
-
-}
-
-
-.floating-card strong {
-
-    display:
-        block;
-
-    margin-top:
-        4px;
-
-    font-family:
-        "Space Grotesk";
-
-}
-
-
-.floating-card small {
-
-    color:
-        var(--muted);
-
-    font-size:
-        10px;
-
-}
-
-
-/* =========================================================
-   SECTIONS
-========================================================= */
-
-.categories,
-.products,
-.newsletter {
-
-    padding:
-        110px 0;
-
-}
-
-
-.categories {
-
-    background:
-        var(--off-white);
-
-}
-
+/* =====================================
+   7. SECTION HEADINGS
+===================================== */
 
 .section-heading {
-
-    display:
-        flex;
-
-    align-items:
-        flex-end;
-
-    justify-content:
-        space-between;
-
-    gap:
-        30px;
-
-    margin-bottom:
-        45px;
-
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto 60px;
 }
-
 
 .section-heading h2 {
-
-    font-family:
-        "Space Grotesk";
-
-    font-size:
-        clamp(32px, 4vw, 48px);
-
-    letter-spacing:
-        -.05em;
-
+    font-size: clamp(1.9rem, 3.5vw, 2.7rem);
+    letter-spacing: -1px;
+    margin-bottom: 15px;
 }
 
-
-.view-link {
-
-    display:
-        flex;
-
-    align-items:
-        center;
-
-    gap:
-        10px;
-
-    font-size:
-        11px;
-
-    font-weight:
-        700;
-
+.section-heading p {
+    color: var(--text);
+    font-size: .98rem;
 }
 
+/* =====================================
+   8. SERVICES INTRO
+===================================== */
 
-.view-link:hover {
-
-    color:
-        var(--gold-dark);
-
+.services {
+    background: var(--cream-light);
 }
 
-
-/* =========================================================
-   CATEGORY GRID
-========================================================= */
-
-.category-grid {
-
-    display:
-        grid;
-
-    grid-template-columns:
-        2fr 1fr 1fr;
-
-    gap:
-        15px;
-
+.service-intro {
+    max-width: 760px;
+    margin: 0 auto 45px;
+    text-align: center;
 }
 
-
-.category-card {
-
-    position:
-        relative;
-
-    min-height:
-        380px;
-
-    overflow:
-        hidden;
-
-    border-radius:
-        var(--radius);
-
-    background:
-        var(--dark);
-
-    color:
-        white;
-
+.service-intro h2 {
+    font-size: clamp(2rem, 3.5vw, 2.7rem);
+    margin-bottom: 14px;
 }
 
-
-.category-card img {
-
-    position:
-        absolute;
-
-    inset:
-        0;
-
-    width:
-        100%;
-
-    height:
-        100%;
-
-    object-fit:
-        cover;
-
-    opacity:
-        .65;
-
-    transition:
-        transform .6s ease;
-
+.service-intro p {
+    color: var(--text);
 }
 
+/* =====================================
+   9. ALTERNATING SERVICE SECTIONS
+===================================== */
 
-.category-card::after {
-
-    content: "";
-
-    position:
-        absolute;
-
-    inset:
-        0;
-
-    background:
-        linear-gradient(
-            180deg,
-            transparent,
-            rgba(0,0,0,.9)
-        );
-
+.service-list {
+    display: flex;
+    flex-direction: column;
+    gap: 55px;
 }
 
-
-.category-card:hover img {
-
-    transform:
-        scale(1.08);
-
+.service-feature {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: clamp(35px, 6vw, 75px);
+    padding: 30px;
+    background: white;
+    border: 1px solid rgba(47, 93, 80, .08);
+    border-radius: 22px;
+    box-shadow: 0 8px 35px rgba(35, 55, 44, .045);
+    overflow: hidden;
 }
 
-
-.category-content {
-
-    position:
-        absolute;
-
-    z-index:
-        2;
-
-    left:
-        30px;
-
-    bottom:
-        30px;
-
+.service-feature.reverse .service-visual {
+    order: 2;
 }
 
-
-.category-content span {
-
-    color:
-        rgba(255,255,255,.55);
-
-    font-size:
-        8px;
-
-    font-weight:
-        700;
-
-    letter-spacing:
-        .15em;
-
+.service-feature.reverse .service-info {
+    order: 1;
 }
 
-
-.category-content h3 {
-
-    margin-top:
-        8px;
-
-    font-family:
-        "Space Grotesk";
-
-    font-size:
-        25px;
-
-    line-height:
-        1.1;
-
+.service-visual {
+    position: relative;
+    min-width: 0;
 }
 
-
-.category-content i {
-
-    margin-top:
-        15px;
-
-    color:
-        var(--gold);
-
+.service-visual img {
+    width: 100%;
+    height: 340px;
+    object-fit: cover;
+    border-radius: 15px;
+    transition: transform .6s ease;
 }
 
-
-/* =========================================================
-   FILTERS
-========================================================= */
-
-.filters {
-
-    display:
-        flex;
-
-    gap:
-        7px;
-
-    flex-wrap:
-        wrap;
-
+.service-feature:hover .service-visual img {
+    transform: scale(1.025);
 }
 
-
-.filter {
-
-    padding:
-        9px 15px;
-
-    border:
-        1px solid var(--line);
-
-    background:
-        white;
-
-    border-radius:
-        30px;
-
-    color:
-        var(--muted);
-
-    font-size:
-        10px;
-
-    font-weight:
-        700;
-
+.service-info {
+    padding: 15px 5px;
 }
 
-
-.filter.active,
-.filter:hover {
-
-    background:
-        var(--black);
-
-    color:
-        var(--gold);
-
-    border-color:
-        var(--black);
-
+.service-number {
+    display: inline-block;
+    color: var(--green);
+    background: var(--green-light);
+    padding: 7px 13px;
+    border-radius: 50px;
+    font-size: .75rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-bottom: 19px;
 }
 
+.service-info h3 {
+    font-size: clamp(1.6rem, 3vw, 2.25rem);
+    margin-bottom: 16px;
+    letter-spacing: -.7px;
+}
 
-/* =========================================================
-   PRODUCT GRID
-========================================================= */
+.service-info p {
+    color: var(--text);
+    margin-bottom: 22px;
+    font-size: .96rem;
+}
 
-.zaku-products-loading {
-    min-height: 180px;
-    grid-column: 1 / -1;
+.service-points {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 26px;
+}
+
+.service-points li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    color: var(--text);
+    font-size: .9rem;
+}
+
+.service-points li::before {
+    content: "✓";
+    color: var(--green);
+    font-weight: 800;
+    font-size: 1rem;
+}
+
+.service-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--green);
+    font-weight: 800;
+    font-size: .93rem;
+    transition: gap .3s ease;
+}
+
+.service-link:hover {
+    gap: 16px;
+}
+
+/* =====================================
+   10. STUDENT SUPPORT CARD
+===================================== */
+
+.support-card {
+    background: var(--green-light);
+    border-radius: 18px;
+    padding: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    margin-top: 55px;
+}
+
+.support-card h3 {
+    font-size: 1.45rem;
+    margin-bottom: 8px;
+    color: var(--green-dark);
+}
+
+.support-card p {
+    color: var(--text);
+    max-width: 600px;
+    font-size: .93rem;
+}
+
+/* =====================================
+   11. ABOUT SECTION
+===================================== */
+
+.about-section {
+    background: var(--cream);
+}
+
+.split-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 70px;
+    align-items: center;
+}
+
+.about-image {
+    position: relative;
+}
+
+.about-image img {
+    width: 100%;
+    height: 440px;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+}
+
+.image-caption {
+    position: absolute;
+    bottom: 20px;
+    right: -20px;
+    background: white;
+    padding: 16px 22px;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    color: var(--green);
+    font-family: 'Manrope', sans-serif;
+    font-weight: 800;
+}
+
+.about-content h2 {
+    font-size: clamp(2rem, 3.5vw, 2.7rem);
+    margin-bottom: 22px;
+    letter-spacing: -1px;
+}
+
+.about-content p {
+    color: var(--text);
+    margin-bottom: 17px;
+}
+
+.about-content .btn {
+    margin-top: 12px;
+}
+
+/* =====================================
+   12. FEATURE SECTION
+===================================== */
+
+.feature-section {
+    background: var(--cream-light);
+}
+
+.feature-content h2 {
+    font-size: clamp(2rem, 3.5vw, 2.6rem);
+    margin-bottom: 20px;
+    letter-spacing: -1px;
+}
+
+.feature-content p {
+    color: var(--text);
+    margin-bottom: 18px;
+}
+
+.feature-image img {
+    width: 100%;
+    height: 410px;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+}
+
+/* =====================================
+   13. HOW IT WORKS
+===================================== */
+
+.process {
+    background: white;
+}
+
+.process-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.process-card {
+    padding: 32px;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    background: var(--cream-light);
+    transition: .35s ease;
+}
+
+.process-card:hover {
+    transform: translateY(-7px);
+    box-shadow: var(--shadow);
+    border-color: rgba(47, 93, 80, .3);
+}
+
+.process-number {
+    width: 48px;
+    height: 48px;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 12px;
-    color: var(--muted);
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: .14em;
+    border-radius: 12px;
+    background: var(--green);
+    color: white;
+    font-family: 'Manrope', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    margin-bottom: 22px;
 }
 
-.zaku-loading-dot {
-    width: 9px;
-    height: 9px;
+.process-card h3 {
+    font-size: 1.15rem;
+    margin-bottom: 12px;
+}
+
+.process-card p {
+    color: var(--text);
+    font-size: .93rem;
+}
+
+/* =====================================
+   14. CTA
+===================================== */
+
+.cta {
+    background: var(--green);
+    color: white;
+    text-align: center;
+    padding: 90px 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.cta::before,
+.cta::after {
+    content: "";
+    position: absolute;
+    border: 1px solid rgba(255,255,255,.12);
     border-radius: 50%;
-    background: var(--gold);
-    animation: zakuPulse 1s ease-in-out infinite;
+    pointer-events: none;
 }
 
-@keyframes zakuPulse {
-    0%, 100% { transform: scale(.65); opacity: .45; }
-    50% { transform: scale(1); opacity: 1; }
+.cta::before {
+    width: 350px;
+    height: 350px;
+    top: -200px;
+    left: -100px;
 }
 
-.add-cart:disabled {
-    cursor: not-allowed;
-    opacity: .65;
+.cta::after {
+    width: 450px;
+    height: 450px;
+    bottom: -300px;
+    right: -100px;
 }
 
-.product-card[data-status="Sold out"] .product-image img {
-    filter: grayscale(.25);
+.cta-content {
+    position: relative;
+    z-index: 1;
 }
 
-.product-grid {
-
-    display:
-        grid;
-
-    grid-template-columns:
-        repeat(3, 1fr);
-
-    gap:
-        25px;
-
-}
-
-
-.product-card {
-
-    min-width:
-        0;
-
-    background:
-        white;
-
-    transition:
-        transform .35s ease,
-        opacity .25s ease;
-
-}
-
-
-.product-card:hover {
-
-    transform:
-        translateY(-5px);
-
-}
-
-
-.product-image {
-
-    position:
-        relative;
-
-    aspect-ratio:
-        1 / 1;
-
-    overflow:
-        hidden;
-
-    border-radius:
-        var(--radius);
-
-    background:
-        #f1f0ec;
-
-}
-
-
-.product-image img {
-
-    width:
-        100%;
-
-    height:
-        100%;
-
-    object-fit:
-        cover;
-
-    transition:
-        transform .5s ease;
-
-}
-
-
-.product-card:hover
-.product-image img {
-
-    transform:
-        scale(1.06);
-
-}
-
-
-.badge {
-
-    position:
-        absolute;
-
-    z-index:
-        3;
-
-    top:
-        15px;
-
-    left:
-        15px;
-
-    padding:
-        6px 9px;
-
-    border-radius:
-        5px;
-
-    background:
-        var(--black);
-
-    color:
-        var(--gold);
-
-    font-size:
-        7px;
-
-    font-weight:
-        700;
-
-}
-
-
-.badge.sale {
-
-    background:
-        #b8921d;
-
-    color:
-        white;
-
-}
-
-
-.wishlist {
-
-    position:
-        absolute;
-
-    z-index:
-        3;
-
-    top:
-        12px;
-
-    right:
-        12px;
-
-    width:
-        36px;
-
-    height:
-        36px;
-
-    display:
-        grid;
-
-    place-items:
-        center;
-
-    border:
-        0;
-
-    border-radius:
-        50%;
-
-    background:
-        rgba(255,255,255,.92);
-
-    color:
-        var(--text);
-
-}
-
-
-.wishlist:hover {
-
-    color:
-        var(--gold-dark);
-
-}
-
-
-/* =========================================================
-   QUICK VIEW
-========================================================= */
-
-.quick-view {
-
-    position:
-        absolute;
-
-    z-index:
-        4;
-
-    left:
-        15px;
-
-    right:
-        15px;
-
-    bottom:
-        15px;
-
-    height:
-        42px;
-
-    border:
-        0;
-
-    border-radius:
-        8px;
-
-    background:
-        var(--black);
-
-    color:
-        white;
-
-    font-size:
-        10px;
-
-    font-weight:
-        700;
-
-    opacity:
-        0;
-
-    transform:
-        translateY(10px);
-
-    transition:
-        var(--transition);
-
-}
-
-
-.product-card:hover
-.quick-view {
-
-    opacity:
-        1;
-
-    transform:
-        translateY(0);
-
-}
-
-
-.quick-view:hover {
-
-    background:
-        var(--gold);
-
-    color:
-        var(--black);
-
-}
-
-
-/* =========================================================
-   PRODUCT INFO
-========================================================= */
-
-.product-info {
-
-    padding:
-        18px 2px 5px;
-
-}
-
-
-.product-category {
-
-    color:
-        var(--muted);
-
-    font-size:
-        8px;
-
-    font-weight:
-        700;
-
-    letter-spacing:
-        .12em;
-
-}
-
-
-.product-info h3 {
-
-    margin-top:
-        4px;
-
-    font-family:
-        "Space Grotesk";
-
-    font-size:
-        17px;
-
-}
-
-
-.rating {
-
-    display:
-        flex;
-
-    align-items:
-        center;
-
-    gap:
-        3px;
-
-    margin-top:
-        7px;
-
-    color:
-        #c89e28;
-
-    font-size:
-        8px;
-
-}
-
-
-.rating span {
-
-    margin-left:
-        5px;
-
-    color:
-        var(--muted);
-
-}
-
-
-.product-bottom {
-
-    display:
-        flex;
-
-    align-items:
-        center;
-
-    justify-content:
-        space-between;
-
-    margin-top:
-        14px;
-
-}
-
-
-.product-bottom strong {
-
-    font-family:
-        "Space Grotesk";
-
-    font-size:
-        18px;
-
-}
-
-
-.add-cart {
-
-    display:
-        flex;
-
-    align-items:
-        center;
-
-    justify-content:
-        center;
-
-    gap:
-        7px;
-
-    min-width:
-        72px;
-
-    padding:
-        9px 13px;
-
-    border:
-        1px solid var(--line);
-
-    background:
-        white;
-
-    border-radius:
-        7px;
-
-    font-size:
-        9px;
-
-    font-weight:
-        700;
-
-    transition:
-        var(--transition);
-
-}
-
-
-.add-cart:hover {
-
-    background:
-        var(--black);
-
-    color:
-        var(--gold);
-
-}
-
-
-.add-cart.in-cart {
-
-    background:
-        var(--success);
-
-    color:
-        white;
-
-    border-color:
-        var(--success);
-
-}
-
-
-.add-cart.added {
-
-    animation:
-        cartPop .4s ease;
-
-}
-
-
-@keyframes cartPop {
-
-    0% {
-        transform: scale(.9);
-    }
-
-    50% {
-        transform: scale(1.1);
-    }
-
-    100% {
-        transform: scale(1);
-    }
-
-}
-
-
-/* =========================================================
-   CART DRAWER
-========================================================= */
-
-.cart-overlay {
-
-    position:
-        fixed;
-
-    inset:
-        0;
-
-    z-index:
-        1998;
-
-    background:
-        rgba(0,0,0,.6);
-
-    opacity:
-        0;
-
-    visibility:
-        hidden;
-
-    transition:
-        var(--transition);
-
-}
-
-
-.cart-overlay.open {
-
-    opacity:
-        1;
-
-    visibility:
-        visible;
-
-}
-
-
-.cart-drawer {
-
-    position:
-        fixed;
-
-    z-index:
-        1999;
-
-    top:
-        0;
-
-    right:
-        0;
-
-    width:
-        min(440px, 100%);
-
-    height:
-        100vh;
-
-    display:
-        flex;
-
-    flex-direction:
-        column;
-
-    background:
-        white;
-
-    transform:
-        translateX(100%);
-
-    transition:
-        transform .4s ease;
-
-}
-
-
-.cart-drawer.open {
-
-    transform:
-        translateX(0);
-
-}
-
-
-.cart-header {
-
-    display:
-        flex;
-
-    justify-content:
-        space-between;
-
-    align-items:
-        center;
-
-    padding:
-        25px;
-
-    border-bottom:
-        1px solid var(--line);
-
-}
-
-
-.cart-header h3 {
-
-    font-family:
-        "Space Grotesk";
-
-}
-
-
-.cart-header-count {
-
-    color:
-        var(--muted);
-
-    font-size:
-        10px;
-
-    margin-left:
-        6px;
-
-}
-
-
-.close-cart {
-
-    width:
-        35px;
-
-    height:
-        35px;
-
-    border:
-        0;
-
-    border-radius:
-        50%;
-
-    background:
-        var(--off-white);
-
-}
-
-
-.cart-items {
-
-    flex:
-        1;
-
-    overflow-y:
-        auto;
-
-    padding:
-        20px 25px;
-
-}
-
-
-.cart-empty {
-
-    flex:
-        1;
-
-    display:
-        flex;
-
-    flex-direction:
-        column;
-
-    align-items:
-        center;
-
-    justify-content:
-        center;
-
-    padding:
-        30px;
-
-    text-align:
-        center;
-
-}
-
-
-.cart-empty > i {
-
-    margin-bottom:
-        20px;
-
-    color:
-        var(--gold);
-
-    font-size:
-        35px;
-
-}
-
-
-.cart-empty h4 {
-
-    font-family:
-        "Space Grotesk";
-
-}
-
-
-.cart-empty p {
-
-    margin-top:
-        5px;
-
-    color:
-        var(--muted);
-
-    font-size:
-        12px;
-
-}
-
-
-.cart-item {
-
-    display:
-        grid;
-
-    grid-template-columns:
-        70px 1fr auto;
-
-    gap:
-        13px;
-
-    padding:
-        15px 0;
-
-    border-bottom:
-        1px solid var(--line);
-
-}
-
-
-.cart-item-image {
-
-    width:
-        70px;
-
-    height:
-        70px;
-
-    overflow:
-        hidden;
-
-    border-radius:
-        10px;
-
-    background:
-        var(--off-white);
-
-}
-
-
-.cart-item-image img {
-
-    width:
-        100%;
-
-    height:
-        100%;
-
-    object-fit:
-        cover;
-
-}
-
-
-.cart-item-info {
-
-    min-width:
-        0;
-
-}
-
-
-.cart-item-info h4 {
-
-    font-family:
-        "Space Grotesk";
-
-    font-size:
-        13px;
-
-    white-space:
-        nowrap;
-
-    overflow:
-        hidden;
-
-    text-overflow:
-        ellipsis;
-
-}
-
-
-.cart-item-info span {
-
-    display:
-        block;
-
-    margin-top:
-        3px;
-
-    color:
-        var(--muted);
-
-    font-size:
-        9px;
-
-}
-
-
-.cart-item-size {
-
-    display:
-        inline-block;
-
-    margin-top:
-        5px;
-
-    padding:
-        3px 6px;
-
-    background:
-        var(--off-white);
-
-    color:
-        var(--text);
-
-    font-size:
-        8px;
-
-    font-weight:
-        700;
-
-    border-radius:
-        4px;
-
-}
-
-
-.cart-item-price {
-
-    margin-top:
-        5px;
-
-    font-family:
-        "Space Grotesk";
-
-    font-size:
-        13px;
-
-    font-weight:
-        700;
-
-}
-
-
-.cart-item-actions {
-
-    display:
-        flex;
-
-    flex-direction:
-        column;
-
-    align-items:
-        flex-end;
-
-    justify-content:
-        space-between;
-
-}
-
-
-.remove-item {
-
-    border:
-        0;
-
-    background:
-        transparent;
-
-    color:
-        #aaa;
-
-    font-size:
-        11px;
-
-}
-
-
-.remove-item:hover {
-
-    color:
-        var(--danger);
-
-}
-
-
-.quantity-control {
-
-    display:
-        flex;
-
-    align-items:
-        center;
-
-    border:
-        1px solid var(--line);
-
-    border-radius:
-        6px;
-
-    overflow:
-        hidden;
-
-}
-
-
-.quantity-control button {
-
-    width:
-        24px;
-
-    height:
-        25px;
-
-    border:
-        0;
-
-    background:
-        var(--off-white);
-
-    font-size:
-        11px;
-
-}
-
-
-.quantity-control span {
-
-    width:
-        25px;
-
-    text-align:
-        center;
-
-    color:
-        var(--text);
-
-    font-size:
-        10px;
-
-    font-weight:
-        700;
-
-}
-
-
-.cart-footer {
-
-    padding:
-        25px;
-
-    border-top:
-        1px solid var(--line);
-
-}
-
-
-.cart-footer > div {
-
-    display:
-        flex;
-
-    justify-content:
-        space-between;
-
-    margin-bottom:
-        15px;
-
-}
-
-
-.cart-footer span {
-
-    color:
-        var(--muted);
-
-    font-size:
-        12px;
-
-}
-
-
-.cart-footer strong {
-
-    font-family:
-        "Space Grotesk";
-
-}
-
-
-.checkout {
-
-    width:
-        100%;
-
-    padding:
-        15px;
-
-    border:
-        0;
-
-    background:
-        var(--black);
-
-    color:
-        var(--gold);
-
-    font-weight:
-        700;
-
-    transition:
-        var(--transition);
-
-}
-
-
-.checkout:hover {
-
-    background:
-        var(--gold);
-
-    color:
-        var(--black);
-
-}
-
-
-/* =========================================================
-   QUICK VIEW
-========================================================= */
-
-.preview-overlay {
-
-    position:
-        fixed;
-
-    inset:
-        0;
-
-    z-index:
-        2500;
-
-    display:
-        flex;
-
-    align-items:
-        center;
-
-    justify-content:
-        center;
-
-    padding:
-        20px;
-
-    background:
-        rgba(0,0,0,.72);
-
-    opacity:
-        0;
-
-    visibility:
-        hidden;
-
-    transition:
-        .3s ease;
-
-}
-
-
-.preview-overlay.open {
-
-    opacity:
-        1;
-
-    visibility:
-        visible;
-
-}
-
-
-.preview-modal {
-
-    position:
-        relative;
-
-    width:
-        min(900px, 100%);
-
-    max-height:
-        90vh;
-
-    overflow:
-        hidden;
-
-    display:
-        grid;
-
-    grid-template-columns:
-        1fr 1fr;
-
-    background:
-        white;
-
-    border-radius:
-        20px;
-
-    transform:
-        scale(.92)
-        translateY(20px);
-
-    transition:
-        .35s ease;
-
-}
-
-
-.preview-overlay.open
-.preview-modal {
-
-    transform:
-        scale(1)
-        translateY(0);
-
-}
-
-
-.preview-image {
-
-    min-height:
-        480px;
-
-    background:
-        #f3f2ee;
-
-}
-
-
-.preview-image img {
-
-    width:
-        100%;
-
-    height:
-        100%;
-
-    object-fit:
-        cover;
-
-}
-
-
-.preview-content {
-
-    position:
-        relative;
-
-    display:
-        flex;
-
-    flex-direction:
-        column;
-
-    justify-content:
-        center;
-
-    padding:
-        45px;
-
-    overflow-y:
-        auto;
-
-}
-
-
-.preview-close {
-
-    position:
-        absolute;
-
-    top:
-        18px;
-
-    right:
-        18px;
-
-    width:
-        38px;
-
-    height:
-        38px;
-
-    border:
-        0;
-
-    border-radius:
-        50%;
-
-    background:
-        var(--off-white);
-
-}
-
-
-.preview-content h2 {
-
-    font-family:
-        "Space Grotesk";
-
-    font-size:
-        clamp(28px, 4vw, 42px);
-
-    line-height:
-        1;
-
-    letter-spacing:
-        -.05em;
-
-}
-
-
-.preview-rating {
-
-    display:
-        flex;
-
-    align-items:
-        center;
-
-    gap:
-        4px;
-
-    margin-top:
-        15px;
-
-    color:
-        #c89e28;
-
-    font-size:
-        10px;
-
-}
-
-
-.preview-rating span {
-
-    color:
-        var(--muted);
-
-    margin-left:
-        5px;
-
-}
-
-
-.preview-description {
-
-    margin-top:
-        20px;
-
-    color:
-        var(--muted);
-
-    font-size:
-        13px;
-
-    line-height:
-        1.7;
-
-}
-
-
-.preview-price {
-
-    margin-top:
-        25px;
-
-    font-family:
-        "Space Grotesk";
-
-    font-size:
-        28px;
-
-}
-
-
-/* =========================================================
-   SIZE SELECTOR
-========================================================= */
-
-.size-section {
-
-    margin-top:
-        20px;
-
-}
-
-
-.size-label {
-
-    display:
-        flex;
-
-    justify-content:
-        space-between;
-
-    align-items:
-        center;
-
-    margin-bottom:
-        9px;
-
-    font-size:
-        10px;
-
-    font-weight:
-        700;
-
-}
-
-
-.size-label span {
-
-    color:
-        var(--muted);
-
-    font-weight:
-        500;
-
-}
-
-
-.size-options {
-
-    display:
-        flex;
-
-    flex-wrap:
-        wrap;
-
-    gap:
-        7px;
-
-}
-
-
-.size-option {
-
-    min-width:
-        42px;
-
-    height:
-        38px;
-
-    padding:
-        0 10px;
-
-    border:
-        1px solid var(--line);
-
-    background:
-        white;
-
-    border-radius:
-        6px;
-
-    font-size:
-        10px;
-
-    font-weight:
-        700;
-
-    transition:
-        var(--transition);
-
-}
-
-
-.size-option:hover {
-
-    border-color:
-        var(--gold);
-
-}
-
-
-.size-option.selected {
-
-    background:
-        var(--black);
-
-    color:
-        var(--gold);
-
-    border-color:
-        var(--black);
-
-}
-
-
-.size-error {
-
-    display:
-        none;
-
-    margin-top:
-        8px;
-
-    color:
-        var(--danger);
-
-    font-size:
-        9px;
-
-}
-
-
-.size-error.show {
-
-    display:
-        block;
-
-}
-
-
-.preview-add {
-
-    width:
-        100%;
-
-    margin-top:
-        25px;
-
-    padding:
-        15px;
-
-    border:
-        0;
-
-    background:
-        var(--black);
-
-    color:
-        var(--gold);
-
-    font-size:
-        11px;
-
-    font-weight:
-        700;
-
-}
-
-
-.preview-add:hover {
-
-    background:
-        var(--gold);
-
-    color:
-        var(--black);
-
-}
-
-
-/* =========================================================
-   FEATURE
-========================================================= */
-
-.feature {
-
-    min-height:
-        450px;
-
-    display:
-        flex;
-
-    align-items:
-        center;
-
-    background:
-
-        linear-gradient(
-            90deg,
-            rgba(8,8,8,.97),
-            rgba(8,8,8,.42)
-        ),
-
-        url(
-            "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1800&q=85"
-        )
-        center / cover;
-
-    color:
-        white;
-
-}
-
-
-.feature h2 {
-
-    max-width:
-        600px;
-
-    font-family:
-        "Space Grotesk";
-
-    font-size:
-        clamp(38px, 5vw, 65px);
-
-    line-height:
-        1;
-
-    letter-spacing:
-        -.06em;
-
-}
-
-
-.feature h2 span,
-.newsletter h2 span {
-
-    color:
-        var(--gold);
-
-}
-
-
-.feature p {
-
-    margin:
-        20px 0 30px;
-
-    color:
-        rgba(255,255,255,.6);
-
-}
-
-
-/* =========================================================
-   NEWSLETTER
-========================================================= */
-
-.newsletter {
-
-    background:
-        var(--off-white);
-
-}
-
-
-.newsletter-inner {
-
-    display:
-        flex;
-
-    align-items:
-        center;
-
-    justify-content:
-        space-between;
-
-    gap:
-        50px;
-
-}
-
-
-.newsletter h2 {
-
-    font-family:
-        "Space Grotesk";
-
-    font-size:
-        40px;
-
-    line-height:
-        1;
-
+.cta h2 {
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    margin-bottom: 16px;
 }
 
-
-.newsletter-form {
-
-    display:
-        flex;
-
-    width:
-        430px;
-
-}
-
-
-.newsletter-form input {
-
-    flex:
-        1;
-
-    min-width:
-        0;
-
-    padding:
-        15px;
-
-    border:
-        1px solid var(--line);
-
-    outline:
-        none;
-
-}
-
-
-.newsletter-form input:focus {
-
-    border-color:
-        var(--gold);
-
-}
-
-
-.newsletter-form button {
-
-    padding:
-        0 22px;
-
-    border:
-        0;
-
-    background:
-        var(--black);
-
-    color:
-        var(--gold);
-
-    font-size:
-        11px;
-
-    font-weight:
-        700;
-
-}
-
-
-/* =========================================================
-   TOAST
-========================================================= */
-
-.toast {
-
-    position:
-        fixed;
-
-    z-index:
-        3000;
-
-    right:
-        25px;
-
-    bottom:
-        25px;
-
-    display:
-        flex;
-
-    align-items:
-        center;
-
-    gap:
-        10px;
-
-    padding:
-        13px 18px;
-
-    border-radius:
-        9px;
-
-    background:
-        var(--black);
-
-    color:
-        white;
-
-    font-size:
-        11px;
-
-    transform:
-        translateY(100px);
-
-    opacity:
-        0;
-
-    transition:
-        .4s ease;
-
+.cta p {
+    max-width: 650px;
+    margin: 0 auto 30px;
+    color: rgba(255,255,255,.85);
 }
 
+/* =====================================
+   15. FOOTER
+===================================== */
 
-.toast.show {
-
-    transform:
-        translateY(0);
-
-    opacity:
-        1;
-
-}
-
-
-.toast i {
-
-    color:
-        var(--gold);
-
+.main-footer {
+    background: #20352e;
+    color: white;
+    padding-top: 65px;
 }
-
-
-/* =========================================================
-   FOOTER
-========================================================= */
-
-.footer {
-
-    padding-top:
-        70px;
-
-    background:
-        var(--black);
-
-    color:
-        white;
-
-}
-
 
 .footer-grid {
-
-    display:
-        grid;
-
-    grid-template-columns:
-        2fr 1fr 1fr 1fr;
-
-    gap:
-        50px;
-
-    padding-bottom:
-        60px;
-
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1.1fr;
+    gap: 40px;
+    padding-bottom: 45px;
 }
 
-
-.footer p {
-
-    max-width:
-        280px;
-
-    margin-top:
-        18px;
-
-    color:
-        rgba(255,255,255,.4);
-
-    font-size:
-        11px;
-
+.footer-brand h3 {
+    font-size: 1.45rem;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
 }
 
-
-.footer h4 {
-
-    margin-bottom:
-        18px;
-
-    color:
-        rgba(255,255,255,.4);
-
-    font-size:
-        9px;
-
-    letter-spacing:
-        .15em;
-
+.footer-grid h4 {
+    font-size: 1rem;
+    margin-bottom: 19px;
+    color: white;
 }
 
-
-.footer-grid > div > a:not(.logo) {
-
-    display:
-        block;
-
-    margin-bottom:
-        10px;
-
-    color:
-        rgba(255,255,255,.55);
-
-    font-size:
-        11px;
-
+.footer-grid p {
+    font-size: .89rem;
+    color: rgba(255,255,255,.7);
+    margin-bottom: 12px;
 }
 
-
-.footer-grid > div > a:not(.logo):hover {
-
-    color:
-        var(--gold);
-
+.footer-grid ul li {
+    margin-bottom: 11px;
 }
 
-
-.footer-socials {
-
-    display:
-        flex;
-
-    gap:
-        8px;
-
+.footer-grid a {
+    color: rgba(255,255,255,.72);
+    font-size: .89rem;
+    transition: color .3s ease;
 }
 
-
-.footer-socials a {
-
-    width:
-        35px;
-
-    height:
-        35px;
-
-    display:
-        grid;
-
-    place-items:
-        center;
-
-    border:
-        1px solid
-        rgba(255,255,255,.15);
-
-    border-radius:
-        50%;
-
-    color:
-        rgba(255,255,255,.6);
-
+.footer-grid a:hover {
+    color: var(--orange);
 }
-
-
-.footer-socials a:hover {
-
-    background:
-        var(--gold);
-
-    border-color:
-        var(--gold);
-
-    color:
-        var(--black);
-
-}
-
 
 .footer-bottom {
-
-    padding:
-        20px 0;
-
-    border-top:
-        1px solid
-        rgba(255,255,255,.08);
-
-    color:
-        rgba(255,255,255,.25);
-
-    font-size:
-        9px;
-
+    border-top: 1px solid rgba(255,255,255,.12);
+    padding: 23px 0;
+    text-align: center;
+    color: rgba(255,255,255,.6);
+    font-size: .82rem;
 }
 
+/* =====================================
+   16. SCROLL REVEAL
+===================================== */
 
-/* =========================================================
-   PRELOADER
-========================================================= */
-
-#zaku-preloader {
-
-    position:
-        fixed;
-
-    inset:
-        0;
-
-    width:
-        100%;
-
-    height:
-        100vh;
-
-    background:
-        #050505;
-
-    display:
-        flex;
-
-    justify-content:
-        center;
-
-    align-items:
-        center;
-
-    z-index:
-        999999;
-
-    overflow:
-        hidden;
-
-    transition:
-        opacity .8s ease,
-        visibility .8s ease;
-
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity .8s ease, transform .8s ease;
 }
 
-
-#zaku-preloader.hide {
-
-    opacity:
-        0;
-
-    visibility:
-        hidden;
-
+.reveal-left {
+    opacity: 0;
+    transform: translateX(-35px);
+    transition: opacity .8s ease, transform .8s ease;
 }
 
-
-.preloader-content {
-
-    width:
-        min(420px, 85%);
-
-    text-align:
-        center;
-
+.reveal-right {
+    opacity: 0;
+    transform: translateX(35px);
+    transition: opacity .8s ease, transform .8s ease;
 }
 
-
-.zaku-loader {
-
-    width:
-        120px;
-
-    height:
-        120px;
-
-    margin:
-        0 auto 35px;
-
-    position:
-        relative;
-
-    display:
-        flex;
-
-    justify-content:
-        center;
-
-    align-items:
-        center;
-
+.reveal.active,
+.reveal-left.active,
+.reveal-right.active {
+    opacity: 1;
+    transform: translate(0, 0);
 }
 
-
-.core {
-
-    width:
-        42px;
-
-    height:
-        42px;
-
-    border:
-        2px solid var(--gold);
-
-    border-radius:
-        10px;
-
-    transform:
-        rotate(45deg);
-
-    box-shadow:
-        0 0 15px var(--gold),
-        0 0 35px rgba(212,175,55,.35);
-
-    animation:
-        corePulse 1.5s ease-in-out infinite;
-
-    display:
-        flex;
-
-    align-items:
-        center;
-
-    justify-content:
-        center;
-
-}
-
-
-.core span {
-
-    width:
-        14px;
-
-    height:
-        14px;
-
-    background:
-        var(--gold);
-
-    border-radius:
-        50%;
-
-    box-shadow:
-        0 0 20px var(--gold);
-
-}
-
-
-.orbit {
-
-    position:
-        absolute;
-
-    border:
-        1px solid rgba(212,175,55,.45);
-
-    border-radius:
-        50%;
-
-}
-
-
-.orbit-1 {
-
-    width:
-        90px;
-
-    height:
-        90px;
-
-    border-top-color:
-        var(--gold);
-
-    animation:
-        spin 2s linear infinite;
-
-}
-
-
-.orbit-2 {
-
-    width:
-        115px;
-
-    height:
-        55px;
-
-    border-left-color:
-        var(--gold);
-
-    transform:
-        rotate(55deg);
-
-    animation:
-        spinReverse 2.5s linear infinite;
-
-}
-
-
-.store-name {
-
-    font-family:
-        "Space Grotesk";
-
-    font-size:
-        30px;
-
-    font-weight:
-        700;
-
-    letter-spacing:
-        8px;
-
-    color:
-        white;
-
-    margin-bottom:
-        25px;
-
-}
-
-
-.store-name span {
-
-    color:
-        var(--gold);
-
-}
-
-
-.loading-text {
-
-    display:
-        flex;
-
-    justify-content:
-        space-between;
-
-    align-items:
-        center;
-
-    color:
-        #8c8c8c;
-
-    font-family:
-        monospace;
-
-    font-size:
-        11px;
-
-    letter-spacing:
-        1.5px;
-
-    margin-bottom:
-        9px;
-
-}
-
-
-#loading-percent {
-
-    color:
-        var(--gold);
-
-}
-
-
-.loading-bar {
-
-    width:
-        100%;
-
-    height:
-        3px;
-
-    background:
-        #202020;
-
-    border-radius:
-        10px;
-
-    overflow:
-        hidden;
-
-}
-
-
-#loading-progress {
-
-    width:
-        0%;
-
-    height:
-        100%;
-
-    background:
-        var(--gold);
-
-    box-shadow:
-        0 0 12px var(--gold);
-
-    transition:
-        width .15s ease;
-
-}
-
-
-@keyframes spin {
-
-    from {
-        transform: rotate(0deg);
-    }
-
-    to {
-        transform: rotate(360deg);
-    }
-
-}
-
-
-@keyframes spinReverse {
-
-    from {
-        transform: rotate(55deg);
-    }
-
-    to {
-        transform: rotate(-305deg);
-    }
-
-}
-
-
-@keyframes corePulse {
-
-    0%, 100% {
-        transform: rotate(45deg) scale(1);
-    }
-
-    50% {
-        transform: rotate(45deg) scale(1.12);
-    }
-
-}
-
-
-/* =========================================================
-   RESPONSIVE
-========================================================= */
+/* =====================================
+   17. TABLET RESPONSIVENESS
+===================================== */
 
 @media (max-width: 1000px) {
 
-    .product-grid {
-
-        grid-template-columns:
-            repeat(2, 1fr);
-
+    .nav-links {
+        gap: 18px;
     }
 
-
-    .category-grid {
-
-        grid-template-columns:
-            1fr 1fr;
-
+    .hero {
+        gap: 40px;
     }
 
-
-    .category-large {
-
-        grid-column:
-            span 2;
-
+    .hero h1 {
+        font-size: 3.2rem;
     }
 
+    .service-feature {
+        gap: 35px;
+        padding: 24px;
+    }
+
+    .service-visual img {
+        height: 300px;
+    }
+
+    .split-layout {
+        gap: 45px;
+    }
 
     .footer-grid {
-
-        grid-template-columns:
-            repeat(2, 1fr);
-
+        grid-template-columns: 1fr 1fr;
     }
-
 }
 
+/* =====================================
+   18. MOBILE NAVIGATION
+===================================== */
 
-@media (max-width: 800px) {
+@media (max-width: 760px) {
 
-    .nav-links {
-
-        position:
-            absolute;
-
-        top:
-            76px;
-
-        left:
-            20px;
-
-        right:
-            20px;
-
-        display:
-            none;
-
-        flex-direction:
-            column;
-
-        gap:
-            0;
-
-        padding:
-            15px;
-
-        background:
-            white;
-
-        border:
-            1px solid var(--line);
-
-        box-shadow:
-            0 20px 40px
-            rgba(0,0,0,.08);
-
+    section {
+        padding: 70px 0;
     }
-
-
-    .nav-links.open {
-
-        display:
-            flex;
-
-    }
-
-
-    .nav-links a {
-
-        padding:
-            13px 5px;
-
-    }
-
-
-    .nav-links a.active::after {
-
-        display:
-            none;
-
-    }
-
-
-    .menu-button {
-
-        display:
-            block;
-
-    }
-
-
-    .hero-grid {
-
-        grid-template-columns:
-            1fr;
-
-    }
-
-
-    .hero-content {
-
-        min-height:
-            580px;
-
-    }
-
-
-    .hero-product {
-
-        min-height:
-            500px;
-
-    }
-
-
-    .newsletter-inner {
-
-        align-items:
-            flex-start;
-
-        flex-direction:
-            column;
-
-    }
-
-
-    .newsletter-form {
-
-        width:
-            100%;
-
-    }
-
-
-    .preview-modal {
-
-        grid-template-columns:
-            1fr;
-
-        max-height:
-            92vh;
-
-        overflow-y:
-            auto;
-
-    }
-
-
-    .preview-image {
-
-        min-height:
-            300px;
-
-        max-height:
-            350px;
-
-    }
-
-
-    .preview-content {
-
-        padding:
-            30px;
-
-    }
-
-}
-
-
-@media (max-width: 600px) {
 
     .container {
-
-        width:
-            calc(100% - 35px);
-
+        width: 90%;
     }
 
-
-    .categories,
-    .products,
-    .newsletter {
-
-        padding:
-            75px 0;
-
+    .nav {
+        min-height: 72px;
     }
 
-
-    .section-heading {
-
-        align-items:
-            flex-start;
-
-        flex-direction:
-            column;
-
-        margin-bottom:
-            30px;
-
+    .logo img {
+        width: 90px;
     }
 
-
-    .category-grid {
-
-        grid-template-columns:
-            1fr;
-
+    .menu-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
     }
 
-
-    .category-large {
-
-        grid-column:
-            auto;
-
+    .nav-links {
+        position: absolute;
+        top: 72px;
+        left: 0;
+        width: 100%;
+        padding: 25px 5%;
+        background: var(--cream);
+        border-bottom: 1px solid var(--border);
+        box-shadow: 0 15px 25px rgba(0,0,0,.07);
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px);
+        transition: .3s ease;
     }
 
-
-    .category-card {
-
-        min-height:
-            300px;
-
+    .nav-links.active {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
     }
 
-
-    .product-grid {
-
-        grid-template-columns:
-            1fr 1fr;
-
-        gap:
-            15px;
-
+    .nav-links li {
+        width: 100%;
     }
 
-
-    .product-info h3 {
-
-        font-size:
-            14px;
-
+    .nav-links a {
+        display: block;
+        padding: 12px 5px;
     }
 
-
-    .product-bottom strong {
-
-        font-size:
-            15px;
-
+    .nav-links .nav-cta {
+        text-align: center;
+        margin-top: 10px;
     }
 
+    /* Hero */
 
-    .add-cart {
-
-        min-width:
-            35px;
-
-        padding:
-            8px 10px;
-
+    .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding-top: 65px;
+        padding-bottom: 70px;
+        gap: 50px;
+        min-height: auto;
     }
 
-
-    .add-cart .add-text {
-
-        display:
-            none;
-
+    .hero h1 {
+        font-size: clamp(2.4rem, 8vw, 3.5rem);
+        letter-spacing: -1.5px;
     }
 
-
-    .hero-buttons {
-
-        flex-direction:
-            column;
-
+    .hero-description {
+        margin-left: auto;
+        margin-right: auto;
+        font-size: .98rem;
     }
 
-
-    .hero-product {
-
-        min-height:
-            400px;
-
+    .hero-actions {
+        justify-content: center;
     }
 
-
-    .hero-product img {
-
-        width:
-            80%;
-
-        height:
-            70%;
-
+    .hero-image {
+        width: 90%;
+        margin: auto;
     }
 
-
-    .hero-trust {
-
-        gap:
-            20px;
-
+    .hero-image img {
+        height: 350px;
     }
 
+    .hero-note {
+        left: -12px;
+        bottom: 15px;
+    }
+
+    .intro-inner {
+        flex-direction: column;
+        text-align: center;
+        gap: 8px;
+    }
+
+    /* Services */
+
+    .service-feature {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        padding: 18px;
+        border-radius: 16px;
+    }
+
+    .service-feature.reverse .service-visual,
+    .service-feature.reverse .service-info {
+        order: initial;
+    }
+
+    .service-visual img {
+        height: 290px;
+    }
+
+    .service-info {
+        padding: 5px 5px 12px;
+    }
+
+    .service-info h3 {
+        font-size: 1.75rem;
+    }
+
+    .service-list {
+        gap: 30px;
+    }
+
+    .support-card {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 27px;
+        margin-top: 35px;
+    }
+
+    /* About and feature */
+
+    .split-layout {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .about-image img,
+    .feature-image img {
+        height: 340px;
+    }
+
+    .image-caption {
+        right: 10px;
+    }
+
+    /* Process */
+
+    .process-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .process-card {
+        padding: 27px;
+    }
+
+    /* Footer */
 
     .footer-grid {
-
-        grid-template-columns:
-            1fr;
-
+        grid-template-columns: 1fr 1fr;
+        gap: 35px 25px;
     }
-
-
-    .cart-item {
-
-        grid-template-columns:
-            60px 1fr auto;
-
-        gap:
-            10px;
-
-    }
-
-
-    .cart-item-image {
-
-        width:
-            60px;
-
-        height:
-            60px;
-
-    }
-
-
-    .store-name {
-
-        font-size:
-            23px;
-
-        letter-spacing:
-            5px;
-
-    }
-
 }
 
+/* =====================================
+   19. SMALL MOBILE
+===================================== */
 
-@media (max-width: 400px) {
+@media (max-width: 480px) {
 
-    .product-grid {
-
-        grid-template-columns:
-            1fr;
-
+    .container {
+        width: 91%;
     }
 
+    section {
+        padding: 58px 0;
+    }
+
+    .hero {
+        padding-top: 55px;
+        gap: 38px;
+    }
+
+    .hero h1 {
+        font-size: 2.35rem;
+    }
+
+    .hero-tag {
+        font-size: .72rem;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+    }
+
+    .hero-actions .btn {
+        width: 100%;
+        margin: 0;
+    }
+
+    .hero-image {
+        width: 95%;
+    }
+
+    .hero-image img {
+        height: 270px;
+    }
+
+    .hero-note {
+        padding: 11px 14px;
+        max-width: 185px;
+    }
+
+    .section-heading {
+        margin-bottom: 38px;
+    }
+
+    .section-heading h2,
+    .service-intro h2 {
+        font-size: 1.85rem;
+    }
+
+    .service-feature {
+        padding: 14px;
+    }
+
+    .service-visual img {
+        height: 225px;
+    }
+
+    .service-info h3 {
+        font-size: 1.55rem;
+    }
+
+    .service-info p {
+        font-size: .91rem;
+    }
+
+    .about-image img,
+    .feature-image img {
+        height: 260px;
+    }
+
+    .about-content h2,
+    .feature-content h2 {
+        font-size: 1.9rem;
+    }
+
+    .support-card {
+        padding: 23px;
+    }
+
+    .support-card .btn {
+        width: 100%;
+    }
+
+    .cta {
+        padding: 70px 15px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 30px;
+    }
+
+    .footer-brand {
+        max-width: 320px;
+        margin: auto;
+    }
+
+    .preloader-text {
+        letter-spacing: 3px;
+    }
+}
+
+/* =====================================
+   20. ACCESSIBILITY
+===================================== */
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--orange);
+    outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+
+    .reveal,
+    .reveal-left,
+    .reveal-right {
+        opacity: 1;
+        transform: none;
+    }
 }
 
 </style>
-
 </head>
-
 
 <body>
 
+<!-- =====================================
+     PRELOADER
+===================================== -->
 
-<!-- ======================================================
-     ZAKU PRELOADER
-====================================================== -->
-
-<div id="zaku-preloader">
-
-    <div class="preloader-content">
-
-        <div class="zaku-loader">
-
-            <div class="orbit orbit-1"></div>
-
-            <div class="orbit orbit-2"></div>
-
-            <div class="core">
-                <span></span>
-            </div>
-
-        </div>
-
-
-        <div class="store-name">
-            ZA<span>KU</span>
-        </div>
-
-
-        <div class="loading-text">
-
-            <span id="loading-status">
-                PREPARING ZAKU
-            </span>
-
-            <span id="loading-percent">
-                0%
-            </span>
-
-        </div>
-
-
-        <div class="loading-bar">
-
-            <div id="loading-progress"></div>
-
-        </div>
-
+<div class="preloader">
+    <div class="preloader-text">
+        <span id="typeText"></span>
+        <span class="cursor">|</span>
     </div>
-
 </div>
 
 
+<!-- =====================================
+     NAVIGATION
+===================================== -->
 
-<!-- ======================================================
-     HEADER
-====================================================== -->
-
-<header class="header">
+<header id="header">
 
     <div class="container nav">
 
-
-        <a href="#home" class="logo">
-            ZA<span>KU</span>
+        <a href="#home" class="logo" aria-label="Octalearn Home">
+            <img src="m.png" alt="Octalearn Logo">
         </a>
 
+        <button class="menu-btn"
+                aria-label="Toggle navigation"
+                aria-expanded="false"
+                aria-controls="navLinks">
+            ☰
+        </button>
 
-        <nav class="nav-links" id="navLinks">
+        <ul class="nav-links" id="navLinks">
 
-            <a href="#home" class="active">
-                Home
-            </a>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#services">Our Services</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#process">How It Works</a></li>
+            <li><a href="#contact" class="nav-cta">Contact Us</a></li>
 
-            <a href="#shop">
-                Shop
-            </a>
-
-            <a href="#products">
-                Products
-            </a>
-
-            <a href="#contact">
-                Contact
-            </a>
-
-        </nav>
-
-
-        <div class="nav-actions">
-
-
-            <button
-                class="icon-button"
-                id="searchButton"
-                aria-label="Search"
-            >
-
-                <i class="fa-solid fa-magnifying-glass"></i>
-
-            </button>
-
-
-            <button
-                class="icon-button"
-                id="cartButton"
-                aria-label="Cart"
-            >
-
-                <i class="fa-solid fa-bag-shopping"></i>
-
-                <span id="cartCount">
-                    0
-                </span>
-
-            </button>
-
-
-            <button
-                class="menu-button"
-                id="menuButton"
-                aria-label="Open menu"
-            >
-
-                <i class="fa-solid fa-bars"></i>
-
-            </button>
-
-        </div>
+        </ul>
 
     </div>
 
 </header>
 
 
-
-<!-- ======================================================
-     MAIN
-====================================================== -->
-
-<main id="home">
-
-
-<!-- ======================================================
+<!-- =====================================
      HERO
-====================================================== -->
+===================================== -->
 
-<section class="hero">
+<section class="hero container" id="home">
 
-    <div class="hero-grid">
+    <div class="hero-content">
 
+       
 
-        <div class="hero-content">
+        <h1>
+            Your Academic Journey,
+            <span>Made Easier.</span>
+        </h1>
 
-            <span class="eyebrow">
-                ZAKU COLLECTION
-            </span>
-
-
-            <h1>
-
-                Style
-                <br>
-
-                <span>
-                    Within Reach.
-                </span>
-
-            </h1>
-
-
-            <p>
-
-                Discover affordable shirts, polos, jerseys,
-                watches, perfumes, shoes and everyday essentials
-                designed to keep you looking your best.
-
-            </p>
-
-
-            <div class="hero-buttons">
-
-
-                <a
-                    href="#shop"
-                    class="btn btn-primary"
-                >
-
-                    Shop Collection
-
-                    <i class="fa-solid fa-arrow-right"></i>
-
-                </a>
-
-
-                <a
-                    href="#products"
-                    class="btn btn-outline"
-                >
-
-                    Explore Products
-
-                </a>
-
-            </div>
-
-
-            <div class="hero-trust">
-
-
-                <div>
-
-                    <strong>
-                        7+
-                    </strong>
-
-                    <span>
-                        Categories
-                    </span>
-
-                </div>
-
-
-                <div>
-
-                    <strong>
-                        10+
-                    </strong>
-
-                    <span>
-                        Products
-                    </span>
-
-                </div>
-
-
-                <div>
-
-                    <strong>
-                        4.9/5
-                    </strong>
-
-                    <span>
-                        Customer Love
-                    </span>
-
-                </div>
-
-
-            </div>
-
-        </div>
-
-
-        <div class="hero-product">
-
-
-            <div class="hero-glow"></div>
-
-
-            <img
-                src="IMG_20260318_130920_989.jpg"
-                alt="Zaku fashion collection"
-            >
-
-
-            <div class="floating-card">
-
-                <span>
-                    ZAKU COLLECTIONS
-                </span>
-
-                <strong>
-                    Premium Products
-                </strong>
-
-                <small>
-                    Affordable. Clean. Stylish.
-                </small>
-
-            </div>
-
-
-        </div>
-
-    </div>
-
-</section>
-
-
-
-<!-- ======================================================
-     CATEGORIES
-====================================================== -->
-
-<section
-    class="categories"
-    id="shop"
->
-
-    <div class="container">
-
-
-        <div class="section-heading">
-
-
-            <div>
-
-                <span class="eyebrow">
-                    SHOP BY CATEGORY
-                </span>
-
-                <h2>
-                    Find Your Style.
-                </h2>
-
-            </div>
-
-
-            <a
-                href="#products"
-                class="view-link"
-            >
-
-                View All
-
-                <i class="fa-solid fa-arrow-right"></i>
-
-            </a>
-
-
-        </div>
-
-
-
-        <div class="category-grid">
-
-
-            <a
-                href="#products"
-                class="category-card category-large"
-                data-category-link="shirts"
-            >
-
-                <div class="category-content">
-
-                    <span>
-                        SHIRTS & POLOS
-                    </span>
-
-                    <h3>
-
-                        Everyday
-                        <br>
-                        confidence.
-
-                    </h3>
-
-                    <i class="fa-solid fa-arrow-right"></i>
-
-                </div>
-
-
-                <img
-                    src="https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=900&q=80"
-                    alt="Zaku shirts"
-                >
-
-            </a>
-
-
-
-            <a
-                href="#products"
-                class="category-card"
-                data-category-link="jerseys"
-            >
-
-                <div class="category-content">
-
-                    <span>
-                        JERSEYS
-                    </span>
-
-                    <h3>
-
-                        Rep your
-                        <br>
-                        game.
-
-                    </h3>
-
-                </div>
-
-
-                <img
-                    src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=800&q=80"
-                    alt="Football jerseys"
-                >
-
-            </a>
-
-
-
-            <a
-                href="#products"
-                class="category-card"
-                data-category-link="watches"
-            >
-
-                <div class="category-content">
-
-                    <span>
-                        WATCHES
-                    </span>
-
-                    <h3>
-
-                        Time
-                        <br>
-                        matters.
-
-                    </h3>
-
-                </div>
-
-
-                <img
-                    src="https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=800&q=80"
-                    alt="Zaku watches"
-                >
-
-            </a>
-
-
-        </div>
-
-    </div>
-
-</section>
-
-
-
-<!-- ======================================================
-     PRODUCTS
-====================================================== -->
-
-<section
-    class="products"
-    id="products"
->
-
-    <div class="container">
-
-
-        <div class="section-heading">
-
-
-            <div>
-
-                <span class="eyebrow">
-                    ZAKU COLLECTION
-                </span>
-
-                <h2>
-                    Latest Products.
-                </h2>
-
-            </div>
-
-
-            <div class="filters">
-
-
-                <button
-                    class="filter active"
-                    data-filter="all"
-                >
-                    All
-                </button>
-
-
-                <button
-                    class="filter"
-                    data-filter="shirts"
-                >
-                    Shirts
-                </button>
-
-
-                <button
-                    class="filter"
-                    data-filter="jerseys"
-                >
-                    Jerseys
-                </button>
-
-
-                <button
-                    class="filter"
-                    data-filter="watches"
-                >
-                    Watches
-                </button>
-
-
-                <button
-                    class="filter"
-                    data-filter="perfumes"
-                >
-                    Perfumes
-                </button>
-
-
-                <button
-                    class="filter"
-                    data-filter="shoes"
-                >
-                    Shoes
-                </button>
-
-
-                <button
-                    class="filter"
-                    data-filter="trousers"
-                >
-                    Trousers
-                </button>
-
-
-            </div>
-
-        </div>
-
-
-
-        <div
-            class="product-grid"
-            id="productGrid"
-        >
-        <div class="zaku-products-loading" id="zakuProductsLoading">
-            <div class="zaku-loading-dot"></div>
-            <span>LOADING ZAKU COLLECTION</span>
-        </div>
-    </div>
-
-    </div>
-
-</section>
-
-
-
-<!-- ======================================================
-     FEATURE BANNER
-====================================================== -->
-
-<section class="feature">
-
-    <div class="container">
-
-        <span class="eyebrow">
-            THE ZAKU STANDARD
-        </span>
-
-
-        <h2>
-
-            Look Good.
-            <br>
-
-            <span>
-                Spend Smart.
-            </span>
-
-        </h2>
-
-
-        <p>
-            Quality-inspired fashion and lifestyle essentials
-            without unnecessary prices.
+        <p class="hero-description">
+            From project development and report review to
+            professional CV creation and student research support,
+            Octalearn provides practical services designed to help
+            university students move forward with confidence.
         </p>
 
+        <div class="hero-actions">
 
-        <a
-            href="#products"
-            class="btn btn-primary"
+            <a href="#services" class="btn">
+                Explore Our Services →
+            </a>
+
+            <a href="#about" class="btn btn-outline">
+                Learn More
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="hero-image">
+
+        <img
+            src="im1.png"
+            alt="Students using academic and digital learning resources"
+            fetchpriority="high"
         >
 
-            Shop Zaku
+        <div class="hero-note">
+            <strong>Welcome to ZAKU</strong>
+            <span>Practical solutions for students.</span>
+        </div>
 
-            <i class="fa-solid fa-arrow-right"></i>
+    </div>
 
+</section>
+
+
+<!-- =====================================
+     INTRODUCTION STRIP
+===================================== -->
+
+<div class="intro-strip">
+
+    <div class="container intro-inner">
+
+        <p>
+            Supporting students beyond the classroom.
+        </p>
+
+        <p>
+            <span>Learn.</span> Develop. <span>Achieve.</span>
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================
+     SERVICES
+===================================== -->
+
+<section class="services" id="services">
+
+    <div class="container">
+
+        <div class="service-intro reveal">
+
+            <span class="section-label">What We Offer</span>
+
+            <h2>Solutions Designed Around Students.</h2>
+
+            <p>
+                Discover practical academic, technical and professional
+                services created to make your university experience
+                easier and more productive.
+            </p>
+
+        </div>
+
+
+        <div class="service-list">
+
+
+            <!-- SERVICE 1: REPORT REVIEW -->
+
+            <article class="service-feature reveal">
+
+                <div class="service-visual">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1000&q=85"
+                        alt="Student working on an academic report"
+                        loading="lazy"
+                    >
+
+                </div>
+
+                <div class="service-info">
+
+                    <span class="service-number">
+                        01 / ACADEMIC WRITING
+                    </span>
+
+                    <h3>AI Report Review</h3>
+
+                    <p>
+                        Your academic report deserves careful attention.
+                        Submit your final-year report for a review of
+                        writing quality, originality concerns,
+                        structure and AI-indicator results.
+                    </p>
+
+                    <ul class="service-points">
+                        <li>Academic writing and formatting feedback</li>
+                        <li>Originality and citation review</li>
+                        <li>Suggestions for improving clarity and structure</li>
+                    </ul>
+
+                    <a href="report-review.html" class="service-link">
+                        Submit Your Report →
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- SERVICE 2: PHYSICS PROJECT -->
+
+            <article class="service-feature reverse reveal">
+
+                <div class="service-visual">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1000&q=85"
+                        alt="Engineering student working on a technical project"
+                        loading="lazy"
+                    >
+
+                </div>
+
+                <div class="service-info">
+
+                    <span class="service-number">
+                        02 / PHYSICS & ENGINEERING
+                    </span>
+
+                    <h3>Physics Project Building</h3>
+
+                    <p>
+                        Have a physics project idea but need help
+                        bringing it to life? Submit your proposal
+                        and project requirements for assessment
+                        and a detailed quotation.
+                    </p>
+
+                    <ul class="service-points">
+                        <li>Project idea and requirement assessment</li>
+                        <li>Materials and production cost breakdown</li>
+                        <li>Workmanship and report preparation quotation</li>
+                    </ul>
+
+                    <a href="physics-project.html" class="service-link">
+                        Submit Your Project Idea →
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- SERVICE 3: CV MAKER -->
+
+            <article class="service-feature reveal">
+
+                <div class="service-visual">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&fit=crop&w=1000&q=85"
+                        alt="Professional CV and career documents"
+                        loading="lazy"
+                    >
+
+                </div>
+
+                <div class="service-info">
+
+                    <span class="service-number">
+                        03 / CAREER DEVELOPMENT
+                    </span>
+
+                    <h3>Professional CV Maker</h3>
+
+                    <p>
+                        Present your qualifications and experience
+                        professionally. Use our CV maker to organise
+                        your personal information, education,
+                        skills and work experience into a polished CV.
+                    </p>
+
+                    <ul class="service-points">
+                        <li>Easy-to-complete CV form</li>
+                        <li>Professional document layout</li>
+                        <li>Download your completed CV as a PDF</li>
+                    </ul>
+
+                    <a href="cv-maker.html" class="service-link">
+                        Create Your CV →
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- SERVICE 4: TYPING TEST -->
+
+            <article class="service-feature reverse reveal">
+
+                <div class="service-visual">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1000&q=85"
+                        alt="Person practising digital skills on a computer"
+                        loading="lazy"
+                    >
+
+                </div>
+
+                <div class="service-info">
+
+                    <span class="service-number">
+                        04 / DIGITAL SKILLS
+                    </span>
+
+                    <h3>Typing Speed Test</h3>
+
+                    <p>
+                        Build your digital productivity by testing
+                        your typing speed and accuracy. Challenge
+                        yourself and discover how efficiently
+                        you can type.
+                    </p>
+
+                    <ul class="service-points">
+                        <li>Measure words per minute</li>
+                        <li>Check typing accuracy</li>
+                        <li>Practise and improve your typing skills</li>
+                    </ul>
+
+                    <a href="typing-test.html" class="service-link">
+                        Take the Typing Test →
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- SERVICE 5: SURVEY DISTRIBUTION -->
+
+          <!--  <article class="service-feature reveal">
+
+                <div class="service-visual">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1000&q=85"
+                        alt="Research team discussing survey and research findings"
+                        loading="lazy"
+                    >
+
+                </div>
+
+                <div class="service-info">
+
+                    <span class="service-number">
+                        05 / RESEARCH SUPPORT
+                    </span>
+
+                    <h3>Survey Distribution</h3>
+
+                    <p>
+                        Need more participants for your academic
+                        research? Submit your survey link and
+                        specify your required response count.
+                        Our distribution team can help you reach
+                        genuine, voluntary respondents.
+                    </p>
+
+                    <ul class="service-points">
+                        <li>Submit your survey link and requirements</li>
+                        <li>Choose your desired response quantity</li>
+                        <li>Get assistance distributing your survey</li>
+                    </ul>
+
+                    <a href="survey.html" class="service-link">
+                        Request Survey Support →
+                    </a>
+
+                </div>
+
+            </article>
+
+        </div>    -->
+
+
+        <!-- GENERAL SUPPORT -->
+
+        <div class="support-card reveal">
+
+            <div>
+
+                <h3>Need Help Getting Started?</h3>
+
+                <p>
+                    Have a question about any of our services?
+                    Contact our team for guidance on the process
+                    and how to submit your request.
+                </p>
+
+            </div>
+
+            <a href="#contact" class="btn">
+                Contact Our Team →
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     ABOUT OCTALEARN
+===================================== -->
+
+<section class="about-section" id="about">
+
+    <div class="container split-layout">
+
+        <div class="about-image reveal-left">
+
+            <img
+                src="im2.png"
+                alt="About the Octalearn student support platform"
+                loading="lazy"
+            >
+
+            <div class="image-caption">
+                Built Around Students.
+            </div>
+
+        </div>
+
+
+        <div class="about-content reveal-right">
+
+            <span class="section-label">About ZAKU</span>
+
+            <h2>
+                More Than a Learning Platform.
+            </h2>
+
+            <p>
+                ZAKU began with a simple goal:
+                making learning and academic activities easier
+                for students.
+            </p>
+
+            <p>
+                Today, we are expanding that vision by providing
+                practical academic, technical and professional
+                services that address the everyday needs of
+                university students.
+            </p>
+
+            <p>
+                Whether you are developing a final-year project,
+                preparing for employment or conducting research,
+                Octalearn is here to support your journey.
+            </p>
+
+            <a href="#services" class="btn">
+                Discover Our Services →
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     FEATURE SECTION
+===================================== -->
+
+<section class="feature-section">
+
+    <div class="container split-layout">
+
+        <div class="feature-content reveal-left">
+
+            <span class="section-label">
+                Designed For Students
+            </span>
+
+            <h2>
+                Simple Processes.
+                Practical Solutions.
+            </h2>
+
+            <p>
+                Access our services from one platform.
+                Submit your requirements, follow the instructions
+                and receive updates as your requests are processed.
+            </p>
+
+            <p>
+                Our goal is to make academic support more accessible,
+                organised and convenient for university students.
+            </p>
+
+            <a href="#process" class="btn">
+                See How It Works →
+            </a>
+
+        </div>
+
+
+        <div class="feature-image reveal-right">
+
+            <img
+                src="im3.png"
+                alt="Student using digital tools and academic resources"
+                loading="lazy"
+            >
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     HOW IT WORKS
+===================================== -->
+
+<section class="process" id="process">
+
+    <div class="container">
+
+        <div class="section-heading reveal">
+
+            <span class="section-label">Getting Started</span>
+
+            <h2>How ZAKU Works</h2>
+
+            <p>
+                Getting the support you need is simple.
+                Follow these steps to get started.
+            </p>
+
+        </div>
+
+
+        <div class="process-grid">
+
+            <div class="process-card reveal">
+
+                <div class="process-number">01</div>
+
+                <h3>Choose a Service</h3>
+
+                <p>
+                    Browse our services and select
+                    the one that meets your needs.
+                </p>
+
+            </div>
+
+
+            <div class="process-card reveal">
+
+                <div class="process-number">02</div>
+
+                <h3>Submit Your Details</h3>
+
+                <p>
+                    Complete the relevant form and provide
+                    the necessary documents or information.
+                </p>
+
+            </div>
+
+
+            <div class="process-card reveal">
+
+                <div class="process-number">03</div>
+
+                <h3>Get Updates</h3>
+
+                <p>
+                    Follow the submission instructions
+                    and receive email notifications about
+                    your service request.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     CALL TO ACTION
+===================================== -->
+
+<section class="cta">
+
+    <div class="container cta-content reveal">
+
+        <span class="section-label" style="color:#f4c69f;">
+            Your Next Step Starts Here
+        </span>
+
+        <h2>Ready to Get Started?</h2>
+
+        <p>
+            Whatever your academic or professional needs,
+            ZAKU is ready to help you take the next step.
+        </p>
+
+        <a href="#services" class="btn btn-light">
+            Explore Our Services →
         </a>
 
     </div>
@@ -4397,3266 +1845,307 @@ button {
 </section>
 
 
-
-<!-- ======================================================
-     NEWSLETTER
-====================================================== -->
-
-<section
-    class="newsletter"
-    id="contact"
->
-
-    <div class="container newsletter-inner">
-
-
-        <div>
-
-            <span class="eyebrow">
-                STAY CONNECTED
-            </span>
-
-
-            <h2>
-
-                Get the latest
-                <span>
-                    Zaku drops.
-                </span>
-
-            </h2>
-
-        </div>
-
-
-        
-
-    </div>
-
-</section>
-
-
-</main>
-
-
-
-<!-- ======================================================
-     CART OVERLAY
-====================================================== -->
-
-<div
-    class="cart-overlay"
-    id="cartOverlay"
-></div>
-
-
-
-<!-- ======================================================
-     CART DRAWER
-====================================================== -->
-
-<aside
-    class="cart-drawer"
-    id="cartDrawer"
->
-
-
-    <div class="cart-header">
-
-        <h3>
-
-            Your Cart
-
-            <span
-                class="cart-header-count"
-                id="cartHeaderCount"
-            >
-                0 items
-            </span>
-
-        </h3>
-
-
-        <button
-            id="closeCart"
-            class="close-cart"
-            aria-label="Close cart"
-        >
-
-            <i class="fa-solid fa-xmark"></i>
-
-        </button>
-
-    </div>
-
-
-
-    <div
-        class="cart-empty"
-        id="cartEmpty"
-    >
-
-        <i class="fa-solid fa-bag-shopping"></i>
-
-
-        <h4>
-            Your Zaku bag is empty.
-        </h4>
-
-
-        <p>
-            Add something you love to see it here.
-        </p>
-
-    </div>
-
-
-
-    <div
-        class="cart-items"
-        id="cartItems"
-    ></div>
-
-
-
-    <div class="cart-footer">
-
-        <div>
-
-            <span>
-                Subtotal
-            </span>
-
-
-            <strong id="cartSubtotal">
-                ₦0
-            </strong>
-
-        </div>
-
-
-        <button
-            class="checkout"
-            id="checkoutButton"
-        >
-
-            Proceed to Checkout
-
-            <i class="fa-solid fa-arrow-right"></i>
-
-        </button>
-
-    </div>
-
-</aside>
-
-
-
-<!-- ======================================================
-     QUICK VIEW MODAL
-====================================================== -->
-
-<div
-    class="preview-overlay"
-    id="previewOverlay"
->
-
-
-    <div class="preview-modal">
-
-
-        <div class="preview-image">
-
-            <img
-                id="previewImage"
-                src=""
-                alt="Product preview"
-            >
-
-        </div>
-
-
-
-        <div class="preview-content">
-
-
-            <button
-                class="preview-close"
-                id="previewClose"
-                aria-label="Close preview"
-            >
-
-                <i class="fa-solid fa-xmark"></i>
-
-            </button>
-
-
-            <span
-                class="product-category"
-                id="previewCategory"
-            >
-                PRODUCT
-            </span>
-
-
-            <h2 id="previewName">
-                Product Name
-            </h2>
-
-
-            <div
-                class="preview-rating"
-                id="previewRating"
-            ></div>
-
-
-            <p
-                class="preview-description"
-                id="previewDescription"
-            ></p>
-
-
-            <div
-                class="preview-price"
-                id="previewPrice"
-            >
-                ₦0
-            </div>
-
-
-            <!-- SIZE SELECTION -->
-
-            <div
-                class="size-section"
-                id="sizeSection"
-            >
-
-                <div class="size-label">
-
-                    <span>
-                        Select Size
-                    </span>
-
-                    <span id="selectedSizeText">
-                        Required
-                    </span>
-
-                </div>
-
-
-                <div
-                    class="size-options"
-                    id="sizeOptions"
-                ></div>
-
-
-                <div
-                    class="size-error"
-                    id="sizeError"
-                >
-                    Please select a size before adding this item.
-
-                </div>
-
-            </div>
-
-
-            <button
-                class="preview-add"
-                id="previewAdd"
-            >
-
-                Add to Cart
-
-            </button>
-
-        </div>
-
-    </div>
-
-</div>
-
-
-
-<!-- ======================================================
-     TOAST
-====================================================== -->
-
-<div
-    class="toast"
-    id="toast"
->
-
-    <i class="fa-solid fa-circle-check"></i>
-
-    <span id="toastMessage">
-        Added to cart
-    </span>
-
-</div>
-
-
-
-<!-- ======================================================
+<!-- =====================================
      FOOTER
-====================================================== -->
+===================================== -->
 
-<footer class="footer">
-
+<footer class="main-footer" id="contact">
 
     <div class="container footer-grid">
 
 
-        <div>
+        <div class="footer-brand">
 
-            <a
-                class="logo"
-                href="#home"
-            >
-
-                ZA<span>KU</span>
-
-            </a>
-
+            <h3>ZAKU</h3>
 
             <p>
-
-                Affordable fashion, fragrances,
-                watches and lifestyle essentials
-                for everyday confidence.
-
+                Academic support and practical student
+                solutions, all in one place.
             </p>
 
         </div>
 
 
-
         <div>
 
-            <h4>
-                SHOP
-            </h4>
+            <h4>Our Services</h4>
 
-
-            <a href="#products">
-                Shirts
-            </a>
-
-
-            <a href="#products">
-                Jerseys
-            </a>
-
-
-            <a href="#products">
-                Watches
-            </a>
-
-
-            <a href="#products">
-                Perfumes
-            </a>
-
-
-            <a href="#products">
-                Shoes
-            </a>
+            <ul>
+                <li><a href="report-review.html">AI Report Review</a></li>
+                <li><a href="physics-project.html">Physics Projects</a></li>
+                <li><a href="cv-maker.html">CV Maker</a></li>
+                <li><a href="typing-test.html">Typing Test</a></li>
+                <li><a href="survey.html">Survey Distribution</a></li>
+            </ul>
 
         </div>
 
 
-
         <div>
 
-            <h4>
-                COMPANY
-            </h4>
+            <h4>Quick Links</h4>
 
-
-            <a href="#home">
-                About Zaku
-            </a>
-
-
-            <a href="#contact">
-                Contact
-            </a>
-
-
-            <a href="#products">
-                Products
-            </a>
-
-
-            <a href="#">
-                Privacy
-            </a>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="terms.html">Terms</a></li>
+                <li><a href="privacy.html">Privacy</a></li>
+            </ul>
 
         </div>
 
 
-
         <div>
 
-            <h4>
-                FOLLOW
-            </h4>
+            <h4>Contact</h4>
 
-
-            <div class="footer-socials">
-
-
-                <a href="https://www.instagram.com/theofficial_zaku?igsi=MjV4bDgzNTR5OXE=">
-                    <i class="fa-brands fa-instagram"></i>
+            <p>
+                Email:
+                <a href="mailto:officialzaku1@gmail.com">
+                    officialzaku1@gmail.com
                 </a>
+            </p>
 
-
-                <a href="https://www.tiktok.com/@zaku0138?_r=1&_t=ZS-99AtKPSdxwr">
-                    <i class="fa-brands fa-tiktok"></i>
+            <p>
+                Instagram:
+                <a href="https://www.instagram.com/theofficial_zaku/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    @theofficial_zaku
                 </a>
+            </p>
 
-
-               
-
-            </div>
+            <p>
+                For enquiries and service assistance,
+                contact our team.
+            </p>
 
         </div>
 
     </div>
 
 
+    <div class="footer-bottom">
 
-    <div class="container footer-bottom">
+        <div class="container">
 
-        © 2026 ZAKU. All rights reserved.
+            <p>
+                © <span id="year"></span> ZAKU.
+                All rights reserved.
+            </p>
+
+        </div>
 
     </div>
 
 </footer>
 
+
+<!-- =====================================
+     JAVASCRIPT
+===================================== -->
+
 <script>
-/* =========================================================
-   ZAKU FRONTEND JAVASCRIPT
-========================================================= */
 
+/* =====================================
+   1. PRELOADER TYPEWRITER
+===================================== */
 
-/* =========================================================
-   ELEMENTS
-========================================================= */
+const text = "ZAKU";
+const typeText = document.getElementById("typeText");
+const preloader = document.querySelector(".preloader");
 
-const menuButton =
-    document.getElementById("menuButton");
+let index = 0;
+let preloaderFinished = false;
 
-const navLinks =
-    document.getElementById("navLinks");
+function hidePreloader() {
 
-const filters =
-    document.querySelectorAll(".filter");
+    if (preloaderFinished) return;
 
-let products =
-    Array.from(document.querySelectorAll(".product-card"));
+    preloaderFinished = true;
 
-let addButtons =
-    Array.from(document.querySelectorAll(".add-cart"));
+    preloader.classList.add("hide");
 
-const cartCount =
-    document.getElementById("cartCount");
-
-const cartButton =
-    document.getElementById("cartButton");
-
-const cartDrawer =
-    document.getElementById("cartDrawer");
-
-const cartOverlay =
-    document.getElementById("cartOverlay");
-
-const closeCart =
-    document.getElementById("closeCart");
-
-const cartItemsContainer =
-    document.getElementById("cartItems");
-
-const cartEmpty =
-    document.getElementById("cartEmpty");
-
-const cartSubtotal =
-    document.getElementById("cartSubtotal");
-
-const cartHeaderCount =
-    document.getElementById("cartHeaderCount");
-
-const checkoutButton =
-    document.getElementById("checkoutButton");
-
-const toast =
-    document.getElementById("toast");
-
-const toastMessage =
-    document.getElementById("toastMessage");
-
-/* =========================================================
-   ZAKU PRODUCTS API
-   Paste your deployed Google Apps Script Web App URL here.
-========================================================= */
-const ZAKU_PRODUCTS_API = "https://script.google.com/macros/s/AKfycbz8aTVu0qd5Egd50jaaLQgeheDFUbWrkYXxxto26Ez20xv0JFWrR6yNsDD1ScFdMBSzMw/exec";
-
-let zakuProductsReady = false;
-
-
-/* =========================================================
-   PREVIEW ELEMENTS
-========================================================= */
-
-const previewOverlay =
-    document.getElementById("previewOverlay");
-
-const previewClose =
-    document.getElementById("previewClose");
-
-const previewImage =
-    document.getElementById("previewImage");
-
-const previewName =
-    document.getElementById("previewName");
-
-const previewCategory =
-    document.getElementById("previewCategory");
-
-const previewRating =
-    document.getElementById("previewRating");
-
-const previewDescription =
-    document.getElementById("previewDescription");
-
-const previewPrice =
-    document.getElementById("previewPrice");
-
-const previewAdd =
-    document.getElementById("previewAdd");
-
-const sizeSection =
-    document.getElementById("sizeSection");
-
-const sizeOptions =
-    document.getElementById("sizeOptions");
-
-const sizeError =
-    document.getElementById("sizeError");
-
-const selectedSizeText =
-    document.getElementById("selectedSizeText");
-
-
-/* =========================================================
-   CART
-========================================================= */
-
-let cart = [];
-
-try {
-
-    cart =
-        JSON.parse(
-            localStorage.getItem("zakuCart")
-        ) || [];
-
-} catch (error) {
-
-    console.error(
-        "Unable to load saved cart:",
-        error
-    );
-
-    cart = [];
+    setTimeout(() => {
+        preloader.remove();
+    }, 750);
 
 }
 
+function typeWriter() {
 
-let previewProduct = null;
+    if (!typeText || !preloader) return;
 
-let selectedSize = null;
+    if (index < text.length) {
 
+        typeText.textContent += text.charAt(index);
 
-/* =========================================================
-   FORMAT NAIRA
-========================================================= */
+        index++;
 
-function formatPrice(price) {
-
-    return "₦" +
-        Number(price).toLocaleString(
-            "en-NG",
-            {
-                minimumFractionDigits: 0,
-                maximumFractionDigits: 2
-            }
-        );
-
-}
-
-
-/* =========================================================
-   SAVE CART
-========================================================= */
-
-function saveCart() {
-
-    localStorage.setItem(
-        "zakuCart",
-        JSON.stringify(cart)
-    );
-
-}
-
-
-/* =========================================================
-   TOAST
-========================================================= */
-
-let toastTimer;
-
-
-function showToast(message) {
-
-    if (!toast || !toastMessage) {
-
-        console.log(message);
-
-        return;
-
-    }
-
-
-    toastMessage.textContent =
-        message;
-
-    toast.classList.add("show");
-
-
-    clearTimeout(
-        toastTimer
-    );
-
-
-    toastTimer =
-        setTimeout(
-            () => {
-
-                toast.classList.remove(
-                    "show"
-                );
-
-            },
-            2000
-        );
-
-}
-
-
-/* =========================================================
-   PRODUCT DATA
-========================================================= */
-
-function getProductData(card) {
-
-    return {
-
-        id:
-            card.dataset.id || "",
-
-        name:
-            card.dataset.name || "Product",
-
-        price:
-            Number(
-                card.dataset.price || 0
-            ),
-
-        image:
-            card.dataset.image || "",
-
-        category:
-            card.dataset.type || "",
-
-        rating:
-            Number(
-                card.dataset.rating || 0
-            ),
-
-        description:
-            card.dataset.description || "",
-
-        status:
-            card.dataset.status || "Available",
-
-        stockQty:
-            Number(card.dataset.stockQty || 0),
-
-        badge:
-            card.dataset.badge || "",
-
-        badgeStyle:
-            card.dataset.badgeStyle || "",
-
-        hasSize:
-            card.dataset.hasSize === "true",
-
-        sizes:
-            card.dataset.sizes
-                ? card.dataset.sizes
-                    .split(",")
-                    .map(
-                        size =>
-                            size.trim()
-                    )
-                    .filter(Boolean)
-                : []
-
-    };
-
-}
-
-
-/* =========================================================
-   CART UNIQUE KEY
-========================================================= */
-
-function getCartKey(
-    productId,
-    size = null
-) {
-
-    return size
-        ? `${productId}__${size}`
-        : productId;
-
-}
-
-
-/* =========================================================
-   UPDATE CART COUNT
-========================================================= */
-
-function updateCartCount() {
-
-    const totalQuantity =
-        cart.reduce(
-            (
-                total,
-                item
-            ) => {
-
-                return total +
-                    Number(
-                        item.quantity || 0
-                    );
-
-            },
-            0
-        );
-
-
-    if (cartCount) {
-
-        cartCount.textContent =
-            totalQuantity;
-
-    }
-
-
-    if (cartHeaderCount) {
-
-        cartHeaderCount.textContent =
-            totalQuantity === 1
-                ? "1 item"
-                : `${totalQuantity} items`;
-
-    }
-
-}
-
-
-/* =========================================================
-   UPDATE SUBTOTAL
-========================================================= */
-
-function updateSubtotal() {
-
-    const subtotal =
-        cart.reduce(
-            (
-                total,
-                item
-            ) => {
-
-                return total +
-                    (
-                        Number(item.price || 0) *
-                        Number(item.quantity || 1)
-                    );
-
-            },
-            0
-        );
-
-
-    if (cartSubtotal) {
-
-        cartSubtotal.textContent =
-            formatPrice(subtotal);
-
-    }
-
-}
-
-
-/* =========================================================
-   UPDATE PRODUCT BUTTONS
-========================================================= */
-
-function updateProductButtons() {
-
-    products.forEach(
-        card => {
-
-            const product =
-                getProductData(card);
-
-            const button =
-                card.querySelector(
-                    ".add-cart"
-                );
-
-
-            if (!button)
-                return;
-
-
-            const existing =
-                cart.some(
-                    item =>
-                        item.productId ===
-                        product.id
-                );
-
-
-            if (existing) {
-
-                button.classList.add(
-                    "in-cart"
-                );
-
-
-                button.innerHTML = `
-
-                    <i class="fa-solid fa-check"></i>
-
-                    <span class="add-text">
-                        In Cart
-                    </span>
-
-                `;
-
-            } else {
-
-                button.classList.remove(
-                    "in-cart"
-                );
-
-
-                button.innerHTML = `
-
-                    <i class="fa-solid fa-plus"></i>
-
-                    <span class="add-text">
-                        Add
-                    </span>
-
-                `;
-
-            }
-
-        }
-    );
-
-}
-
-
-/* =========================================================
-   RENDER CART
-========================================================= */
-
-function renderCart() {
-
-    if (!cartItemsContainer)
-        return;
-
-
-    cartItemsContainer.innerHTML =
-        "";
-
-
-    if (cart.length === 0) {
-
-        if (cartEmpty) {
-
-            cartEmpty.style.display =
-                "flex";
-
-        }
-
-
-        cartItemsContainer.style.display =
-            "none";
+        setTimeout(typeWriter, 130);
 
     } else {
 
-        if (cartEmpty) {
-
-            cartEmpty.style.display =
-                "none";
-
-        }
-
-
-        cartItemsContainer.style.display =
-            "block";
-
-
-        cart.forEach(
-            item => {
-
-                const cartItem =
-                    document.createElement(
-                        "div"
-                    );
-
-
-                cartItem.className =
-                    "cart-item";
-
-
-                cartItem.innerHTML = `
-
-                    <div class="cart-item-image">
-
-                        <img
-                            src="${item.image}"
-                            alt="${item.name}"
-                        >
-
-                    </div>
-
-
-                    <div class="cart-item-info">
-
-                        <h4>
-                            ${item.name}
-                        </h4>
-
-                        <span>
-                            ${item.category}
-                        </span>
-
-                        ${
-                            item.size
-                            ?
-                            `
-                            <span class="cart-item-size">
-                                Size: ${item.size}
-                            </span>
-                            `
-                            :
-                            ""
-                        }
-
-                        <div class="cart-item-price">
-                            ${formatPrice(item.price)}
-                        </div>
-
-                    </div>
-
-
-                    <div class="cart-item-actions">
-
-                        <button
-                            class="remove-item"
-                            data-key="${item.key}"
-                            aria-label="Remove item"
-                        >
-
-                            <i class="fa-solid fa-trash"></i>
-
-                        </button>
-
-
-                        <div class="quantity-control">
-
-                            <button
-                                class="quantity-minus"
-                                data-key="${item.key}"
-                            >
-                                −
-                            </button>
-
-
-                            <span>
-                                ${item.quantity}
-                            </span>
-
-
-                            <button
-                                class="quantity-plus"
-                                data-key="${item.key}"
-                            >
-                                +
-                            </button>
-
-                        </div>
-
-                    </div>
-
-                `;
-
-
-                cartItemsContainer.appendChild(
-                    cartItem
-                );
-
-            }
-        );
+        setTimeout(hidePreloader, 600);
 
     }
 
+}
 
-    updateCartCount();
+window.addEventListener("load", typeWriter);
 
-    updateSubtotal();
+/* Safety fallback if a resource takes too long to load */
 
-    updateProductButtons();
+setTimeout(hidePreloader, 7000);
 
-    saveCart();
+
+/* =====================================
+   2. MOBILE NAVIGATION
+===================================== */
+
+const menuBtn = document.querySelector(".menu-btn");
+const navLinks = document.querySelector(".nav-links");
+
+function closeMenu() {
+
+    navLinks.classList.remove("active");
+
+    menuBtn.textContent = "☰";
+
+    menuBtn.setAttribute("aria-expanded", "false");
+
+    document.body.classList.remove("menu-open");
 
 }
 
+menuBtn.addEventListener("click", () => {
 
-/* =========================================================
-   ADD TO CART
-========================================================= */
+    const isOpen = navLinks.classList.toggle("active");
 
-function addToCart(
-    product,
-    size = null
-) {
+    menuBtn.setAttribute("aria-expanded", isOpen);
 
-    const key =
-        getCartKey(
-            product.id,
-            size
-        );
+    menuBtn.textContent = isOpen ? "✕" : "☰";
+
+    document.body.classList.toggle("menu-open", isOpen);
+
+});
 
 
-    const existing =
-        cart.find(
-            item =>
-                item.key === key
-        );
+/* Close navigation after selecting a link */
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+
+    link.addEventListener("click", closeMenu);
+
+});
 
 
-    if (existing) {
+/* Close menu when screen becomes desktop-sized */
 
-        existing.quantity += 1;
+window.addEventListener("resize", () => {
+
+    if (window.innerWidth > 760) {
+        closeMenu();
+    }
+
+});
 
 
-        showToast(
-            `${product.name} quantity increased`
-        );
+/* =====================================
+   3. SCROLL REVEAL
+===================================== */
 
-    } else {
+const revealElements = document.querySelectorAll(
+    ".reveal, .reveal-left, .reveal-right"
+);
 
-        cart.push({
+if ("IntersectionObserver" in window) {
 
-            key:
-                key,
+    const observer = new IntersectionObserver((entries, observer) => {
 
-            productId:
-                product.id,
+        entries.forEach(entry => {
 
-            name:
-                product.name,
+            if (entry.isIntersecting) {
 
-            price:
-                product.price,
+                entry.target.classList.add("active");
 
-            image:
-                product.image,
+                observer.unobserve(entry.target);
 
-            category:
-                product.category,
-
-            size:
-                size,
-
-            quantity:
-                1
+            }
 
         });
 
-
-        showToast(
-            `${product.name} added to cart`
-        );
-
-    }
-
-
-    renderCart();
-loadZakuProducts();
-
-}
-
-
-/* =========================================================
-   REMOVE CART ITEM
-========================================================= */
-
-function removeFromCart(key) {
-
-    const item =
-        cart.find(
-            product =>
-                product.key === key
-        );
-
-
-    cart =
-        cart.filter(
-            product =>
-                product.key !== key
-        );
-
-
-    renderCart();
-
-
-    if (item) {
-
-        showToast(
-            `${item.name} removed`
-        );
-
-    }
-
-}
-
-
-/* =========================================================
-   CHANGE QUANTITY
-========================================================= */
-
-function changeQuantity(
-    key,
-    amount
-) {
-
-    const item =
-        cart.find(
-            product =>
-                product.key === key
-        );
-
-
-    if (!item)
-        return;
-
-
-    item.quantity += amount;
-
-
-    if (item.quantity <= 0) {
-
-        removeFromCart(key);
-
-        return;
-
-    }
-
-
-    renderCart();
-
-}
-
-
-/* =========================================================
-   ADD BUTTONS — EVENT DELEGATION
-   This keeps Add buttons working for products loaded from Sheets.
-========================================================= */
-document.addEventListener(
-    "click",
-    event => {
-        const button = event.target.closest(".add-cart");
-        if (!button) return;
-
-        event.stopPropagation();
-
-        const card = button.closest(".product-card");
-        if (!card || button.disabled) return;
-
-        const product = getProductData(card);
-
-        if (product.status === "Sold out") {
-            showToast("This product is sold out");
-            return;
-        }
-
-        if (product.hasSize) {
-            openPreview(card);
-            return;
-        }
-
-        addToCart(product);
-        button.classList.add("added");
-
-        setTimeout(
-            () => button.classList.remove("added"),
-            450
-        );
-
-        if (cartCount) {
-            cartCount.classList.remove("bump");
-            void cartCount.offsetWidth;
-            cartCount.classList.add("bump");
-        }
-    }
-);
-
-/* =========================================================
-   CART ITEM BUTTONS
-========================================================= */
-
-if (cartItemsContainer) {
-
-    cartItemsContainer.addEventListener(
-        "click",
-        event => {
-
-            const removeButton =
-                event.target.closest(
-                    ".remove-item"
-                );
-
-
-            const minusButton =
-                event.target.closest(
-                    ".quantity-minus"
-                );
-
-
-            const plusButton =
-                event.target.closest(
-                    ".quantity-plus"
-                );
-
-
-            if (removeButton) {
-
-                removeFromCart(
-                    removeButton.dataset.key
-                );
-
-                return;
-
-            }
-
-
-            if (minusButton) {
-
-                changeQuantity(
-                    minusButton.dataset.key,
-                    -1
-                );
-
-                return;
-
-            }
-
-
-            if (plusButton) {
-
-                changeQuantity(
-                    plusButton.dataset.key,
-                    1
-                );
-
-            }
-
-        }
-    );
-
-}
-
-
-/* =========================================================
-   MOBILE MENU
-========================================================= */
-
-if (menuButton && navLinks) {
-
-    menuButton.addEventListener(
-        "click",
-        () => {
-
-            navLinks.classList.toggle(
-                "open"
-            );
-
-
-            const icon =
-                menuButton.querySelector(
-                    "i"
-                );
-
-
-            if (!icon)
-                return;
-
-
-            if (
-                navLinks.classList.contains(
-                    "open"
-                )
-            ) {
-
-                icon.classList.remove(
-                    "fa-bars"
-                );
-
-
-                icon.classList.add(
-                    "fa-xmark"
-                );
-
-            } else {
-
-                icon.classList.remove(
-                    "fa-xmark"
-                );
-
-
-                icon.classList.add(
-                    "fa-bars"
-                );
-
-            }
-
-        }
-    );
-
-}
-
-
-/* =========================================================
-   CLOSE MOBILE NAV
-========================================================= */
-
-document
-    .querySelectorAll(
-        ".nav-links a"
-    )
-    .forEach(
-        link => {
-
-            link.addEventListener(
-                "click",
-                () => {
-
-                    if (!navLinks)
-                        return;
-
-
-                    navLinks.classList.remove(
-                        "open"
-                    );
-
-
-                    if (!menuButton)
-                        return;
-
-
-                    const icon =
-                        menuButton.querySelector(
-                            "i"
-                        );
-
-
-                    if (!icon)
-                        return;
-
-
-                    icon.classList.remove(
-                        "fa-xmark"
-                    );
-
-
-                    icon.classList.add(
-                        "fa-bars"
-                    );
-
-                }
-            );
-
-        }
-    );
-
-
-/* =========================================================
-   PRODUCT FILTER
-========================================================= */
-function applyProductFilter(category) {
-    filters.forEach(item => item.classList.remove("active"));
-
-    const active = document.querySelector(
-        `.filter[data-filter="${CSS.escape(category)}"]`
-    );
-    if (active) active.classList.add("active");
-
-    products.forEach(product => {
-        const matches =
-            category === "all" ||
-            product.dataset.category === category;
-
-        if (matches) {
-            product.style.display = "";
-            requestAnimationFrame(() => {
-                product.style.opacity = "1";
-                product.style.transform = "translateY(0)";
-            });
-        } else {
-            product.style.opacity = "0";
-            product.style.transform = "translateY(15px)";
-            setTimeout(() => {
-                if (product.dataset.category !== category) {
-                    product.style.display = "none";
-                }
-            }, 250);
-        }
+    }, {
+        threshold: 0.12
     });
+
+    revealElements.forEach(element => {
+        observer.observe(element);
+    });
+
+} else {
+
+    revealElements.forEach(element => {
+        element.classList.add("active");
+    });
+
 }
 
-filters.forEach(filter => {
-    filter.addEventListener("click", () => {
-        applyProductFilter(filter.dataset.filter);
-    });
+
+/* =====================================
+   4. FOOTER YEAR
+===================================== */
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+
+/* =====================================
+   5. HEADER SCROLL EFFECT
+===================================== */
+
+const header = document.getElementById("header");
+
+function updateHeader() {
+
+    if (window.scrollY > 25) {
+
+        header.style.boxShadow =
+            "0 5px 25px rgba(32, 63, 54, .09)";
+
+    } else {
+
+        header.style.boxShadow = "none";
+
+    }
+
+}
+
+window.addEventListener("scroll", updateHeader, {
+    passive: true
 });
 
-/* =========================================================
-   CATEGORY CARDS
-========================================================= */
+updateHeader();
 
-document
-    .querySelectorAll(
-        "[data-category-link]"
-    )
-    .forEach(
-        card => {
 
-            card.addEventListener(
-                "click",
-                event => {
+/* =====================================
+   6. IMAGE FALLBACK
+===================================== */
 
-                    event.preventDefault();
+document.querySelectorAll("img").forEach(img => {
 
+    img.addEventListener("error", () => {
 
-                    const category =
-                        card.dataset.categoryLink;
+        img.style.backgroundColor = "#e3ece6";
 
+        img.style.objectFit = "contain";
 
-                    const filter =
-                        document.querySelector(
-                            `.filter[data-filter="${category}"]`
-                        );
+    });
 
+});
 
-                    if (filter) {
-
-                        filter.click();
-
-                    }
-
-
-                    const productsSection =
-                        document.getElementById(
-                            "products"
-                        );
-
-
-                    if (productsSection) {
-
-                        productsSection.scrollIntoView({
-                            behavior:
-                                "smooth"
-                        });
-
-                    }
-
-                }
-            );
-
-        }
-    );
-
-
-/* =========================================================
-   WISHLIST — EVENT DELEGATION
-========================================================= */
-document.addEventListener(
-    "click",
-    event => {
-        const button = event.target.closest(".wishlist");
-        if (!button) return;
-
-        event.stopPropagation();
-
-        const icon = button.querySelector("i");
-        if (!icon) return;
-
-        if (icon.classList.contains("fa-regular")) {
-            icon.classList.remove("fa-regular");
-            icon.classList.add("fa-solid");
-            button.style.color = "var(--gold-dark)";
-            showToast("Added to wishlist");
-        } else {
-            icon.classList.remove("fa-solid");
-            icon.classList.add("fa-regular");
-            button.style.color = "";
-        }
-    }
-);
-
-/* =========================================================
-   CART DRAWER
-========================================================= */
-
-function openCart() {
-
-    renderCart();
-
-
-    if (cartDrawer) {
-
-        cartDrawer.classList.add(
-            "open"
-        );
-
-    }
-
-
-    if (cartOverlay) {
-
-        cartOverlay.classList.add(
-            "open"
-        );
-
-    }
-
-
-    document.body.classList.add(
-        "no-scroll"
-    );
-
-}
-
-
-function hideCart() {
-
-    if (cartDrawer) {
-
-        cartDrawer.classList.remove(
-            "open"
-        );
-
-    }
-
-
-    if (cartOverlay) {
-
-        cartOverlay.classList.remove(
-            "open"
-        );
-
-    }
-
-
-    document.body.classList.remove(
-        "no-scroll"
-    );
-
-}
-
-
-if (cartButton) {
-
-    cartButton.addEventListener(
-        "click",
-        openCart
-    );
-
-}
-
-
-if (closeCart) {
-
-    closeCart.addEventListener(
-        "click",
-        hideCart
-    );
-
-}
-
-
-if (cartOverlay) {
-
-    cartOverlay.addEventListener(
-        "click",
-        hideCart
-    );
-
-}
-
-
-/* =========================================================
-   CREATE STARS
-========================================================= */
-
-function createStars(rating) {
-
-    let stars = "";
-
-
-    for (
-        let i = 1;
-        i <= 5;
-        i++
-    ) {
-
-        if (
-            i <=
-            Math.floor(rating)
-        ) {
-
-            stars +=
-                `<i class="fa-solid fa-star"></i>`;
-
-        } else {
-
-            stars +=
-                `<i class="fa-regular fa-star"></i>`;
-
-        }
-
-    }
-
-
-    return stars +
-        `<span>${rating}</span>`;
-
-}
-
-
-/* =========================================================
-   OPEN PRODUCT PREVIEW
-========================================================= */
-
-function openPreview(card) {
-
-    if (!previewOverlay)
-        return;
-
-
-    previewProduct =
-        getProductData(card);
-
-
-    selectedSize = null;
-
-
-    if (previewImage) {
-
-        previewImage.src =
-            previewProduct.image;
-
-
-        previewImage.alt =
-            previewProduct.name;
-
-    }
-
-
-    if (previewName) {
-
-        previewName.textContent =
-            previewProduct.name;
-
-    }
-
-
-    if (previewCategory) {
-
-        previewCategory.textContent =
-            previewProduct.category;
-
-    }
-
-
-    if (previewRating) {
-
-        previewRating.innerHTML =
-            createStars(
-                previewProduct.rating
-            );
-
-    }
-
-
-    if (previewDescription) {
-
-        previewDescription.textContent =
-            previewProduct.description;
-
-    }
-
-
-    if (previewPrice) {
-
-        previewPrice.textContent =
-            formatPrice(
-                previewProduct.price
-            );
-
-    }
-
-
-    if (sizeError) {
-
-        sizeError.classList.remove(
-            "show"
-        );
-
-    }
-
-
-    if (sizeOptions) {
-
-        sizeOptions.innerHTML =
-            "";
-
-    }
-
-
-    /*
-        SIZE LOGIC
-    */
-
-    if (
-        previewProduct.hasSize &&
-        previewProduct.sizes.length > 0
-    ) {
-
-        if (sizeSection) {
-
-            sizeSection.style.display =
-                "block";
-
-        }
-
-
-        if (selectedSizeText) {
-
-            selectedSizeText.textContent =
-                "Required";
-
-        }
-
-
-        previewProduct.sizes
-            .forEach(
-                size => {
-
-                    const button =
-                        document.createElement(
-                            "button"
-                        );
-
-
-                    button.type =
-                        "button";
-
-
-                    button.className =
-                        "size-option";
-
-
-                    button.textContent =
-                        size;
-
-
-                    button.dataset.size =
-                        size;
-
-
-                    button.addEventListener(
-                        "click",
-                        () => {
-
-                            document
-                                .querySelectorAll(
-                                    ".size-option"
-                                )
-                                .forEach(
-                                    item => {
-
-                                        item.classList.remove(
-                                            "selected"
-                                        );
-
-                                    }
-                                );
-
-
-                            button.classList.add(
-                                "selected"
-                            );
-
-
-                            selectedSize =
-                                size;
-
-
-                            if (
-                                selectedSizeText
-                            ) {
-
-                                selectedSizeText.textContent =
-                                    `Selected: ${size}`;
-
-                            }
-
-
-                            if (sizeError) {
-
-                                sizeError.classList.remove(
-                                    "show"
-                                );
-
-                            }
-
-                        }
-                    );
-
-
-                    if (sizeOptions) {
-
-                        sizeOptions.appendChild(
-                            button
-                        );
-
-                    }
-
-                }
-            );
-
-    } else {
-
-        if (sizeSection) {
-
-            sizeSection.style.display =
-                "none";
-
-        }
-
-    }
-
-
-    if (previewAdd) {
-
-        previewAdd.textContent =
-            "Add to Cart";
-
-
-        previewAdd.style.background =
-            "";
-
-        previewAdd.style.color =
-            "";
-
-    }
-
-
-    previewOverlay.classList.add(
-        "open"
-    );
-
-
-    document.body.classList.add(
-        "no-scroll"
-    );
-
-}
-
-
-/* =========================================================
-   QUICK VIEW BUTTONS — EVENT DELEGATION
-========================================================= */
-document.addEventListener(
-    "click",
-    event => {
-        const button = event.target.closest(".quick-view");
-        if (!button) return;
-
-        event.stopPropagation();
-
-        const card = button.closest(".product-card");
-        if (card) openPreview(card);
-    }
-);
-
-/* =========================================================
-   CLOSE PREVIEW
-========================================================= */
-
-function closePreview() {
-
-    if (previewOverlay) {
-
-        previewOverlay.classList.remove(
-            "open"
-        );
-
-    }
-
-
-    document.body.classList.remove(
-        "no-scroll"
-    );
-
-
-    previewProduct = null;
-
-    selectedSize = null;
-
-}
-
-
-if (previewClose) {
-
-    previewClose.addEventListener(
-        "click",
-        closePreview
-    );
-
-}
-
-
-if (previewOverlay) {
-
-    previewOverlay.addEventListener(
-        "click",
-        event => {
-
-            if (
-                event.target ===
-                previewOverlay
-            ) {
-
-                closePreview();
-
-            }
-
-        }
-    );
-
-}
-
-
-/* =========================================================
-   ADD FROM PREVIEW
-========================================================= */
-
-if (previewAdd) {
-
-    previewAdd.addEventListener(
-        "click",
-        () => {
-
-            if (!previewProduct)
-                return;
-
-
-            /*
-                If product requires a size,
-                make sure customer selected one.
-            */
-
-            if (
-                previewProduct.hasSize &&
-                !selectedSize
-            ) {
-
-                if (sizeError) {
-
-                    sizeError.classList.add(
-                        "show"
-                    );
-
-                }
-
-                return;
-
-            }
-
-
-            addToCart(
-                previewProduct,
-                selectedSize
-            );
-
-
-            previewAdd.textContent =
-                "Added to Cart ✓";
-
-
-            previewAdd.style.background =
-                "var(--success)";
-
-
-            previewAdd.style.color =
-                "white";
-
-
-            setTimeout(
-                () => {
-
-                    closePreview();
-
-
-                    previewAdd.textContent =
-                        "Add to Cart";
-
-
-                    previewAdd.style.background =
-                        "";
-
-
-                    previewAdd.style.color =
-                        "";
-
-                },
-                700
-            );
-
-        }
-    );
-
-}
-
-
-/* =========================================================
-   SEARCH
-========================================================= */
-
-const searchButton =
-    document.getElementById(
-        "searchButton"
-    );
-
-
-if (searchButton) {
-
-    searchButton.addEventListener(
-        "click",
-        () => {
-
-            const search =
-                prompt(
-                    "Search Zaku products:"
-                );
-
-
-            if (!search)
-                return;
-
-
-            const query =
-                search
-                    .toLowerCase()
-                    .trim();
-
-
-            let found = false;
-
-
-            products.forEach(
-                product => {
-
-                    const name =
-                        (
-                            product.dataset.name ||
-                            ""
-                        )
-                            .toLowerCase();
-
-
-                    const category =
-                        (
-                            product.dataset.category ||
-                            ""
-                        )
-                            .toLowerCase();
-
-
-                    const type =
-                        (
-                            product.dataset.type ||
-                            ""
-                        )
-                            .toLowerCase();
-
-
-                    const matches =
-                        name.includes(query) ||
-                        category.includes(query) ||
-                        type.includes(query);
-
-
-                    if (matches) {
-
-                        product.style.display =
-                            "";
-
-
-                        product.style.opacity =
-                            "1";
-
-
-                        found = true;
-
-                    } else {
-
-                        product.style.display =
-                            "none";
-
-                    }
-
-                }
-            );
-
-
-            const productsSection =
-                document.getElementById(
-                    "products"
-                );
-
-
-            if (productsSection) {
-
-                productsSection.scrollIntoView({
-                    behavior:
-                        "smooth"
-                });
-
-            }
-
-
-            if (!found) {
-
-                showToast(
-                    "No Zaku product found"
-                );
-
-            }
-
-        }
-    );
-
-}
-
-
-/* =========================================================
-   CHECKOUT
-   CONNECT TO ZAKU1.HTML
-========================================================= */
-
-if (checkoutButton) {
-
-    checkoutButton.addEventListener(
-        "click",
-        () => {
-
-            /*
-                Do not allow checkout
-                when cart is empty.
-            */
-
-            if (cart.length === 0) {
-
-                showToast(
-                    "Your cart is empty"
-                );
-
-                return;
-
-            }
-
-
-            /*
-                Calculate subtotal.
-            */
-
-            const subtotal =
-                cart.reduce(
-                    (
-                        total,
-                        item
-                    ) => {
-
-                        return total +
-                            (
-                                Number(
-                                    item.price || 0
-                                ) *
-                                Number(
-                                    item.quantity || 1
-                                )
-                            );
-
-                    },
-                    0
-                );
-
-
-            /*
-                Delivery starts at 0.
-
-                The checkout page can later
-                calculate/change delivery
-                based on the customer's
-                location.
-            */
-
-            const delivery = 0;
-
-
-            const total =
-                subtotal +
-                delivery;
-
-
-            /*
-                Create checkout data.
-
-                This is what zaku1.html
-                will read.
-            */
-
-            const checkoutData = {
-
-                items:
-                    cart.map(
-                        item => ({
-
-                            key:
-                                item.key,
-
-                            productId:
-                                item.productId,
-
-                            name:
-                                item.name,
-
-                            price:
-                                Number(
-                                    item.price || 0
-                                ),
-
-                            image:
-                                item.image,
-
-                            category:
-                                item.category,
-
-                            size:
-                                item.size || null,
-
-                            quantity:
-                                Number(
-                                    item.quantity || 1
-                                )
-
-                        })
-                    ),
-
-                subtotal:
-                    subtotal,
-
-                delivery:
-                    delivery,
-
-                total:
-                    total,
-
-                paymentMethod:
-                    "Bank Transfer",
-
-                paymentStatus:
-                    "Pending Verification",
-
-                createdAt:
-                    new Date().toISOString()
-
-            };
-
-
-            /*
-                Save checkout information.
-
-                zaku1.html will retrieve
-                this using:
-
-                localStorage.getItem(
-                    "zakuCheckout"
-                )
-            */
-
-            try {
-
-                localStorage.setItem(
-                    "zakuCheckout",
-                    JSON.stringify(
-                        checkoutData
-                    )
-                );
-
-            } catch (error) {
-
-                console.error(
-                    "Could not save checkout data:",
-                    error
-                );
-
-
-                showToast(
-                    "Unable to open checkout"
-                );
-
-
-                return;
-
-            }
-
-
-            /*
-                Close cart drawer first.
-            */
-
-            hideCart();
-
-
-            /*
-                Open the actual checkout page.
-
-                IMPORTANT:
-                zaku1.html must be in the
-                SAME FOLDER as index.html.
-            */
-
-            window.location.href =
-                "zaku1.html";
-
-        }
-    );
-
-}
-
-
-/* =========================================================
-   NEWSLETTER
-========================================================= */
-
-const newsletter =
-    document.querySelector(
-        ".newsletter-form"
-    );
-
-
-if (newsletter) {
-
-    newsletter.addEventListener(
-        "submit",
-        event => {
-
-            event.preventDefault();
-
-
-            const button =
-                newsletter.querySelector(
-                    "button"
-                );
-
-
-            if (!button)
-                return;
-
-
-            const original =
-                button.textContent;
-
-
-            button.textContent =
-                "Subscribed ✓";
-
-
-            setTimeout(
-                () => {
-
-                    button.textContent =
-                        original;
-
-
-                    newsletter.reset();
-
-                },
-                2000
-            );
-
-        }
-    );
-
-}
-
-
-/* =========================================================
-   ESC KEY
-========================================================= */
-
-document.addEventListener(
-    "keydown",
-    event => {
-
-        if (
-            event.key === "Escape"
-        ) {
-
-            hideCart();
-
-            closePreview();
-
-        }
-
-    }
-);
-
-
-/* =========================================================
-   PRELOADER
-========================================================= */
-
-const preloader =
-    document.getElementById(
-        "zaku-preloader"
-    );
-
-
-const progress =
-    document.getElementById(
-        "loading-progress"
-    );
-
-
-const percent =
-    document.getElementById(
-        "loading-percent"
-    );
-
-
-const status =
-    document.getElementById(
-        "loading-status"
-    );
-
-
-let loading = 0;
-
-
-const messages = [
-
-    "PREPARING ZAKU",
-
-    "LOADING COLLECTION",
-
-    "PREPARING PRODUCTS",
-
-    "CURATING YOUR STYLE",
-
-    "ALMOST READY"
-
-];
-
-
-if (
-    preloader &&
-    progress &&
-    percent &&
-    status
-) {
-
-    const loader =
-        setInterval(
-            () => {
-
-                loading +=
-                    Math.floor(
-                        Math.random() * 4
-                    ) + 1;
-
-
-                if (loading >= 100) {
-
-                    loading = 100;
-
-
-                    clearInterval(
-                        loader
-                    );
-
-
-                    status.textContent =
-                        "WELCOME TO ZAKU";
-
-
-                    setTimeout(
-                        () => {
-
-                            preloader.classList.add(
-                                "hide"
-                            );
-
-                        },
-                        600
-                    );
-
-                }
-
-
-                progress.style.width =
-                    loading + "%";
-
-
-                percent.textContent =
-                    loading + "%";
-
-
-                if (loading < 25) {
-
-                    status.textContent =
-                        messages[0];
-
-                } else if (loading < 50) {
-
-                    status.textContent =
-                        messages[1];
-
-                } else if (loading < 75) {
-
-                    status.textContent =
-                        messages[2];
-
-                } else if (loading < 95) {
-
-                    status.textContent =
-                        messages[3];
-
-                } else {
-
-                    status.textContent =
-                        messages[4];
-
-                }
-
-            },
-            45
-        );
-
-}
-
-
-/* =========================================================
-   GOOGLE SHEETS PRODUCT STORE
-========================================================= */
-
-function escapeHtml(value) {
-    return String(value ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#039;");
-}
-
-
-function normalizeProduct(raw) {
-
-    const sizes = Array.isArray(raw.sizes)
-        ? raw.sizes
-        : String(raw.sizes || "")
-            .split(",")
-            .map(s => s.trim())
-            .filter(Boolean);
-
-
-    return {
-
-        id:
-            String(raw.id || ""),
-
-        name:
-            String(raw.name || "Product"),
-
-        price:
-            Number(raw.price || 0),
-
-        image:
-            String(raw.image || ""),
-
-        category:
-            String(raw.category || "").toLowerCase(),
-
-        type:
-            String(
-                raw.type ||
-                raw.category ||
-                ""
-            ),
-
-        rating:
-            Number(raw.rating || 0),
-
-        description:
-            String(raw.description || ""),
-
-        hasSize:
-            raw.hasSize === true ||
-            String(raw.hasSize).toLowerCase() === "true",
-
-        sizes:
-            sizes,
-
-        badge:
-            String(raw.badge || ""),
-
-        badgeStyle:
-            String(raw.badgeStyle || ""),
-
-        status:
-            String(raw.status || "Available"),
-
-        stockQty:
-            Number(raw.stockQty || 0)
-
-    };
-
-}
-
-
-/* =========================================================
-   RENDER PRODUCT CARD
-========================================================= */
-
-function renderProductCard(raw) {
-
-    const p =
-        normalizeProduct(raw);
-
-
-    const status =
-        p.status;
-
-
-    let statusBadge = "";
-
-
-    if (status === "Sold out") {
-
-        statusBadge =
-            "SOLD OUT";
-
-    } else if (status === "About to finish") {
-
-        statusBadge =
-            "ABOUT TO FINISH";
-
-    } else {
-
-        statusBadge =
-            p.badge;
-
-    }
-
-
-    const badgeClass =
-        status === "Sold out" ||
-        p.badgeStyle === "sale"
-            ? "badge sale"
-            : "badge";
-
-
-    const hasBadge =
-        Boolean(statusBadge);
-
-
-    const disabled =
-        status === "Sold out";
-
-
-    const sizes =
-        p.sizes.join(",");
-
-
-    return `
-
-        <article
-
-            class="product-card"
-
-            data-id="${escapeHtml(p.id)}"
-
-            data-category="${escapeHtml(p.category)}"
-
-            data-name="${escapeHtml(p.name)}"
-
-            data-price="${p.price}"
-
-            data-image="${escapeHtml(p.image)}"
-
-            data-type="${escapeHtml(p.type)}"
-
-            data-rating="${p.rating}"
-
-            data-sizes="${escapeHtml(sizes)}"
-
-            data-has-size="${p.hasSize}"
-
-            data-description="${escapeHtml(p.description)}"
-
-            data-status="${escapeHtml(status)}"
-
-            data-stock-qty="${p.stockQty}"
-
-            data-badge="${escapeHtml(p.badge)}"
-
-            data-badge-style="${escapeHtml(p.badgeStyle)}"
-
-        >
-
-            <div class="product-image">
-
-                ${
-                    hasBadge
-                        ? `
-                            <span class="${badgeClass}">
-                                ${escapeHtml(statusBadge)}
-                            </span>
-                          `
-                        : ""
-                }
-
-
-                <button
-                    class="wishlist"
-                    aria-label="Add to wishlist"
-                >
-
-                    <i class="fa-regular fa-heart"></i>
-
-                </button>
-
-
-                <img
-
-                    src="${escapeHtml(p.image)}"
-
-                    alt="${escapeHtml(p.name)}"
-
-                    loading="lazy"
-
-                    onerror="this.style.display='none';"
-
-                >
-
-
-                <button class="quick-view">
-
-                    Quick View
-
-                </button>
-
-            </div>
-
-
-            <div class="product-info">
-
-
-                <span class="product-category">
-
-                    ${escapeHtml(p.type)}
-
-                </span>
-
-
-                <h3>
-
-                    ${escapeHtml(p.name)}
-
-                </h3>
-
-
-                <div class="rating">
-
-                    ${createStars(p.rating)}
-
-                </div>
-
-
-                <div class="product-bottom">
-
-
-                    <strong>
-
-                        ${formatPrice(p.price)}
-
-                    </strong>
-
-
-                    <button
-                        class="add-cart"
-                        ${disabled ? "disabled" : ""}
-                    >
-
-                        <i class="${
-                            disabled
-                                ? "fa-solid fa-ban"
-                                : "fa-solid fa-plus"
-                        }"></i>
-
-
-                        <span class="add-text">
-
-                            ${
-                                disabled
-                                    ? "Sold Out"
-                                    : "Add"
-                            }
-
-                        </span>
-
-                    </button>
-
-                </div>
-
-            </div>
-
-        </article>
-
-    `;
-
-}
-
-
-/* =========================================================
-   RENDER BUILT-IN PRODUCTS
-========================================================= */
-
-function renderBuiltInProducts() {
-
-    const grid =
-        document.getElementById(
-            "productGrid"
-        );
-
-
-    if (!grid)
-        return;
-
-
-    if (
-        typeof ZAKU_DEFAULT_PRODUCTS ===
-        "undefined"
-    ) {
-
-        console.warn(
-            "ZAKU_DEFAULT_PRODUCTS is not defined."
-        );
-
-        grid.innerHTML = `
-            <p style="grid-column:1/-1;text-align:center;">
-                Unable to load products.
-            </p>
-        `;
-
-        return;
-
-    }
-
-
-    grid.innerHTML =
-        ZAKU_DEFAULT_PRODUCTS
-            .map(renderProductCard)
-            .join("");
-
-
-    products =
-        Array.from(
-            grid.querySelectorAll(
-                ".product-card"
-            )
-        );
-
-
-    addButtons =
-        Array.from(
-            grid.querySelectorAll(
-                ".add-cart"
-            )
-        );
-
-
-    updateProductButtons();
-
-}
-
-
-/* =========================================================
-   LOAD PRODUCTS FROM GOOGLE SHEETS
-========================================================= */
-
-async function loadZakuProducts() {
-
-    const grid =
-        document.getElementById(
-            "productGrid"
-        );
-
-
-    if (!grid) {
-
-        console.error(
-            "productGrid element was not found."
-        );
-
-        return;
-
-    }
-
-
-    /*
-        Show loading message
-    */
-
-    grid.innerHTML = `
-
-        <div
-            class="zaku-products-loading"
-            id="zakuProductsLoading"
-        >
-
-            <div class="zaku-loading-dot"></div>
-
-            <span>
-                LOADING ZAKU COLLECTION
-            </span>
-
-        </div>
-
-    `;
-
-
-    /*
-        Check API URL
-    */
-
-    if (
-        !ZAKU_PRODUCTS_API ||
-        ZAKU_PRODUCTS_API.includes(
-            "PASTE_YOUR_"
-        )
-    ) {
-
-        console.warn(
-            "Zaku API URL is missing."
-        );
-
-
-        if (
-            typeof ZAKU_DEFAULT_PRODUCTS !==
-            "undefined"
-        ) {
-
-            renderBuiltInProducts();
-
-        }
-
-
-        return;
-
-    }
-
-
-    try {
-
-        console.log(
-            "Loading Zaku products..."
-        );
-
-
-        const response =
-            await fetch(
-
-                `${ZAKU_PRODUCTS_API}?action=getProducts&t=${Date.now()}`,
-
-                {
-                    method: "GET",
-
-                    cache: "no-store"
-
-                }
-
-            );
-
-
-        if (!response.ok) {
-
-            throw new Error(
-                `HTTP Error ${response.status}`
-            );
-
-        }
-
-
-        const result =
-            await response.json();
-
-
-        console.log(
-            "Zaku API response:",
-            result
-        );
-
-
-        if (
-            !result.success ||
-            !Array.isArray(
-                result.products
-            )
-        ) {
-
-            throw new Error(
-                result.message ||
-                "Invalid product API response"
-            );
-
-        }
-
-
-        /*
-            If Sheet has no products,
-            show built-in products instead.
-        */
-
-        if (
-            result.products.length === 0
-        ) {
-
-            console.warn(
-                "Google Sheet returned zero products."
-            );
-
-
-            if (
-                typeof ZAKU_DEFAULT_PRODUCTS !==
-                "undefined"
-            ) {
-
-                renderBuiltInProducts();
-
-            } else {
-
-                grid.innerHTML = `
-
-                    <p
-                        style="
-                            grid-column:1/-1;
-                            text-align:center;
-                        "
-                    >
-                        No products available yet.
-                    </p>
-
-                `;
-
-            }
-
-
-            return;
-
-        }
-
-
-        /*
-            Render Google Sheet products
-        */
-
-        grid.innerHTML =
-            result.products
-                .map(
-                    renderProductCard
-                )
-                .join("");
-
-
-        products =
-            Array.from(
-                grid.querySelectorAll(
-                    ".product-card"
-                )
-            );
-
-
-        addButtons =
-            Array.from(
-                grid.querySelectorAll(
-                    ".add-cart"
-                )
-            );
-
-
-        zakuProductsReady =
-            true;
-
-
-        updateProductButtons();
-
-
-        /*
-            Restore active category filter
-        */
-
-        const activeFilter =
-            document.querySelector(
-                ".filter.active"
-            );
-
-
-        if (activeFilter) {
-
-            applyProductFilter(
-                activeFilter.dataset.filter
-            );
-
-        }
-
-
-        console.log(
-            `${result.products.length} Zaku products loaded successfully.`
-        );
-
-    }
-
-
-    catch (error) {
-
-        console.error(
-            "Zaku product API failed:",
-            error
-        );
-
-
-        /*
-            IMPORTANT:
-            Do not leave the product
-            section completely blank.
-        */
-
-        if (
-            typeof ZAKU_DEFAULT_PRODUCTS !==
-            "undefined"
-        ) {
-
-            console.warn(
-                "Using built-in Zaku products."
-            );
-
-
-            renderBuiltInProducts();
-
-        } else {
-
-            grid.innerHTML = `
-
-                <div
-                    style="
-                        grid-column:1/-1;
-                        text-align:center;
-                        padding:40px 20px;
-                    "
-                >
-
-                    <h3>
-                        Products could not be loaded.
-                    </h3>
-
-                    <p>
-                        Please refresh the page.
-                    </p>
-
-                </div>
-
-            `;
-
-        }
-
-    }
-
-}
-
-
-/* =========================================================
-   INITIALIZE ZAKU SHOP
-========================================================= */
-
-document.addEventListener(
-    "DOMContentLoaded",
-    () => {
-
-        /*
-            Render saved cart
-        */
-
-        renderCart();
-
-
-        /*
-            Load products from
-            Google Sheets
-        */
-
-        loadZakuProducts();
-
-    }
-);
-    
-    
-    </script>
+</script>
 
 </body>
-
 </html>
