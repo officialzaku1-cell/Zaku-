@@ -1,0 +1,855 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZAKU Typing Speed Test</title>
+
+<style>
+:root {
+    --bg: #0b1110;
+    --panel: #121b18;
+    --panel2: #18231f;
+    --text: #f2f5f1;
+    --muted: #8c9a92;
+    --accent: #f4a261;
+    --green: #4ade80;
+    --red: #ff6464;
+    --border: rgba(255,255,255,.08);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 25px;
+}
+
+button, select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.app {
+    max-width: 1100px;
+    margin: auto;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 45px;
+    gap: 20px;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: 900;
+    letter-spacing: 4px;
+}
+
+.logo span {
+    color: var(--accent);
+}
+
+.header-tag {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.hero {
+    margin-bottom: 30px;
+}
+
+.eyebrow {
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+h1 {
+    font-size: clamp(30px, 5vw, 48px);
+    letter-spacing: -1.5px;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 650px;
+}
+
+.settings {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px;
+    margin-bottom: 20px;
+    align-items: center;
+}
+
+.setting-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.setting-label {
+    color: var(--muted);
+    font-size: 12px;
+    margin-right: 5px;
+}
+
+.option {
+    border: 1px solid var(--border);
+    background: var(--panel2);
+    color: var(--muted);
+    padding: 9px 13px;
+    border-radius: 9px;
+    font-size: 13px;
+    transition: .2s;
+}
+
+.option:hover {
+    border-color: var(--accent);
+    color: var(--text);
+}
+
+.option.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #17120d;
+    font-weight: 800;
+}
+
+select {
+    background: var(--panel2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 10px 12px;
+    border-radius: 9px;
+    outline: none;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.stat {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+}
+
+.stat-label {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+
+.stat-value {
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.stat-unit {
+    font-size: 12px;
+    color: var(--muted);
+    margin-left: 4px;
+}
+
+.progress-wrap {
+    height: 5px;
+    background: #26332d;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.progress {
+    height: 100%;
+    width: 0%;
+    background: var(--accent);
+    transition: width .15s linear;
+}
+
+.test-panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 28px;
+    position: relative;
+}
+
+.test-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+    gap: 12px;
+}
+
+.test-status {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.timer {
+    color: var(--accent);
+    font-size: 24px;
+    font-weight: 900;
+}
+
+.text-display {
+    font-size: clamp(18px, 2.3vw, 23px);
+    line-height: 1.9;
+    letter-spacing: .2px;
+    min-height: 180px;
+    max-height: 240px;
+    overflow-y: auto;
+    color: #66756b;
+    word-break: break-word;
+    white-space: pre-wrap;
+    user-select: none;
+}
+
+.text-display span.correct {
+    color: var(--green);
+}
+
+.text-display span.incorrect {
+    color: var(--red);
+    background: rgba(255,100,100,.13);
+    border-radius: 3px;
+}
+
+.text-display span.current {
+    position: relative;
+}
+
+.text-display span.current::before {
+    content: "";
+    position: absolute;
+    left: -2px;
+    top: 3px;
+    bottom: 0;
+    width: 2px;
+    background: var(--accent);
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+.input-area {
+    margin-top: 25px;
+}
+
+#typingInput {
+    width: 100%;
+    min-height: 125px;
+    resize: vertical;
+    background: #0d1511;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    font-size: 17px;
+    line-height: 1.7;
+    outline: none;
+    transition: .2s;
+}
+
+#typingInput:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(244,162,97,.08);
+}
+
+#typingInput:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.control-left, .control-right {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    border: none;
+    border-radius: 10px;
+    padding: 12px 18px;
+    font-weight: 800;
+    transition: .2s;
+}
+
+.btn-primary {
+    background: var(--accent);
+    color: #17120d;
+}
+
+.btn-primary:hover {
+    background: #ffc18d;
+    transform: translateY(-1px);
+}
+
+.btn-secondary {
+    background: var(--panel2);
+    border: 1px solid var(--border);
+    color: var(--text);
+}
+
+.btn-secondary:hover {
+    border-color: var(--accent);
+}
+
+.hint {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 18px;
+    line-height: 1.6;
+}
+
+.result {
+    display: none;
+    margin-top: 20px;
+    background: linear-gradient(135deg, #1b2a22, #111916);
+    border: 1px solid rgba(244,162,97,.3);
+    border-radius: 18px;
+    padding: 28px;
+    animation: rise .35s ease;
+}
+
+@keyframes rise {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.result h2 {
+    font-size: 26px;
+    margin-bottom: 8px;
+}
+
+.result-sub {
+    color: var(--muted);
+    margin-bottom: 25px;
+}
+
+.result-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.result-item {
+    background: rgba(0,0,0,.2);
+    padding: 18px;
+    border-radius: 12px;
+}
+
+.result-item small {
+    display: block;
+    color: var(--muted);
+    margin-bottom: 9px;
+}
+
+.result-item strong {
+    font-size: 27px;
+}
+
+.result-actions {
+    margin-top: 20px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.best-row {
+    margin-top: 18px;
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    margin: 40px 0 15px;
+}
+
+footer strong {
+    color: var(--accent);
+}
+
+@media(max-width: 750px) {
+    body { padding: 16px; }
+    header { margin-bottom: 30px; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .result-grid { grid-template-columns: repeat(2, 1fr); }
+    .test-panel { padding: 18px; }
+    .settings { padding: 14px; }
+}
+
+@media(max-width: 430px) {
+    .header-tag { display: none; }
+    .stat { padding: 15px; }
+    .stat-value { font-size: 25px; }
+    .test-top { align-items: flex-start; }
+    .controls { align-items: stretch; }
+    .control-left, .control-right { width: 100%; }
+    .control-left .btn, .control-right .btn { flex: 1; }
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<header>
+    <div class="logo">ZA<span>K</span>U</div>
+    <div class="header-tag">TRAIN YOUR SPEED. MASTER YOUR FLOW.</div>
+</header>
+
+<section class="hero">
+    <div class="eyebrow">Typing Performance Lab</div>
+    <h1>Make every keystroke count.</h1>
+    <p>
+        Practice typing, measure your performance, and build the speed
+        and accuracy you need. Your progress begins with one test.
+    </p>
+</section>
+
+<section class="settings">
+    <div class="setting-group">
+        <span class="setting-label">TIME</span>
+        <button class="option active" data-time="30">30s</button>
+        <button class="option" data-time="60">60s</button>
+        <button class="option" data-time="120">120s</button>
+    </div>
+
+    <div class="setting-group">
+        <span class="setting-label">LEVEL</span>
+        <select id="difficulty">
+            <option value="beginner">Beginner</option>
+            <option value="intermediate" selected>Intermediate</option>
+            <option value="advanced">Advanced</option>
+        </select>
+    </div>
+</section>
+
+<section class="stats">
+    <div class="stat">
+        <div class="stat-label">Typing Speed</div>
+        <div class="stat-value" id="wpm">0<span class="stat-unit">WPM</span></div>
+    </div>
+    <div class="stat">
+        <div class="stat-label">Accuracy</div>
+        <div class="stat-value" id="accuracy">100<span class="stat-unit">%</span></div>
+    </div>
+    <div class="stat">
+        <div class="stat-label">Characters</div>
+        <div class="stat-value" id="cpm">0<span class="stat-unit">CPM</span></div>
+    </div>
+    <div class="stat">
+        <div class="stat-label">Errors</div>
+        <div class="stat-value" id="errors">0</div>
+    </div>
+</section>
+
+<div class="progress-wrap">
+    <div class="progress" id="progress"></div>
+</div>
+
+<section class="test-panel">
+    <div class="test-top">
+        <div class="test-status" id="status">Ready when you are · Click the text box to begin</div>
+        <div class="timer" id="timer">00:30</div>
+    </div>
+
+    <div class="text-display" id="textDisplay"></div>
+
+    <div class="input-area">
+        <textarea id="typingInput"
+            placeholder="Click here and start typing the passage above..."
+            spellcheck="false"
+            autocapitalize="off"
+            autocomplete="off"
+            autocorrect="off"></textarea>
+    </div>
+
+    <div class="controls">
+        <div class="control-left">
+            <button class="btn btn-primary" id="startBtn">Start Test</button>
+            <button class="btn btn-secondary" id="restartBtn">Restart</button>
+        </div>
+        <div class="control-right">
+            <button class="btn btn-secondary" id="newTextBtn">New Passage ↻</button>
+        </div>
+    </div>
+
+    <div class="hint">
+        Tip: Focus on accuracy before speed. The timer begins when you type
+        your first character. Backspace is allowed.
+    </div>
+</section>
+
+<section class="result" id="result">
+    <h2 id="resultTitle">Test complete!</h2>
+    <div class="result-sub" id="resultMessage">Great work. Keep practicing.</div>
+
+    <div class="result-grid">
+        <div class="result-item">
+            <small>Final WPM</small>
+            <strong id="finalWpm">0</strong>
+        </div>
+        <div class="result-item">
+            <small>Accuracy</small>
+            <strong id="finalAccuracy">0%</strong>
+        </div>
+        <div class="result-item">
+            <small>Correct Characters</small>
+            <strong id="finalCorrect">0</strong>
+        </div>
+        <div class="result-item">
+            <small>Errors</small>
+            <strong id="finalErrors">0</strong>
+        </div>
+    </div>
+
+    <div class="best-row">
+        <span>Personal best</span>
+        <strong id="personalBest">0 WPM</strong>
+    </div>
+
+    <div class="result-actions">
+        <button class="btn btn-primary" id="againBtn">Try Again</button>
+        <button class="btn btn-secondary" id="shareBtn">Copy Results</button>
+    </div>
+</section>
+
+<footer>
+    Built for better habits, sharper focus, and faster fingers · <strong>ZAKU</strong>
+</footer>
+
+</div>
+
+<script>
+
+
+
+
+const passages = {
+    beginner: [
+        `The best way to improve your typing is to practice a little every day. Stay calm, keep your fingers relaxed, and focus on accuracy before speed. Small steps can lead to big results. When you begin learning something new, it is normal to make mistakes. Do not allow those mistakes to discourage you. Instead, take your time and understand where you need to improve. With regular practice, your fingers will become more familiar with the keyboard. You will gradually begin to type words without thinking about every individual letter. Remember that progress does not happen overnight. Every minute you spend practicing brings you closer to your goal. Keep learning, stay patient, and enjoy the process.`,
+
+        `Learning a new skill takes time and patience. When you practice regularly, your confidence grows. Keep your eyes on the screen and allow your fingers to learn the rhythm of each word. Some days may feel easier than others, but consistency is what matters most. Try to create a quiet environment where you can concentrate. Avoid looking down at the keyboard whenever possible. Start slowly and make sure your fingers are pressing the correct keys. As your accuracy improves, you can gradually increase your speed. Set small goals and celebrate every improvement. Eventually, typing will become more comfortable and natural. Your effort today can become a valuable skill tomorrow.`,
+
+        `Technology helps people learn, work, and communicate. Typing is an important skill that makes these activities easier. A few minutes of daily practice can make a real difference. Students use computers to complete assignments, research information, and prepare presentations. Professionals rely on typing to write reports, send emails, and communicate with colleagues. Being able to type comfortably can save time and reduce frustration. It also allows you to focus more on the ideas you want to express. Learning keyboard skills is useful for almost everyone. Whether you are a student, business owner, or creative person, improving your typing can support your daily activities.`,
+
+        `A healthy routine can help you become a better learner. Begin your day with a clear plan and choose a few important tasks to complete. Take short breaks when you feel tired, and remember to drink enough water. Sitting in one position for too long may make your body uncomfortable. Stretch your fingers, relax your shoulders, and return to your work with renewed attention. Good habits often produce better results than rushed efforts. When you organize your time properly, you can practice without feeling overwhelmed. A balanced routine makes learning easier and more enjoyable. Small improvements in your daily habits can create meaningful changes over time.`,
+
+        `Every person learns at a different pace. Some people understand new ideas quickly, while others need more time and repetition. Neither approach makes someone less capable. What matters is the willingness to continue learning. When a task feels difficult, divide it into smaller steps. Focus on one part at a time until you understand it clearly. Ask questions whenever you are confused, and use feedback to improve your work. Avoid comparing your progress with someone else's journey. Your greatest competition is the person you were yesterday. With patience, effort, and determination, you can develop skills that once seemed impossible.`,
+
+        `Reading and writing are useful skills that support learning throughout life. When you read regularly, you discover new ideas and become familiar with different ways of expressing thoughts. Writing allows you to organize those thoughts and share them with other people. Typing makes digital writing faster and more convenient. You can practice by copying short stories, preparing notes, or writing about your experiences. Choose topics that interest you because enjoyment makes practice easier. Over time, your vocabulary may grow and your sentences may become clearer. Learning to communicate effectively is an investment that can benefit you in school, work, and everyday life.`
+    ],
+
+    intermediate: [
+        `Consistency is more valuable than occasional bursts of effort. When you develop a steady routine, your brain begins to recognize patterns and your fingers respond with greater confidence. Progress is built one focused session at a time. It is helpful to measure your performance without becoming obsessed with numbers. Notice whether your accuracy improves and whether you feel more comfortable using different parts of the keyboard. Practice passages that contain punctuation, longer words, and a variety of sentence structures. These challenges prepare you for realistic typing situations. Give yourself enough time to develop good habits. Eventually, the combination of repetition and attention will produce noticeable improvements.`,
+
+        `Every successful project begins with a clear objective, a practical plan, and the willingness to adapt. Challenges are not signs of failure; they are opportunities to understand what works and improve the process. Before starting a difficult task, identify the resources you need and decide how you will measure success. Break the work into manageable stages and review your progress regularly. If something does not work as expected, examine the situation carefully rather than abandoning the entire plan. Creative solutions often emerge when people remain curious and flexible. Effective problem solving requires patience, observation, and a willingness to learn from experience.`,
+
+        `Digital skills are becoming essential in modern workplaces. Clear communication, efficient typing, and thoughtful problem solving help professionals complete tasks accurately while making better use of their time. Many organizations depend on digital documents, online meetings, spreadsheets, and project management platforms. Employees who understand these tools can collaborate more effectively with their teams. However, technical ability alone is not enough. Reliability, organization, and good judgment are equally important. People must learn how to protect information, verify details, and communicate respectfully. Developing a balanced combination of technical and interpersonal skills can create valuable opportunities in different industries.`,
+
+        `Good communication is the foundation of successful teamwork. People must understand their responsibilities, share information clearly, and listen carefully when others express their concerns. Misunderstandings can occur when instructions are incomplete or assumptions are not discussed. A thoughtful team creates opportunities for questions and constructive feedback. Members should acknowledge different perspectives and focus on finding practical solutions. When everyone understands the common objective, cooperation becomes easier. Strong communication also builds trust, which is essential when projects become challenging. Teams that combine respect, accountability, and consistent effort are more likely to achieve meaningful results.`,
+
+        `Time management is not simply about filling every available minute with activity. It involves choosing the right priorities and giving important tasks the attention they deserve. Begin by identifying deadlines and estimating how long each activity may require. Avoid unnecessary distractions when working on demanding assignments. If a task appears overwhelming, divide it into smaller sections and complete them gradually. Remember to include breaks because concentration naturally changes throughout the day. Reviewing your schedule can help you identify habits that waste time. Effective planning creates space for both productive work and personal relaxation, allowing you to maintain a sustainable routine.`,
+
+        `The internet provides access to an enormous amount of information, but not every source is reliable. Responsible users examine where information comes from and whether the evidence supports its claims. They compare multiple sources, identify possible bias, and distinguish facts from opinions. This process is particularly important when researching academic topics or making financial decisions. Sharing information without checking it can create confusion and spread inaccurate claims. Digital literacy includes understanding privacy, security, and respectful online communication. By developing careful research habits, people can use technology more confidently and make informed decisions in an increasingly connected world.`
+    ],
+
+    advanced: [
+        `Efficiency is not merely about completing tasks quickly; it is about maintaining precision, consistency, and thoughtful judgment under pressure. The most capable professionals understand when to accelerate and when accuracy deserves their full attention. In environments where information changes rapidly, reliable performance depends on preparation, adaptability, and a clear understanding of priorities. Individuals who establish effective routines are often better equipped to manage demanding workloads without sacrificing quality. They recognize that sustainable productivity requires adequate rest, realistic expectations, and deliberate improvement. Rather than relying exclusively on motivation, they develop systems that encourage progress even when circumstances become difficult.`,
+
+        `Innovation flourishes when curiosity meets disciplined experimentation. Instead of accepting familiar limitations, thoughtful creators investigate alternatives, evaluate evidence, and transform promising ideas into practical solutions that address meaningful problems. The process frequently involves uncertainty, unexpected setbacks, and several rounds of refinement. Successful innovators remain open to criticism while protecting the essential purpose of their work. They understand that an attractive concept is not automatically a useful product. Careful research, responsible implementation, and consideration for the people affected by a solution are fundamental requirements. Meaningful innovation emerges when imagination is supported by rigorous thinking and sustained execution.`,
+
+        `A resilient mindset encourages continuous learning, deliberate practice, and constructive reflection. By measuring performance objectively and responding intelligently to mistakes, individuals can steadily strengthen both their technical competence and their confidence. Difficult experiences often reveal weaknesses that might otherwise remain unnoticed. Instead of interpreting every setback as a permanent limitation, resilient learners examine the underlying causes and identify practical adjustments. They recognize that expertise develops through repeated exposure to challenging situations. Over time, the ability to recover, reconsider, and continue becomes just as valuable as the knowledge acquired along the way. Growth requires courage, patience, and honest evaluation.`,
+
+        `Modern organizations operate within increasingly complex environments where decisions can influence customers, employees, communities, and long-term sustainability. Responsible leadership therefore requires more than financial performance or short-term efficiency. Leaders must consider the consequences of their choices, communicate expectations transparently, and create systems that encourage accountability. They should welcome diverse perspectives because unfamiliar viewpoints can reveal risks and opportunities that conventional thinking overlooks. Effective leadership combines strategic direction with empathy and practical execution. When people understand the purpose behind their responsibilities, they are more likely to contribute meaningfully and maintain commitment during periods of uncertainty.`,
+
+        `The ability to analyze information critically is indispensable in a world characterized by rapid communication and constant change. Large quantities of data may create an impression of certainty, even when important assumptions remain untested. Skilled analysts distinguish correlation from causation, examine the quality of available evidence, and acknowledge limitations in their conclusions. They also understand that numerical precision does not automatically guarantee meaningful interpretation. Context, methodology, and potential sources of bias must be considered carefully. A thoughtful analysis presents its reasoning clearly, explains uncertainty honestly, and provides recommendations that are proportionate to the strength of the evidence.`,
+
+        `Building sustainable habits requires a realistic understanding of human behavior and the environments in which decisions occur. Ambitious objectives can inspire action, but excessively demanding routines may become difficult to maintain. Effective systems reduce unnecessary friction, provide useful feedback, and make desirable behaviors easier to repeat. Individuals can improve their consistency by establishing clear triggers, preparing resources in advance, and tracking meaningful indicators of progress. When circumstances change, routines should be adjusted rather than abandoned automatically. Long-term achievement is rarely the result of one extraordinary effort. It is usually the cumulative outcome of ordinary actions performed with intention, discipline, and patience.`
+    ]
+};
+
+
+
+const textDisplay = document.getElementById("textDisplay");
+const typingInput = document.getElementById("typingInput");
+const timerEl = document.getElementById("timer");
+const wpmEl = document.getElementById("wpm");
+const accuracyEl = document.getElementById("accuracy");
+const cpmEl = document.getElementById("cpm");
+const errorsEl = document.getElementById("errors");
+const progressEl = document.getElementById("progress");
+const statusEl = document.getElementById("status");
+const resultEl = document.getElementById("result");
+
+let duration = 30;
+let remaining = duration;
+let passage = "";
+let started = false;
+let finished = false;
+let startTime = null;
+let timerInterval = null;
+let totalTyped = 0;
+let errorCount = 0;
+let correctCount = 0;
+
+const bestKey = "zakuTypingBestWpm";
+
+function randomPassage() {
+    const level = document.getElementById("difficulty").value;
+    const list = passages[level];
+    return list[Math.floor(Math.random() * list.length)];
+}
+
+function setPassage() {
+    passage = randomPassage();
+    textDisplay.innerHTML = "";
+    passage.split("").forEach((char, index) => {
+        const span = document.createElement("span");
+        span.textContent = char;
+        if (index === 0) span.classList.add("current");
+        textDisplay.appendChild(span);
+    });
+}
+
+function formatTime(seconds) {
+    const mins = Math.floor(seconds / 60);
+    const secs = seconds % 60;
+    return String(mins).padStart(2, "0") + ":" + String(secs).padStart(2, "0");
+}
+
+function updateTimer() {
+    timerEl.textContent = formatTime(remaining);
+}
+
+function calculateStats() {
+    const typed = typingInput.value;
+    totalTyped = typed.length;
+    errorCount = 0;
+    correctCount = 0;
+
+    for (let i = 0; i < typed.length; i++) {
+        if (typed[i] === passage[i]) correctCount++;
+        else errorCount++;
+    }
+
+    const elapsed = startTime ? Math.max((Date.now() - startTime) / 60000, 1 / 60) : 0;
+    const wpm = elapsed > 0 ? Math.round((correctCount / 5) / elapsed) : 0;
+    const cpm = elapsed > 0 ? Math.round(correctCount / elapsed) : 0;
+    const accuracy = totalTyped > 0 ? Math.round((correctCount / totalTyped) * 100) : 100;
+
+    return { wpm, cpm, accuracy, correctCount, errorCount, totalTyped };
+}
+
+function updateDisplay() {
+    const typed = typingInput.value;
+    const spans = textDisplay.querySelectorAll("span");
+    const stats = calculateStats();
+
+    spans.forEach((span, i) => {
+        span.className = "";
+        if (i < typed.length) {
+            span.classList.add(typed[i] === passage[i] ? "correct" : "incorrect");
+        }
+        if (i === typed.length && !finished) span.classList.add("current");
+    });
+
+    wpmEl.innerHTML = stats.wpm + '<span class="stat-unit">WPM</span>';
+    accuracyEl.innerHTML = stats.accuracy + '<span class="stat-unit">%</span>';
+    cpmEl.innerHTML = stats.cpm + '<span class="stat-unit">CPM</span>';
+    errorsEl.textContent = stats.errorCount;
+
+    const progress = Math.min((typed.length / passage.length) * 100, 100);
+    progressEl.style.width = progress + "%";
+
+    // Keep the active character visible while typing.
+    const current = textDisplay.querySelector(".current");
+    if (current) {
+        current.scrollIntoView({ block: "nearest", inline: "nearest" });
+    }
+}
+
+function startTest() {
+    if (started || finished) return;
+    started = true;
+    startTime = Date.now();
+    statusEl.textContent = "Test in progress · Keep your rhythm";
+    typingInput.disabled = false;
+    typingInput.focus();
+
+    timerInterval = setInterval(() => {
+        remaining--;
+        updateTimer();
+
+        if (remaining <= 0) finishTest();
+    }, 1000);
+}
+
+function finishTest() {
+    if (finished) return;
+    finished = true;
+    clearInterval(timerInterval);
+    typingInput.disabled = true;
+    statusEl.textContent = "Test complete · Review your performance";
+    const stats = calculateStats();
+
+    document.getElementById("finalWpm").textContent = stats.wpm;
+    document.getElementById("finalAccuracy").textContent = stats.accuracy + "%";
+    document.getElementById("finalCorrect").textContent = stats.correctCount;
+    document.getElementById("finalErrors").textContent = stats.errorCount;
+
+    let best = Number(localStorage.getItem(bestKey) || 0);
+    if (stats.wpm > best) {
+        best = stats.wpm;
+        localStorage.setItem(bestKey, best);
+        document.getElementById("resultTitle").textContent = "New personal best!";
+    } else {
+        document.getElementById("resultTitle").textContent = "Test complete!";
+    }
+
+    document.getElementById("personalBest").textContent = best + " WPM";
+
+    let message = "Good work. Keep practicing to improve your consistency.";
+    if (stats.accuracy >= 98 && stats.wpm >= 60) message = "Excellent speed and accuracy. You're building strong typing habits!";
+    else if (stats.accuracy < 90) message = "Slow down slightly and focus on accuracy. Speed will follow.";
+    else if (stats.wpm >= 40) message = "Solid performance. Try a harder passage or longer test next.";
+
+    document.getElementById("resultMessage").textContent = message;
+    resultEl.style.display = "block";
+    updateDisplay();
+}
+
+function resetTest(newText = false) {
+    clearInterval(timerInterval);
+    duration = Number(document.querySelector(".option.active").dataset.time);
+    remaining = duration;
+    started = false;
+    finished = false;
+    startTime = null;
+    totalTyped = 0;
+    errorCount = 0;
+    correctCount = 0;
+
+    typingInput.value = "";
+    typingInput.disabled = false;
+    typingInput.maxLength = 0;
+    resultEl.style.display = "none";
+    statusEl.textContent = "Ready when you are · Click the text box to begin";
+    progressEl.style.width = "0%";
+    updateTimer();
+
+    if (newText) setPassage();
+
+    typingInput.focus();
+    updateDisplay();
+}
+
+typingInput.addEventListener("input", () => {
+    if (finished) return;
+
+    if (!started && typingInput.value.length > 0) startTest();
+
+    // Prevent typing beyond the passage.
+    if (typingInput.value.length > passage.length) {
+        typingInput.value = typingInput.value.slice(0, passage.length);
+    }
+
+    updateDisplay();
+
+    if (typingInput.value.length >= passage.length) {
+        finishTest();
+    }
+});
+
+document.querySelectorAll(".option").forEach(button => {
+    button.addEventListener("click", () => {
+        document.querySelectorAll(".option").forEach(b => b.classList.remove("active"));
+        button.classList.add("active");
+        resetTest();
+    });
+});
+
+document.getElementById("difficulty").addEventListener("change", () => {
+    resetTest(true);
+});
+
+document.getElementById("startBtn").addEventListener("click", () => {
+    typingInput.focus();
+    if (typingInput.value.length > 0) startTest();
+});
+
+document.getElementById("restartBtn").addEventListener("click", () => resetTest());
+document.getElementById("againBtn").addEventListener("click", () => resetTest(true));
+document.getElementById("newTextBtn").addEventListener("click", () => resetTest(true));
+
+document.getElementById("shareBtn").addEventListener("click", async () => {
+    const stats = calculateStats();
+    const message = `My ZAKU Typing Test result: ${stats.wpm} WPM, ${stats.accuracy}% accuracy, ${stats.cpm} CPM. Can you beat me?`;
+
+    try {
+        await navigator.clipboard.writeText(message);
+        document.getElementById("shareBtn").textContent = "Copied!";
+    } catch {
+        prompt("Copy your result:", message);
+    }
+});
+
+typingInput.addEventListener("paste", e => e.preventDefault());
+
+setPassage();
+updateTimer();
+updateDisplay();
+typingInput.disabled = false;
+</script>
+</body>
+</html>
