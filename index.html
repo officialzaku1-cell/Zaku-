@@ -4,1227 +4,1264 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#203f36">
+<meta name="description" content="ZAKU provides academic document refinement, NERD registration guidance, typing tests, professional CV creation and exciting giveaway campaigns.">
 
-<meta name="theme-color" content="#eae7db">
-<meta name="description" content="Zaku provides academic support, physics project development, professional CV creation, typing tests and student research services.">
+<title>ZAKU | Academic & Digital Services</title>
 
-<title>Zaku | Academic & Student Services</title>
-<link rel="icon" type="image/x-icon" href="IMG_20250912_104016_293.webp">
+<link rel="icon" href="IMG_20250912_104016_293.webp" type="image/webp">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-
-/* =====================================
-   1. ROOT & GENERAL STYLING
-===================================== */
+:root{
+    --cream:#f5f3eb;
+    --cream-light:#fbfaf6;
+    --white:#ffffff;
+    --green:#2f5d50;
+    --green-dark:#203f36;
+    --green-deep:#142d25;
+    --green-light:#e3ece6;
+    --orange:#f4a261;
+    --orange-light:#fff0e2;
+    --dark:#252b28;
+    --text:#535b56;
+    --muted:#777f79;
+    --border:rgba(47,93,80,.14);
+    --shadow:0 18px 55px rgba(35,55,44,.10);
+    --container:1200px;
+    --radius:22px;
+}
 
-:root {
-    --cream: #f5f3eb;
-    --cream-light: #f5f3eb;
-    --white: #ffffff;
-    --green: #2f5d50;
-    --green-dark: #203f36;
-    --green-light: #e3ece6;
-    --orange: #f4a261;
-    --orange-light: #fff0e2;
-    --dark: #252b28;
-    --text: #535b56;
-    --muted: #777f79;
-    --border: rgba(47, 93, 80, .14);
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
 
-    --container: 1200px;
-    --radius: 18px;
-    --shadow: 0 15px 45px rgba(35, 55, 44, .09);
+html{
+    scroll-behavior:smooth;
+    scroll-padding-top:100px;
 }
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+body{
+    background:var(--cream);
+    color:var(--dark);
+    font-family:'DM Sans',sans-serif;
+    line-height:1.7;
+    overflow-x:hidden;
 }
+
+body.menu-open{overflow:hidden}
 
-html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 95px;
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+button{font:inherit;cursor:pointer}
+ul{list-style:none}
+
+.container{
+    width:min(90%,var(--container));
+    margin:auto;
 }
 
-body {
-    background: var(--cream);
-    color: var(--dark);
-    font-family: 'DM Sans', Arial, sans-serif;
-    line-height: 1.7;
-    overflow-x: hidden;
+h1,h2,h3,h4{
+    font-family:'Manrope',sans-serif;
+    line-height:1.2;
 }
+
+section{padding:100px 0}
 
-body.menu-open {
-    overflow: hidden;
+.section-label{
+    display:inline-block;
+    color:var(--green);
+    font-size:.75rem;
+    font-weight:800;
+    text-transform:uppercase;
+    letter-spacing:2.2px;
+    margin-bottom:18px;
 }
 
-a {
-    text-decoration: none;
-    color: inherit;
+.section-heading{
+    text-align:center;
+    max-width:720px;
+    margin:0 auto 55px;
 }
 
-img {
-    display: block;
-    max-width: 100%;
+.section-heading h2{
+    font-size:clamp(2rem,4vw,3.25rem);
+    letter-spacing:-1.5px;
+    margin-bottom:18px;
 }
 
-button {
-    font: inherit;
+.section-heading p{
+    color:var(--text);
+    font-size:1.02rem;
 }
 
-ul {
-    list-style: none;
+.accent{color:var(--green)}
+.orange{color:var(--orange)}
+
+.btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    padding:15px 24px;
+    border-radius:50px;
+    background:var(--green);
+    color:#fff;
+    font-weight:700;
+    border:1px solid var(--green);
+    transition:.3s ease;
 }
 
-.container {
-    width: min(90%, var(--container));
-    margin: auto;
+.btn:hover{
+    background:var(--green-dark);
+    transform:translateY(-3px);
+    box-shadow:0 12px 28px rgba(32,63,54,.18);
 }
 
-h1, h2, h3, h4 {
-    font-family: 'Manrope', sans-serif;
-    line-height: 1.25;
+.btn-outline{
+    color:var(--green);
+    background:transparent;
+    border-color:var(--border);
 }
 
-section {
-    padding: 95px 0;
+.btn-outline:hover{
+    color:white;
+    border-color:var(--green);
 }
 
-.section-label {
-    display: inline-block;
-    color: var(--green);
-    font-size: .78rem;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    margin-bottom: 15px;
+.btn-light{
+    background:var(--cream);
+    color:var(--green-dark);
+    border-color:var(--cream);
 }
 
-.accent {
-    color: var(--green);
+.btn-light:hover{
+    background:white;
+    color:var(--green-dark);
 }
 
-/* =====================================
-   2. PRELOADER
-===================================== */
+/* NAVIGATION */
 
-.preloader {
-    position: fixed;
-    inset: 0;
-    background: var(--cream);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    z-index: 9999;
-    transition: opacity .7s ease, visibility .7s ease;
+.site-header{
+    position:sticky;
+    top:0;
+    z-index:1000;
+    background:rgba(245,243,235,.92);
+    backdrop-filter:blur(16px);
+    border-bottom:1px solid var(--border);
 }
 
-.preloader.hide {
-    opacity: 0;
-    visibility: hidden;
+.navbar{
+    min-height:82px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:30px;
 }
 
-.preloader-text {
-    font-family: 'Manrope', sans-serif;
-    font-size: clamp(1.8rem, 6vw, 2.5rem);
-    font-weight: 800;
-    letter-spacing: 4px;
-    color: #FFD700;
+.brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    flex-shrink:0;
 }
 
-.cursor {
-    display: inline-block;
-    margin-left: 5px;
-    animation: blink 1s infinite;
+.brand-mark{
+    width:45px;
+    height:45px;
+    border-radius:14px;
+    background:var(--green);
+    color:white;
+    display:grid;
+    place-items:center;
+    font-family:'Manrope',sans-serif;
+    font-weight:900;
+    font-size:1.25rem;
+    box-shadow:0 8px 20px rgba(47,93,80,.2);
 }
 
-@keyframes blink {
-    0%, 50%, 100% { opacity: 1; }
-    25%, 75% { opacity: 0; }
+.brand-name{
+    font-family:'Manrope',sans-serif;
+    font-size:1.35rem;
+    font-weight:900;
+    letter-spacing:1.5px;
 }
 
-/* =====================================
-   3. NAVIGATION
-===================================== */
+.brand-name span{color:var(--green)}
 
-header {
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-    background: rgba(234, 231, 219, .94);
-    border-bottom: 1px solid var(--border);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    transition: box-shadow .3s ease;
+.nav-links{
+    display:flex;
+    align-items:center;
+    gap:28px;
 }
 
-.nav {
-    min-height: 82px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 25px;
+.nav-links a{
+    font-size:.9rem;
+    font-weight:600;
+    color:var(--text);
+    transition:.25s;
 }
 
-.logo {
-    display: flex;
-    align-items: center;
-    flex-shrink: 0;
-}
+.nav-links a:hover{color:var(--green)}
 
-.logo img {
-    width: 105px;
-    height: auto;
-    object-fit: contain;
-    transition: transform .3s ease;
+.nav-links .nav-cta{
+    background:var(--green);
+    color:white;
+    padding:12px 20px;
+    border-radius:50px;
 }
 
-.logo img:hover {
-    transform: scale(1.04);
+.nav-links .nav-cta:hover{
+    background:var(--green-dark);
+    color:white;
 }
 
-.nav-links {
-    display: flex;
-    align-items: center;
-    gap: 30px;
+.menu-toggle{
+    width:46px;
+    height:46px;
+    display:none;
+    border:1px solid var(--border);
+    border-radius:14px;
+    background:white;
+    color:var(--green);
+    font-size:1.4rem;
 }
+
+/* HERO */
 
-.nav-links a {
-    font-size: .91rem;
-    font-weight: 600;
-    color: var(--dark);
-    transition: color .3s ease;
+.hero{
+    min-height:660px;
+    display:grid;
+    grid-template-columns:1.05fr .95fr;
+    align-items:center;
+    gap:65px;
+    padding-top:75px;
+    padding-bottom:90px;
 }
 
-.nav-links a:hover {
-    color: var(--green);
+.hero-content{animation:fadeUp .9s ease both}
+
+.hero-pill{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    background:white;
+    border:1px solid var(--border);
+    border-radius:50px;
+    padding:9px 15px;
+    color:var(--green);
+    font-size:.8rem;
+    font-weight:700;
+    margin-bottom:25px;
 }
 
-.nav-links .nav-cta {
-    background: var(--green);
-    color: white;
-    padding: 11px 20px;
-    border-radius: 7px;
-    transition: .3s ease;
+.pulse-dot{
+    width:8px;
+    height:8px;
+    border-radius:50%;
+    background:var(--orange);
+    box-shadow:0 0 0 5px rgba(244,162,97,.16);
+    animation:pulse 2s infinite;
 }
 
-.nav-links .nav-cta:hover {
-    background: var(--green-dark);
-    color: white;
-    transform: translateY(-2px);
+.hero h1{
+    font-size:clamp(2.8rem,5.5vw,5.2rem);
+    letter-spacing:-3px;
+    line-height:1.07;
+    margin-bottom:25px;
 }
 
-.menu-btn {
-    display: none;
-    width: 43px;
-    height: 43px;
-    border: 1px solid var(--border);
-    background: var(--cream-light);
-    color: var(--green);
-    border-radius: 8px;
-    font-size: 1.4rem;
-    cursor: pointer;
+.hero h1 span{
+    color:var(--green);
+    display:block;
 }
 
-/* =====================================
-   4. BUTTONS
-===================================== */
+.hero-description{
+    max-width:560px;
+    color:var(--text);
+    font-size:1.08rem;
+    margin-bottom:32px;
+}
 
-.btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 9px;
-    padding: 14px 25px;
-    background: var(--green);
-    color: white;
-    border: 1px solid var(--green);
-    border-radius: 7px;
-    font-size: .93rem;
-    font-weight: 700;
-    transition: .3s ease;
-    cursor: pointer;
+.hero-actions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px;
 }
 
-.btn:hover {
-    background: var(--green-dark);
-    border-color: var(--green-dark);
-    transform: translateY(-3px);
-    box-shadow: 0 10px 25px rgba(47, 93, 80, .18);
+.hero-visual{
+    min-height:490px;
+    position:relative;
+    display:grid;
+    place-items:center;
+    animation:fadeIn 1.2s ease both;
 }
 
-.btn-outline {
-    background: transparent;
-    color: var(--green);
-    margin-left: 10px;
+.hero-orbit{
+    position:absolute;
+    width:430px;
+    height:430px;
+    border:1px dashed rgba(47,93,80,.25);
+    border-radius:50%;
+    animation:rotate 35s linear infinite;
 }
 
-.btn-outline:hover {
-    background: var(--green);
-    color: white;
+.hero-orbit:before,
+.hero-orbit:after{
+    content:"";
+    position:absolute;
+    border-radius:50%;
+    background:var(--orange);
 }
 
-.btn-light {
-    background: white;
-    color: var(--green);
-    border-color: white;
+.hero-orbit:before{
+    width:15px;height:15px;top:55px;left:65px;
 }
 
-.btn-light:hover {
-    background: var(--cream);
-    color: var(--green-dark);
-    border-color: var(--cream);
+.hero-orbit:after{
+    width:10px;height:10px;bottom:65px;right:45px;
 }
 
-/* =====================================
-   5. HERO
-===================================== */
+.hero-panel{
+    position:relative;
+    z-index:2;
+    width:min(100%,420px);
+    background:var(--green-dark);
+    color:white;
+    border-radius:32px;
+    padding:35px;
+    box-shadow:0 30px 80px rgba(32,63,54,.22);
+    transform:rotate(-2deg);
+    animation:float 6s ease-in-out infinite;
+}
 
-.hero {
-    padding-top: 85px;
-    padding-bottom: 90px;
-    display: grid;
-    grid-template-columns: 1.05fr .95fr;
-    align-items: center;
-    gap: 65px;
-    min-height: 620px;
+.hero-panel-top{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:35px;
 }
 
-.hero-content {
-    animation: slideLeft .9s ease both;
+.panel-tag{
+    font-size:.72rem;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    color:#b9d0c4;
+    font-weight:800;
 }
 
-.hero-tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 9px;
-    background: var(--green-light);
-    color: var(--green);
-    border-radius: 50px;
-    padding: 8px 15px;
-    font-size: .8rem;
-    font-weight: 800;
-    margin-bottom: 24px;
+.panel-status{
+    width:10px;height:10px;
+    background:#8ed2a7;
+    border-radius:50%;
 }
 
-.hero-tag::before {
-    content: "";
-    width: 8px;
-    height: 8px;
-    background: var(--orange);
-    border-radius: 50%;
+.hero-panel h3{
+    font-size:2rem;
+    margin-bottom:12px;
 }
 
-.hero h1 {
-    font-size: clamp(2.7rem, 5vw, 4.3rem);
-    letter-spacing: -2px;
-    line-height: 1.13;
-    margin-bottom: 24px;
-    color: var(--dark);
+.hero-panel p{
+    color:#d5e3da;
+    font-size:.92rem;
 }
 
-.hero h1 span {
-    color: var(--green);
+.panel-services{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+    margin-top:30px;
 }
 
-.hero-description {
-    max-width: 550px;
-    color: var(--text);
-    font-size: 1.04rem;
-    margin-bottom: 32px;
+.panel-service{
+    background:rgba(255,255,255,.09);
+    border:1px solid rgba(255,255,255,.1);
+    padding:15px;
+    border-radius:16px;
+    font-size:.8rem;
 }
 
-.hero-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
+.panel-service span{
+    display:block;
+    font-size:1.4rem;
+    margin-bottom:5px;
 }
 
-.hero-image {
-    position: relative;
-    animation: slideRight 1s ease both;
+.hero-floating{
+    position:absolute;
+    z-index:3;
+    background:white;
+    color:var(--green-dark);
+    padding:15px 20px;
+    border-radius:16px;
+    box-shadow:var(--shadow);
+    font-weight:800;
+    font-size:.85rem;
 }
 
+.float-one{top:45px;right:0;animation:float 5s ease-in-out infinite}
+.float-two{bottom:35px;left:0;animation:float 6s ease-in-out infinite reverse}
 
+/* VALUE STRIP */
+
+.value-strip{
+    background:var(--green);
+    color:white;
+    padding:25px 0;
+}
 
-.hero-image img {
-    width: 86%;
-    height: 530px;
-    object-fit: cover;
-    box-shadow: var(--shadow);
-    border-radius: 30px;
-    
+.value-inner{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:25px;
+    flex-wrap:wrap;
 }
 
-.hero-note {
-    position: absolute;
-    bottom: 25px;
-    left: -25px;
-    background: white;
-    padding: 15px 20px;
-    border-radius: 12px;
-    box-shadow: var(--shadow);
-    max-width: 220px;
+.value-inner p{
+    font-weight:600;
+    color:#e2eee6;
 }
 
-.hero-note strong {
-    display: block;
-    color: var(--green);
-    font-size: .95rem;
+.value-items{
+    display:flex;
+    gap:30px;
+    flex-wrap:wrap;
 }
 
-.hero-note span {
-    display: block;
-    font-size: .78rem;
-    color: var(--muted);
+.value-items span{
+    font-size:.86rem;
+    font-weight:700;
 }
 
-/* =====================================
-   6. INTRODUCTION STRIP
-===================================== */
+/* SERVICES */
 
-.intro-strip {
-    background: var(--green);
-    color: white;
-    padding: 25px 0;
+.services{background:var(--cream-light)}
+
+.services-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:22px;
+}
+
+.service-card{
+    background:white;
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:32px;
+    position:relative;
+    overflow:hidden;
+    transition:transform .35s,box-shadow .35s,border-color .35s;
 }
 
-.intro-inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 25px;
+.service-card:hover{
+    transform:translateY(-9px);
+    box-shadow:var(--shadow);
+    border-color:rgba(47,93,80,.35);
 }
 
-.intro-inner p {
-    font-family: 'Manrope', sans-serif;
-    font-size: 1.08rem;
-    font-weight: 600;
+.service-card:before{
+    content:"";
+    position:absolute;
+    width:150px;
+    height:150px;
+    background:var(--green-light);
+    border-radius:50%;
+    top:-80px;
+    right:-80px;
+    transition:.4s;
 }
 
-.intro-inner span {
-    color: #f7c99f;
+.service-card:hover:before{
+    transform:scale(1.4);
+    background:var(--orange-light);
 }
 
-/* =====================================
-   7. SECTION HEADINGS
-===================================== */
+.service-card>*{position:relative;z-index:1}
 
-.section-heading {
-    text-align: center;
-    max-width: 720px;
-    margin: 0 auto 60px;
+.service-icon{
+    width:64px;
+    height:64px;
+    display:grid;
+    place-items:center;
+    border-radius:19px;
+    background:var(--green-light);
+    color:var(--green);
+    font-size:1.8rem;
+    margin-bottom:25px;
 }
 
-.section-heading h2 {
-    font-size: clamp(1.9rem, 3.5vw, 2.7rem);
-    letter-spacing: -1px;
-    margin-bottom: 15px;
+.service-number{
+    color:var(--muted);
+    font-size:.72rem;
+    font-weight:800;
+    letter-spacing:1.5px;
 }
 
-.section-heading p {
-    color: var(--text);
-    font-size: .98rem;
+.service-card h3{
+    font-size:1.35rem;
+    margin:12px 0;
 }
 
-/* =====================================
-   8. SERVICES INTRO
-===================================== */
+.service-card p{
+    color:var(--text);
+    font-size:.94rem;
+    margin-bottom:24px;
+}
 
-.services {
-    background: var(--cream-light);
+.service-points{
+    margin:0 0 26px;
 }
 
-.service-intro {
-    max-width: 760px;
-    margin: 0 auto 45px;
-    text-align: center;
+.service-points li{
+    font-size:.86rem;
+    color:var(--text);
+    margin:9px 0;
+    display:flex;
+    gap:10px;
 }
 
-.service-intro h2 {
-    font-size: clamp(2rem, 3.5vw, 2.7rem);
-    margin-bottom: 14px;
+.service-points li:before{
+    content:"✓";
+    color:var(--green);
+    font-weight:900;
 }
 
-.service-intro p {
-    color: var(--text);
+.service-link{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    color:var(--green);
+    font-weight:800;
+    font-size:.9rem;
+    transition:.25s;
 }
 
-/* =====================================
-   9. ALTERNATING SERVICE SECTIONS
-===================================== */
+.service-link:hover{gap:14px}
 
-.service-list {
-    display: flex;
-    flex-direction: column;
-    gap: 55px;
+.service-card.featured{
+    background:var(--green-dark);
+    color:white;
 }
 
-.service-feature {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-    gap: clamp(35px, 6vw, 75px);
-    padding: 30px;
-    background: white;
-    border: 1px solid rgba(47, 93, 80, .08);
-    border-radius: 22px;
-    box-shadow: 0 8px 35px rgba(35, 55, 44, .045);
-    overflow: hidden;
+.service-card.featured .service-number,
+.service-card.featured p,
+.service-card.featured .service-points li{
+    color:#d5e3da;
 }
 
-.service-feature.reverse .service-visual {
-    order: 2;
+.service-card.featured .service-icon{
+    background:rgba(255,255,255,.12);
+    color:var(--orange);
 }
 
-.service-feature.reverse .service-info {
-    order: 1;
-}
+.service-card.featured .service-link{color:#ffd2a8}
+.service-card.featured:before{background:rgba(255,255,255,.06)}
 
-.service-visual {
-    position: relative;
-    min-width: 0;
+/* FEATURE / ABOUT */
+
+.about-section{background:var(--cream)}
+
+.about-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    align-items:center;
+    gap:80px;
 }
 
-.service-visual img {
-    width: 100%;
-    height: 340px;
-    object-fit: cover;
-    border-radius: 15px;
-    transition: transform .6s ease;
+.about-visual{
+    background:var(--green-light);
+    min-height:420px;
+    border-radius:30px;
+    padding:40px;
+    position:relative;
+    overflow:hidden;
 }
 
-.service-feature:hover .service-visual img {
-    transform: scale(1.025);
+.about-visual:before{
+    content:"";
+    position:absolute;
+    width:330px;height:330px;
+    border:1px solid rgba(47,93,80,.2);
+    border-radius:50%;
+    top:45px;left:50%;
+    transform:translateX(-50%);
 }
 
-.service-info {
-    padding: 15px 5px;
+.about-visual:after{
+    content:"";
+    position:absolute;
+    width:230px;height:230px;
+    border:1px dashed rgba(47,93,80,.3);
+    border-radius:50%;
+    top:95px;left:50%;
+    transform:translateX(-50%);
 }
 
-.service-number {
-    display: inline-block;
-    color: var(--green);
-    background: var(--green-light);
-    padding: 7px 13px;
-    border-radius: 50px;
-    font-size: .75rem;
-    font-weight: 800;
-    letter-spacing: 1px;
-    margin-bottom: 19px;
+.about-center{
+    position:absolute;
+    z-index:2;
+    top:50%;left:50%;
+    transform:translate(-50%,-50%);
+    width:150px;height:150px;
+    border-radius:35px;
+    background:var(--green);
+    color:white;
+    display:grid;
+    place-items:center;
+    font-family:'Manrope',sans-serif;
+    font-size:2.7rem;
+    font-weight:900;
+    box-shadow:0 20px 50px rgba(47,93,80,.25);
 }
 
-.service-info h3 {
-    font-size: clamp(1.6rem, 3vw, 2.25rem);
-    margin-bottom: 16px;
-    letter-spacing: -.7px;
+.about-chip{
+    position:absolute;
+    z-index:3;
+    background:white;
+    padding:13px 17px;
+    border-radius:14px;
+    box-shadow:var(--shadow);
+    font-size:.82rem;
+    font-weight:800;
 }
 
-.service-info p {
-    color: var(--text);
-    margin-bottom: 22px;
-    font-size: .96rem;
+.chip-a{top:55px;left:25px}
+.chip-b{top:80px;right:25px}
+.chip-c{bottom:60px;left:35px}
+.chip-d{bottom:45px;right:30px}
+
+.about-content h2{
+    font-size:clamp(2rem,4vw,3.3rem);
+    letter-spacing:-1.4px;
+    margin-bottom:25px;
 }
 
-.service-points {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin-bottom: 26px;
+.about-content p{
+    color:var(--text);
+    margin-bottom:18px;
 }
+
+.about-content .btn{margin-top:12px}
 
-.service-points li {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    color: var(--text);
-    font-size: .9rem;
+/* GIVEAWAY */
+
+.giveaway-section{
+    background:var(--green-deep);
+    color:white;
+    position:relative;
+    overflow:hidden;
 }
 
-.service-points li::before {
-    content: "✓";
-    color: var(--green);
-    font-weight: 800;
-    font-size: 1rem;
+.giveaway-section:before{
+    content:"";
+    position:absolute;
+    width:500px;height:500px;
+    border-radius:50%;
+    border:1px solid rgba(255,255,255,.08);
+    right:-170px;top:-220px;
 }
 
-.service-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    color: var(--green);
-    font-weight: 800;
-    font-size: .93rem;
-    transition: gap .3s ease;
+.giveaway-layout{
+    display:grid;
+    grid-template-columns:1.1fr .9fr;
+    gap:70px;
+    align-items:center;
+    position:relative;
 }
+
+.giveaway-section .section-label{color:var(--orange)}
 
-.service-link:hover {
-    gap: 16px;
+.giveaway-content h2{
+    font-size:clamp(2.2rem,4.5vw,4rem);
+    letter-spacing:-1.5px;
+    margin-bottom:22px;
 }
 
-/* =====================================
-   10. STUDENT SUPPORT CARD
-===================================== */
+.giveaway-content h2 span{color:var(--orange)}
 
-.support-card {
-    background: var(--green-light);
-    border-radius: 18px;
-    padding: 35px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 25px;
-    margin-top: 55px;
+.giveaway-content p{
+    color:#d2e0d7;
+    max-width:600px;
+    margin-bottom:30px;
 }
 
-.support-card h3 {
-    font-size: 1.45rem;
-    margin-bottom: 8px;
-    color: var(--green-dark);
+.giveaway-bubble{
+    min-height:330px;
+    border-radius:30px;
+    background:linear-gradient(135deg,#315d4e,#234638);
+    border:1px solid rgba(255,255,255,.15);
+    display:grid;
+    place-items:center;
+    text-align:center;
+    padding:35px;
+    position:relative;
+    overflow:hidden;
 }
 
-.support-card p {
-    color: var(--text);
-    max-width: 600px;
-    font-size: .93rem;
+.giveaway-bubble:before,
+.giveaway-bubble:after{
+    content:"";
+    position:absolute;
+    border-radius:50%;
+    border:1px solid rgba(255,255,255,.14);
 }
 
-/* =====================================
-   11. ABOUT SECTION
-===================================== */
+.giveaway-bubble:before{width:260px;height:260px}
+.giveaway-bubble:after{width:190px;height:190px}
 
-.about-section {
-    background: var(--cream);
+.gift-icon{
+    font-size:5rem;
+    animation:bounce 3s ease-in-out infinite;
 }
 
-.split-layout {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 70px;
-    align-items: center;
+.giveaway-bubble h3{
+    font-size:1.7rem;
+    margin:10px 0;
+    position:relative;
+    z-index:1;
 }
 
-.about-image {
-    position: relative;
+.giveaway-bubble p{
+    color:#d7e6dc;
+    position:relative;
+    z-index:1;
 }
 
-.about-image img {
-    width: 100%;
-    height: 440px;
-    object-fit: cover;
-    border-radius: 20px;
-    box-shadow: var(--shadow);
+/* PROCESS */
+
+.process{background:var(--cream-light)}
+
+.process-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
 }
 
-.image-caption {
-    position: absolute;
-    bottom: 20px;
-    right: -20px;
-    background: white;
-    padding: 16px 22px;
-    border-radius: 10px;
-    box-shadow: var(--shadow);
-    color: var(--green);
-    font-family: 'Manrope', sans-serif;
-    font-weight: 800;
+.process-card{
+    padding:30px;
+    border:1px solid var(--border);
+    border-radius:20px;
+    background:white;
 }
 
-.about-content h2 {
-    font-size: clamp(2rem, 3.5vw, 2.7rem);
-    margin-bottom: 22px;
-    letter-spacing: -1px;
+.process-number{
+    color:var(--orange);
+    font-family:'Manrope',sans-serif;
+    font-weight:900;
+    font-size:2.3rem;
+    margin-bottom:20px;
 }
 
-.about-content p {
-    color: var(--text);
-    margin-bottom: 17px;
+.process-card h3{
+    font-size:1.2rem;
+    margin-bottom:12px;
 }
 
-.about-content .btn {
-    margin-top: 12px;
+.process-card p{
+    color:var(--text);
+    font-size:.92rem;
 }
 
-/* =====================================
-   12. FEATURE SECTION
-===================================== */
+/* FAQ */
 
-.feature-section {
-    background: var(--cream-light);
-}
+.faq-section{background:var(--cream)}
 
-.feature-content h2 {
-    font-size: clamp(2rem, 3.5vw, 2.6rem);
-    margin-bottom: 20px;
-    letter-spacing: -1px;
+.faq-list{
+    max-width:850px;
+    margin:auto;
 }
 
-.feature-content p {
-    color: var(--text);
-    margin-bottom: 18px;
+.faq-item{
+    background:white;
+    border:1px solid var(--border);
+    border-radius:16px;
+    margin-bottom:14px;
+    overflow:hidden;
 }
 
-.feature-image img {
-    width: 100%;
-    height: 410px;
-    object-fit: cover;
-    border-radius: 20px;
-    box-shadow: var(--shadow);
+.faq-question{
+    width:100%;
+    padding:22px 25px;
+    background:none;
+    border:0;
+    text-align:left;
+    display:flex;
+    justify-content:space-between;
+    gap:20px;
+    font-weight:800;
+    color:var(--dark);
 }
 
-/* =====================================
-   13. HOW IT WORKS
-===================================== */
-
-.process {
-    background: white;
+.faq-question span:last-child{
+    color:var(--green);
+    font-size:1.3rem;
 }
 
-.process-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 25px;
+.faq-answer{
+    display:none;
+    padding:0 25px 22px;
+    color:var(--text);
+    font-size:.94rem;
 }
+
+.faq-item.active .faq-answer{display:block}
+.faq-item.active .faq-question span:last-child{transform:rotate(45deg)}
 
-.process-card {
-    padding: 32px;
-    border: 1px solid var(--border);
-    border-radius: 15px;
-    background: var(--cream-light);
-    transition: .35s ease;
+/* CTA */
+
+.final-cta{
+    padding:80px 0;
+    background:var(--green-light);
 }
 
-.process-card:hover {
-    transform: translateY(-7px);
-    box-shadow: var(--shadow);
-    border-color: rgba(47, 93, 80, .3);
+.cta-box{
+    background:var(--green);
+    border-radius:30px;
+    color:white;
+    padding:65px;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
 }
 
-.process-number {
-    width: 48px;
-    height: 48px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 12px;
-    background: var(--green);
-    color: white;
-    font-family: 'Manrope', sans-serif;
-    font-weight: 800;
-    font-size: 1.1rem;
-    margin-bottom: 22px;
+.cta-box:before{
+    content:"";
+    position:absolute;
+    width:300px;height:300px;
+    border:1px solid rgba(255,255,255,.12);
+    border-radius:50%;
+    top:-180px;left:-100px;
 }
 
-.process-card h3 {
-    font-size: 1.15rem;
-    margin-bottom: 12px;
+.cta-box h2{
+    font-size:clamp(2rem,4vw,3.2rem);
+    margin-bottom:18px;
+    position:relative;
 }
 
-.process-card p {
-    color: var(--text);
-    font-size: .93rem;
+.cta-box p{
+    color:#dce9e0;
+    max-width:650px;
+    margin:0 auto 28px;
+    position:relative;
 }
 
-/* =====================================
-   14. CTA
-===================================== */
+/* FOOTER */
 
-.cta {
-    background: var(--green);
-    color: white;
-    text-align: center;
-    padding: 90px 20px;
-    position: relative;
-    overflow: hidden;
+.footer{
+    background:#14251e;
+    color:white;
+    padding:75px 0 25px;
 }
 
-.cta::before,
-.cta::after {
-    content: "";
-    position: absolute;
-    border: 1px solid rgba(255,255,255,.12);
-    border-radius: 50%;
-    pointer-events: none;
+.footer-grid{
+    display:grid;
+    grid-template-columns:1.5fr 1fr 1fr 1fr;
+    gap:45px;
+    padding-bottom:50px;
 }
 
-.cta::before {
-    width: 350px;
-    height: 350px;
-    top: -200px;
-    left: -100px;
+.footer-brand p{
+    color:#b9c9bf;
+    max-width:300px;
+    font-size:.92rem;
+    margin:20px 0;
 }
 
-.cta::after {
-    width: 450px;
-    height: 450px;
-    bottom: -300px;
-    right: -100px;
+.footer h4{
+    margin-bottom:20px;
+    font-size:1rem;
 }
 
-.cta-content {
-    position: relative;
-    z-index: 1;
-}
+.footer-links li{margin:11px 0}
 
-.cta h2 {
-    font-size: clamp(2rem, 4vw, 2.8rem);
-    margin-bottom: 16px;
+.footer-links a{
+    color:#b9c9bf;
+    font-size:.9rem;
+    transition:.25s;
 }
+
+.footer-links a:hover{color:var(--orange)}
 
-.cta p {
-    max-width: 650px;
-    margin: 0 auto 30px;
-    color: rgba(255,255,255,.85);
+.footer-bottom{
+    border-top:1px solid rgba(255,255,255,.12);
+    padding-top:22px;
+    display:flex;
+    justify-content:space-between;
+    gap:20px;
+    flex-wrap:wrap;
+    color:#a9b9af;
+    font-size:.82rem;
 }
 
-/* =====================================
-   15. FOOTER
-===================================== */
+/* WHATSAPP / BACK TO TOP */
 
-.main-footer {
-    background: #20352e;
-    color: white;
-    padding-top: 65px;
+.whatsapp-float{
+    position:fixed;
+    bottom:25px;
+    right:25px;
+    z-index:900;
+    width:58px;height:58px;
+    border-radius:50%;
+    display:grid;
+    place-items:center;
+    background:#25D366;
+    color:white;
+    font-size:1.55rem;
+    box-shadow:0 10px 25px rgba(0,0,0,.2);
+    transition:.3s;
 }
 
-.footer-grid {
-    display: grid;
-    grid-template-columns: 1.4fr 1fr 1fr 1.1fr;
-    gap: 40px;
-    padding-bottom: 45px;
+.whatsapp-float:hover{transform:translateY(-5px) scale(1.05)}
+
+.back-top{
+    position:fixed;
+    bottom:95px;
+    right:30px;
+    width:45px;height:45px;
+    border-radius:50%;
+    border:0;
+    background:var(--green);
+    color:white;
+    box-shadow:var(--shadow);
+    display:none;
+    z-index:800;
+    font-size:1.2rem;
 }
+
+.back-top.show{display:grid;place-items:center}
 
-.footer-brand h3 {
-    font-size: 1.45rem;
-    margin-bottom: 15px;
-    letter-spacing: 1px;
+/* REVEAL ANIMATIONS */
+
+.reveal{
+    opacity:0;
+    transform:translateY(35px);
+    transition:opacity .75s ease,transform .75s ease;
 }
 
-.footer-grid h4 {
-    font-size: 1rem;
-    margin-bottom: 19px;
-    color: white;
+.reveal.visible{
+    opacity:1;
+    transform:translateY(0);
 }
 
-.footer-grid p {
-    font-size: .89rem;
-    color: rgba(255,255,255,.7);
-    margin-bottom: 12px;
+.reveal-left{
+    opacity:0;
+    transform:translateX(-35px);
+    transition:.8s ease;
 }
 
-.footer-grid ul li {
-    margin-bottom: 11px;
+.reveal-right{
+    opacity:0;
+    transform:translateX(35px);
+    transition:.8s ease;
 }
 
-.footer-grid a {
-    color: rgba(255,255,255,.72);
-    font-size: .89rem;
-    transition: color .3s ease;
+.reveal-left.visible,
+.reveal-right.visible{
+    opacity:1;
+    transform:translateX(0);
 }
 
-.footer-grid a:hover {
-    color: var(--orange);
+@keyframes fadeUp{
+    from{opacity:0;transform:translateY(25px)}
+    to{opacity:1;transform:translateY(0)}
 }
 
-.footer-bottom {
-    border-top: 1px solid rgba(255,255,255,.12);
-    padding: 23px 0;
-    text-align: center;
-    color: rgba(255,255,255,.6);
-    font-size: .82rem;
+@keyframes fadeIn{
+    from{opacity:0}
+    to{opacity:1}
 }
 
-/* =====================================
-   16. SCROLL REVEAL
-===================================== */
+@keyframes float{
+    0%,100%{transform:translateY(0) rotate(-2deg)}
+    50%{transform:translateY(-13px) rotate(-1deg)}
+}
 
-.reveal {
-    opacity: 0;
-    transform: translateY(35px);
-    transition: opacity .8s ease, transform .8s ease;
+@keyframes rotate{
+    from{transform:rotate(0)}
+    to{transform:rotate(360deg)}
 }
 
-.reveal-left {
-    opacity: 0;
-    transform: translateX(-35px);
-    transition: opacity .8s ease, transform .8s ease;
+@keyframes pulse{
+    0%,100%{box-shadow:0 0 0 5px rgba(244,162,97,.16)}
+    50%{box-shadow:0 0 0 9px rgba(244,162,97,.04)}
 }
 
-.reveal-right {
-    opacity: 0;
-    transform: translateX(35px);
-    transition: opacity .8s ease, transform .8s ease;
+@keyframes bounce{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-12px)}
 }
+
+/* RESPONSIVE */
 
-.reveal.active,
-.reveal-left.active,
-.reveal-right.active {
-    opacity: 1;
-    transform: translate(0, 0);
+@media(max-width:1000px){
+    .nav-links{gap:18px}
+    .hero{gap:35px}
+    .hero-orbit{width:350px;height:350px}
+    .services-grid{grid-template-columns:repeat(2,1fr)}
+    .about-grid,.giveaway-layout{gap:45px}
+    .footer-grid{grid-template-columns:repeat(2,1fr)}
 }
 
-/* =====================================
-   17. TABLET RESPONSIVENESS
-===================================== */
+@media(max-width:780px){
+    section{padding:75px 0}
 
-@media (max-width: 1000px) {
+    .menu-toggle{display:grid;place-items:center}
 
-    .nav-links {
-        gap: 18px;
+    .nav-links{
+        position:fixed;
+        top:82px;
+        left:0;
+        width:100%;
+        height:calc(100vh - 82px);
+        background:var(--cream);
+        padding:35px 7%;
+        display:flex;
+        flex-direction:column;
+        align-items:stretch;
+        gap:0;
+        transform:translateX(100%);
+        transition:transform .35s ease;
+        overflow-y:auto;
     }
 
-    .hero {
-        gap: 40px;
+    .nav-links.open{transform:translateX(0)}
+
+    .nav-links li{
+        border-bottom:1px solid var(--border);
     }
 
-    .hero h1 {
-        font-size: 3.2rem;
+    .nav-links a{
+        display:block;
+        padding:18px 5px;
+        font-size:1.05rem;
     }
 
-    .service-feature {
-        gap: 35px;
-        padding: 24px;
+    .nav-links .nav-cta{
+        text-align:center;
+        margin-top:20px;
     }
 
-    .service-visual img {
-        height: 300px;
+    .hero{
+        grid-template-columns:1fr;
+        text-align:center;
+        padding-top:65px;
+        gap:30px;
     }
 
-    .split-layout {
-        gap: 45px;
-    }
+    .hero-description{margin-left:auto;margin-right:auto}
+    .hero-actions{justify-content:center}
+    .hero-visual{min-height:430px}
+    .hero-orbit{width:340px;height:340px}
+    .hero-panel{max-width:390px}
+    .float-one{right:4%}
+    .float-two{left:4%}
 
-    .footer-grid {
-        grid-template-columns: 1fr 1fr;
-    }
+    .value-inner{justify-content:center;text-align:center}
+    .value-items{justify-content:center}
+
+    .about-grid,.giveaway-layout{grid-template-columns:1fr}
+    .about-visual{min-height:380px;order:2}
+    .about-content{text-align:center}
+    .giveaway-content{text-align:center}
+    .giveaway-bubble{min-height:280px}
+
+    .process-grid{grid-template-columns:1fr}
+    .cta-box{padding:45px 25px}
 }
 
-/* =====================================
-   18. MOBILE NAVIGATION
-===================================== */
-
-@media (max-width: 760px) {
-
-    section {
-        padding: 70px 0;
-    }
-
-    .container {
-        width: 90%;
-    }
-
-    .nav {
-        min-height: 72px;
-    }
-
-    .logo img {
-        width: 90px;
-    }
-
-    .menu-btn {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
-
-    .nav-links {
-        position: absolute;
-        top: 72px;
-        left: 0;
-        width: 100%;
-        padding: 25px 5%;
-        background: var(--cream);
-        border-bottom: 1px solid var(--border);
-        box-shadow: 0 15px 25px rgba(0,0,0,.07);
-        display: flex;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 0;
-        opacity: 0;
-        visibility: hidden;
-        transform: translateY(-10px);
-        transition: .3s ease;
-    }
-
-    .nav-links.active {
-        opacity: 1;
-        visibility: visible;
-        transform: translateY(0);
-    }
-
-    .nav-links li {
-        width: 100%;
-    }
-
-    .nav-links a {
-        display: block;
-        padding: 12px 5px;
-    }
-
-    .nav-links .nav-cta {
-        text-align: center;
-        margin-top: 10px;
-    }
-
-    /* Hero */
-
-    .hero {
-        grid-template-columns: 1fr;
-        text-align: center;
-        padding-top: 65px;
-        padding-bottom: 70px;
-        gap: 50px;
-        min-height: auto;
-    }
-
-    .hero h1 {
-        font-size: clamp(2.4rem, 8vw, 3.5rem);
-        letter-spacing: -1.5px;
-    }
-
-    .hero-description {
-        margin-left: auto;
-        margin-right: auto;
-        font-size: .98rem;
-    }
-
-    .hero-actions {
-        justify-content: center;
-    }
-
-    .hero-image {
-        width: 90%;
-        margin: auto;
-    }
-
-    .hero-image img {
-        height: 350px;
-    }
-
-    .hero-note {
-        left: -12px;
-        bottom: 15px;
-    }
-
-    .intro-inner {
-        flex-direction: column;
-        text-align: center;
-        gap: 8px;
-    }
-
-    /* Services */
-
-    .service-feature {
-        grid-template-columns: 1fr;
-        gap: 25px;
-        padding: 18px;
-        border-radius: 16px;
-    }
-
-    .service-feature.reverse .service-visual,
-    .service-feature.reverse .service-info {
-        order: initial;
-    }
-
-    .service-visual img {
-        height: 290px;
-    }
-
-    .service-info {
-        padding: 5px 5px 12px;
-    }
-
-    .service-info h3 {
-        font-size: 1.75rem;
-    }
-
-    .service-list {
-        gap: 30px;
-    }
-
-    .support-card {
-        flex-direction: column;
-        align-items: flex-start;
-        padding: 27px;
-        margin-top: 35px;
-    }
-
-    /* About and feature */
-
-    .split-layout {
-        grid-template-columns: 1fr;
-        gap: 40px;
-    }
-
-    .about-image img,
-    .feature-image img {
-        height: 340px;
-    }
-
-    .image-caption {
-        right: 10px;
-    }
-
-    /* Process */
-
-    .process-grid {
-        grid-template-columns: 1fr;
-        gap: 18px;
-    }
-
-    .process-card {
-        padding: 27px;
-    }
-
-    /* Footer */
-
-    .footer-grid {
-        grid-template-columns: 1fr 1fr;
-        gap: 35px 25px;
-    }
+@media(max-width:540px){
+    .container{width:92%}
+    .hero h1{font-size:2.75rem;letter-spacing:-1.8px}
+    .hero-visual{min-height:370px}
+    .hero-orbit{width:285px;height:285px}
+    .hero-panel{padding:25px;width:95%}
+    .hero-panel h3{font-size:1.6rem}
+    .float-one,.float-two{font-size:.72rem;padding:11px 14px}
+    .services-grid{grid-template-columns:1fr}
+    .service-card{padding:27px}
+    .about-visual{min-height:320px;padding:20px}
+    .about-center{width:115px;height:115px;font-size:2.2rem;border-radius:28px}
+    .about-visual:before{width:260px;height:260px;top:30px}
+    .about-visual:after{width:180px;height:180px;top:70px}
+    .about-chip{font-size:.68rem;padding:10px}
+    .chip-a{top:35px;left:12px}
+    .chip-b{top:45px;right:12px}
+    .chip-c{bottom:35px;left:12px}
+    .chip-d{bottom:30px;right:12px}
+    .value-items{gap:15px}
+    .footer-grid{grid-template-columns:1fr;gap:30px}
+    .footer-bottom{flex-direction:column;text-align:center}
+    .whatsapp-float{width:52px;height:52px;right:18px;bottom:18px}
+    .back-top{right:22px;bottom:82px}
+    .hero-actions .btn{width:100%}
 }
 
-/* =====================================
-   19. SMALL MOBILE
-===================================== */
-
-@media (max-width: 480px) {
-
-    .container {
-        width: 91%;
-    }
-
-    section {
-        padding: 58px 0;
-    }
-
-    .hero {
-        padding-top: 55px;
-        gap: 38px;
-    }
-
-    .hero h1 {
-        font-size: 2.35rem;
-    }
-
-    .hero-tag {
-        font-size: .72rem;
-    }
-
-    .hero-actions {
-        flex-direction: column;
-    }
-
-    .hero-actions .btn {
-        width: 100%;
-        margin: 0;
-    }
-
-    .hero-image {
-        width: 95%;
-    }
-
-    .hero-image img {
-        height: 270px;
-    }
-
-    .hero-note {
-        padding: 11px 14px;
-        max-width: 185px;
-    }
-
-    .section-heading {
-        margin-bottom: 38px;
-    }
-
-    .section-heading h2,
-    .service-intro h2 {
-        font-size: 1.85rem;
-    }
-
-    .service-feature {
-        padding: 14px;
-    }
-
-    .service-visual img {
-        height: 225px;
-    }
-
-    .service-info h3 {
-        font-size: 1.55rem;
-    }
-
-    .service-info p {
-        font-size: .91rem;
-    }
-
-    .about-image img,
-    .feature-image img {
-        height: 260px;
-    }
-
-    .about-content h2,
-    .feature-content h2 {
-        font-size: 1.9rem;
-    }
-
-    .support-card {
-        padding: 23px;
-    }
-
-    .support-card .btn {
-        width: 100%;
-    }
-
-    .cta {
-        padding: 70px 15px;
-    }
-
-    .footer-grid {
-        grid-template-columns: 1fr;
-        text-align: center;
-        gap: 30px;
-    }
-
-    .footer-brand {
-        max-width: 320px;
-        margin: auto;
-    }
-
-    .preloader-text {
-        letter-spacing: 3px;
+@media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{
+        animation-duration:.01ms!important;
+        animation-iteration-count:1!important;
+        scroll-behavior:auto!important;
+        transition-duration:.01ms!important;
     }
 }
 
-/* =====================================
-   20. ACCESSIBILITY
-===================================== */
 
-a:focus-visible,
-button:focus-visible {
-    outline: 3px solid var(--orange);
-    outline-offset: 4px;
+
+/* ==========================
+   ZAKU PREMIUM PRELOADER
+========================== */
+
+#zaku-preloader{
+    position:fixed;
+    inset:0;
+    z-index:99999;
+    background:#14251e;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+    transition:opacity .8s ease, visibility .8s ease;
 }
 
-@media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-        scroll-behavior: auto !important;
-        animation-duration: .01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: .01ms !important;
-    }
+#zaku-preloader.hide-preloader{
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+}
 
-    .reveal,
-    .reveal-left,
-    .reveal-right {
-        opacity: 1;
-        transform: none;
+.preloader-content{
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    width:100%;
+    padding:25px;
+}
+
+.preloader-logo{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:clamp(8px,2vw,22px);
+    position:relative;
+    z-index:2;
+    font-family:'Manrope',sans-serif;
+    font-size:clamp(3.5rem,12vw,8rem);
+    font-weight:900;
+    letter-spacing:5px;
+    color:#f4a261;
+    text-shadow:
+        0 0 10px rgba(244,162,97,.5),
+        0 0 35px rgba(244,162,97,.25);
+}
+
+.preloader-logo span{
+    display:inline-block;
+    opacity:0;
+    transform:translateY(35px) scale(.8);
+    animation:zakuLetterReveal .7s ease forwards;
+}
+
+.preloader-logo span:nth-child(1){animation-delay:.2s}
+.preloader-logo span:nth-child(2){animation-delay:.45s}
+.preloader-logo span:nth-child(3){animation-delay:.7s}
+.preloader-logo span:nth-child(4){animation-delay:.95s}
+
+.preloader-orbit{
+    position:absolute;
+    width:clamp(230px,50vw,440px);
+    aspect-ratio:1;
+    border:1px solid rgba(244,162,97,.18);
+    border-radius:50%;
+    animation:zakuOrbit 12s linear infinite;
+}
+
+.preloader-orbit:before{
+    content:"";
+    position:absolute;
+    inset:15%;
+    border:1px dashed rgba(244,162,97,.35);
+    border-radius:50%;
+}
+
+.preloader-orbit:after{
+    content:"";
+    position:absolute;
+    width:12px;
+    height:12px;
+    background:#f4a261;
+    border-radius:50%;
+    top:10%;
+    left:50%;
+    box-shadow:0 0 20px #f4a261;
+}
+
+.preloader-line{
+    width:min(350px,75vw);
+    height:4px;
+    background:rgba(255,255,255,.12);
+    border-radius:20px;
+    margin-top:45px;
+    overflow:hidden;
+    position:relative;
+}
+
+.preloader-progress{
+    height:100%;
+    width:0;
+    background:linear-gradient(90deg,#2f5d50,#f4a261);
+    border-radius:20px;
+    box-shadow:0 0 15px rgba(244,162,97,.7);
+    animation:zakuLoading 2.4s ease forwards;
+}
+
+.preloader-text{
+    color:#f4a261;
+    margin-top:22px;
+    font-size:.72rem;
+    letter-spacing:6px;
+    font-weight:700;
+    opacity:0;
+    animation:zakuTextReveal 1s ease 1.3s forwards;
+}
+
+@keyframes zakuLetterReveal{
+    to{
+        opacity:1;
+        transform:translateY(0) scale(1);
+    }
+}
+
+@keyframes zakuOrbit{
+    to{transform:rotate(360deg)}
+}
+
+@keyframes zakuLoading{
+    0%{width:0}
+    35%{width:35%}
+    70%{width:75%}
+    100%{width:100%}
+}
+
+@keyframes zakuTextReveal{
+    to{opacity:1}
+}
+
+@media(prefers-reduced-motion:reduce){
+    .preloader-logo span,
+    .preloader-orbit,
+    .preloader-progress,
+    .preloader-text{
+        animation-duration:.01ms!important;
+        animation-delay:0s!important;
     }
 }
 
@@ -1233,916 +1270,593 @@ button:focus-visible {
 
 <body>
 
-<!-- =====================================
-     PRELOADER
-===================================== -->
+<!-- ZAKU PRELOADER -->
+<div id="zaku-preloader">
+    <div class="preloader-content">
 
-<div class="preloader">
-    <div class="preloader-text">
-        <span id="typeText"></span>
-        <span class="cursor">|</span>
+        <div class="preloader-orbit"></div>
+
+        <div class="preloader-logo">
+            <span>Z</span>
+            <span>A</span>
+            <span>K</span>
+            <span>U</span>
+        </div>
+
+        <div class="preloader-line">
+            <div class="preloader-progress"></div>
+        </div>
+
+        <p class="preloader-text">WELCOME TO ZAKU</p>
+
     </div>
 </div>
 
+<!-- HEADER -->
+<header class="site-header">
+    <div class="container navbar">
 
-<!-- =====================================
-     NAVIGATION
-===================================== -->
-
-<header id="header">
-
-    <div class="container nav">
-
-        <a href="#home" class="logo" aria-label="Octalearn Home">
-            <img src="IMG_20250912_104016_293.webp" alt="Octalearn Logo">
+        <a href="#home" class="brand" aria-label="ZAKU Home">
+            <div class="brand-mark">Z</div>
+            <div class="brand-name">ZA<span>KU</span></div>
         </a>
 
-        <button class="menu-btn"
-                aria-label="Toggle navigation"
-                aria-expanded="false"
-                aria-controls="navLinks">
+        <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">
             ☰
         </button>
 
         <ul class="nav-links" id="navLinks">
-
             <li><a href="#home">Home</a></li>
             <li><a href="#services">Our Services</a></li>
-            <li><a href="#about">About Us</a></li>
-            <li><a href="#process">How It Works</a></li>
-            <li><a href="#contact" class="nav-cta">Contact Us</a></li>
-
+            <li><a href="#about">About</a></li>
+            <li><a href="#giveaway">Giveaway</a></li>
+            <li><a href="#faq">FAQs</a></li>
+            <li><a href="#contact" class="nav-cta">Get Started ↗</a></li>
         </ul>
 
     </div>
-
 </header>
 
-
-<!-- =====================================
-     HERO
-===================================== -->
-
+<!-- HERO -->
 <section class="hero container" id="home">
 
     <div class="hero-content">
-
-       
+        <div class="hero-pill">
+            <span class="pulse-dot"></span>
+            Your Digital & Student Support Hub
+        </div>
 
         <h1>
-            Your Academic Journey,
-            <span>Made Easier.</span>
+            Your Next Step.
+            <span>Made Simpler.</span>
         </h1>
 
         <p class="hero-description">
-            From project development and report review to
-            professional CV creation and student research support,
-            Octalearn provides practical services designed to help
-            university students move forward with confidence.
+            From academic document refinement and NERD registration
+            to professional CVs, typing practice and exciting giveaways,
+            ZAKU brings useful digital services together in one place.
         </p>
 
         <div class="hero-actions">
-
-            <a href="#services" class="btn">
-                Explore Our Services →
-            </a>
-
-            <a href="#about" class="btn btn-outline">
-                Learn More
-            </a>
-
+            <a href="#services" class="btn">Explore Our Services →</a>
+            <a href="#about" class="btn btn-outline">Discover ZAKU</a>
         </div>
-
     </div>
 
+    <div class="hero-visual">
+        <div class="hero-orbit"></div>
 
-    <div class="hero-image">
+        <div class="hero-floating float-one">✦ Your goals, supported</div>
+        <div class="hero-floating float-two">5 services. One platform.</div>
 
-        <img
-            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQrKQqGTuCJT6IiC0bVUWDSp6AonxpgsnN5jhkyJ_UPLw&s=10"
-            alt="Students using academic and digital learning resources"
-            fetchpriority="high"
-        >
+        <div class="hero-panel">
+            <div class="hero-panel-top">
+                <span class="panel-tag">Welcome to ZAKU</span>
+                <span class="panel-status"></span>
+            </div>
 
-        <div class="hero-note">
-            <strong>Welcome to ZAKU</strong>
-            <span>Practical solutions for students.</span>
+            <h3>Make progress<br>with confidence.</h3>
+            <p>Practical digital tools and support for your academic and professional journey.</p>
+
+            <div class="panel-services">
+                <div class="panel-service"><span>✍️</span>AI Reduction</div>
+                <div class="panel-service"><span>📑</span>NERD Support</div>
+                <div class="panel-service"><span>⌨️</span>Typing Test</div>
+                <div class="panel-service"><span>🎁</span>Giveaways</div>
+            </div>
         </div>
-
     </div>
 
 </section>
 
-
-<!-- =====================================
-     INTRODUCTION STRIP
-===================================== -->
-
-<div class="intro-strip">
-
-    <div class="container intro-inner">
-
-        <p>
-            Supporting students beyond the classroom.
-        </p>
-
-        <p>
-            <span>Learn.</span> Develop. <span>Achieve.</span>
-        </p>
-
+<!-- VALUE STRIP -->
+<div class="value-strip">
+    <div class="container value-inner">
+        <p>Supporting your next move, one service at a time.</p>
+        <div class="value-items">
+            <span>✓ Simple</span>
+            <span>✓ Accessible</span>
+            <span>✓ Student-focused</span>
+            <span>✓ Practical</span>
+        </div>
     </div>
-
 </div>
 
-
-<!-- =====================================
-     SERVICES
-===================================== -->
-
+<!-- SERVICES -->
 <section class="services" id="services">
-
-    <div class="container">
-
-        <div class="service-intro reveal">
-
-            <span class="section-label">What We Offer</span>
-
-            <h2>Solutions Designed Around Students.</h2>
-
-            <p>
-                Discover practical academic, technical and professional
-                services created to make your university experience
-                easier and more productive.
-            </p>
-
-        </div>
-
-
-        <div class="service-list">
-
-
-            <!-- SERVICE 1: REPORT REVIEW -->
-
-            <article class="service-feature reveal">
-
-                <div class="service-visual">
-
-                    <img
-                        src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1000&q=85"
-                        alt="Student working on an academic report"
-                        loading="lazy"
-                    >
-
-                </div>
-
-                <div class="service-info">
-
-                    <span class="service-number">
-                        01 / ACADEMIC WRITING
-                    </span>
-
-                    <h3>AI Report Review</h3>
-
-                    <p>
-                        Your academic report deserves careful attention.
-                        Submit your final-year report for a review of
-                        writing quality, originality concerns,
-                        structure and AI-indicator results.
-                    </p>
-
-                    <ul class="service-points">
-                        <li>Academic writing and formatting feedback</li>
-                        <li>Originality and citation review</li>
-                        <li>Suggestions for improving clarity and structure</li>
-                    </ul>
-
-                    <a href="report-review.html" class="service-link">
-                        Submit Your Report →
-                    </a>
-
-                </div>
-
-            </article>
-
-
-            <!-- SERVICE 2: PHYSICS PROJECT -->
-
-            <article class="service-feature reverse reveal">
-
-                <div class="service-visual">
-
-                    <img
-                        src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1000&q=85"
-                        alt="Engineering student working on a technical project"
-                        loading="lazy"
-                    >
-
-                </div>
-
-                <div class="service-info">
-
-                    <span class="service-number">
-                        02 / PHYSICS & ENGINEERING
-                    </span>
-
-                    <h3>Physics Project Building</h3>
-
-                    <p>
-                        Have a physics project idea but need help
-                        bringing it to life? Submit your proposal
-                        and project requirements for assessment
-                        and a detailed quotation.
-                    </p>
-
-                    <ul class="service-points">
-                        <li>Project idea and requirement assessment</li>
-                        <li>Materials and production cost breakdown</li>
-                        <li>Workmanship and report preparation quotation</li>
-                    </ul>
-
-                    <a href="physics-project.html" class="service-link">
-                        Submit Your Project Idea →
-                    </a>
-
-                </div>
-
-            </article>
-
-
-            <!-- SERVICE 3: CV MAKER -->
-
-            <article class="service-feature reveal">
-
-                <div class="service-visual">
-
-                    <img
-                        src="https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&fit=crop&w=1000&q=85"
-                        alt="Professional CV and career documents"
-                        loading="lazy"
-                    >
-
-                </div>
-
-                <div class="service-info">
-
-                    <span class="service-number">
-                        03 / CAREER DEVELOPMENT
-                    </span>
-
-                    <h3>Professional CV Maker</h3>
-
-                    <p>
-                        Present your qualifications and experience
-                        professionally. Use our CV maker to organise
-                        your personal information, education,
-                        skills and work experience into a polished CV.
-                    </p>
-
-                    <ul class="service-points">
-                        <li>Easy-to-complete CV form</li>
-                        <li>Professional document layout</li>
-                        <li>Download your completed CV as a PDF</li>
-                    </ul>
-
-                    <a href="cv-maker.html" class="service-link">
-                        Create Your CV →
-                    </a>
-
-                </div>
-
-            </article>
-
-
-            <!-- SERVICE 4: TYPING TEST -->
-
-            <article class="service-feature reverse reveal">
-
-                <div class="service-visual">
-
-                    <img
-                        src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1000&q=85"
-                        alt="Person practising digital skills on a computer"
-                        loading="lazy"
-                    >
-
-                </div>
-
-                <div class="service-info">
-
-                    <span class="service-number">
-                        04 / DIGITAL SKILLS
-                    </span>
-
-                    <h3>Typing Speed Test</h3>
-
-                    <p>
-                        Build your digital productivity by testing
-                        your typing speed and accuracy. Challenge
-                        yourself and discover how efficiently
-                        you can type.
-                    </p>
-
-                    <ul class="service-points">
-                        <li>Measure words per minute</li>
-                        <li>Check typing accuracy</li>
-                        <li>Practise and improve your typing skills</li>
-                    </ul>
-
-                    <a href="typing-test.html" class="service-link">
-                        Take the Typing Test →
-                    </a>
-
-                </div>
-
-            </article>
-
-
-            <!-- SERVICE 5: SURVEY DISTRIBUTION -->
-
-          <!--  <article class="service-feature reveal">
-
-                <div class="service-visual">
-
-                    <img
-                        src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1000&q=85"
-                        alt="Research team discussing survey and research findings"
-                        loading="lazy"
-                    >
-
-                </div>
-
-                <div class="service-info">
-
-                    <span class="service-number">
-                        05 / RESEARCH SUPPORT
-                    </span>
-
-                    <h3>Survey Distribution</h3>
-
-                    <p>
-                        Need more participants for your academic
-                        research? Submit your survey link and
-                        specify your required response count.
-                        Our distribution team can help you reach
-                        genuine, voluntary respondents.
-                    </p>
-
-                    <ul class="service-points">
-                        <li>Submit your survey link and requirements</li>
-                        <li>Choose your desired response quantity</li>
-                        <li>Get assistance distributing your survey</li>
-                    </ul>
-
-                    <a href="survey.html" class="service-link">
-                        Request Survey Support →
-                    </a>
-
-                </div>
-
-            </article>
-
-        </div>    -->
-
-
-        <!-- GENERAL SUPPORT -->
-
-        <div class="support-card reveal">
-
-            <div>
-
-                <h3>Need Help Getting Started?</h3>
-
-                <p>
-                    Have a question about any of our services?
-                    Contact our team for guidance on the process
-                    and how to submit your request.
-                </p>
-
-            </div>
-
-            <a href="#contact" class="btn">
-                Contact Our Team →
-            </a>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- =====================================
-     ABOUT OCTALEARN
-===================================== -->
-
-<section class="about-section" id="about">
-
-    <div class="container split-layout">
-
-        <div class="about-image reveal-left">
-
-            <img
-                src="IMG_20250912_104016_293.webp"
-                alt="About the Octalearn student support platform"
-                loading="lazy"
-            >
-
-            <div class="image-caption">
-                Built Around Students.
-            </div>
-
-        </div>
-
-
-        <div class="about-content reveal-right">
-
-            <span class="section-label">About ZAKU</span>
-
-            <h2>
-                More Than a Learning Platform.
-            </h2>
-
-            <p>
-                ZAKU began with a simple goal:
-                making learning and academic activities easier
-                for students.
-            </p>
-
-            <p>
-                Today, we are expanding that vision by providing
-                practical academic, technical and professional
-                services that address the everyday needs of
-                university students.
-            </p>
-
-            <p>
-                Whether you are developing a final-year project,
-                preparing for employment or conducting research,
-                Octalearn is here to support your journey.
-            </p>
-
-            <a href="#services" class="btn">
-                Discover Our Services →
-            </a>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- =====================================
-     FEATURE SECTION
-===================================== -->
-
-<section class="feature-section">
-
-    <div class="container split-layout">
-
-        <div class="feature-content reveal-left">
-
-            <span class="section-label">
-                Designed For Students
-            </span>
-
-            <h2>
-                Simple Processes.
-                Practical Solutions.
-            </h2>
-
-            <p>
-                Access our services from one platform.
-                Submit your requirements, follow the instructions
-                and receive updates as your requests are processed.
-            </p>
-
-            <p>
-                Our goal is to make academic support more accessible,
-                organised and convenient for university students.
-            </p>
-
-            <a href="#process" class="btn">
-                See How It Works →
-            </a>
-
-        </div>
-
-
-        <div class="feature-image reveal-right">
-
-            <img
-                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTAj39_bUkcI4Py5IKXS035inYLx4K2r2IFjIURzMqxLA&s=10"
-                alt="Student using digital tools and academic resources"
-                loading="lazy"
-            >
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- =====================================
-     HOW IT WORKS
-===================================== -->
-
-<section class="process" id="process">
-
     <div class="container">
 
         <div class="section-heading reveal">
-
-            <span class="section-label">Getting Started</span>
-
-            <h2>How ZAKU Works</h2>
-
+            <span class="section-label">Explore ZAKU</span>
+            <h2>Five Ways We Can <span class="accent">Help You.</span></h2>
             <p>
-                Getting the support you need is simple.
-                Follow these steps to get started.
+                Discover our services designed to support academic work,
+                registration processes, career preparation and interactive experiences.
             </p>
-
         </div>
 
+        <div class="services-grid">
+
+            <!-- AI REDUCTION -->
+            <article class="service-card reveal">
+                <div class="service-icon">✍️</div>
+                <span class="service-number">01 / DOCUMENT SUPPORT</span>
+                <h3>AI Reduction</h3>
+                <p>
+                    Improve the clarity, natural flow and originality of your
+                    academic writing through careful editing and refinement.
+                </p>
+                <ul class="service-points">
+                    <li>Academic language refinement</li>
+                    <li>Improve readability and expression</li>
+                    <li>Preserve meaning and proper citations</li>
+                </ul>
+                <a href="report-review.html" class="service-link">
+                    Explore AI Reduction →
+                </a>
+            </article>
+
+            <!-- NERD REGISTRATION -->
+            <article class="service-card featured reveal">
+                <div class="service-icon">📑</div>
+                <span class="service-number">02 / APPLICATION SUPPORT</span>
+                <h3>NERD Registration</h3>
+                <p>
+                    Get guidance with your NERD registration and application
+                    process, including documentation and submission steps.
+                </p>
+                <ul class="service-points">
+                    <li>Registration guidance</li>
+                    <li>Application process support</li>
+                    <li>Document and submission assistance</li>
+                </ul>
+                <a href="nerd-registration.html" class="service-link">
+                    Start NERD Registration →
+                </a>
+            </article>
+
+            <!-- TYPING TEST -->
+            <article class="service-card reveal">
+                <div class="service-icon">⌨️</div>
+                <span class="service-number">03 / DIGITAL SKILLS</span>
+                <h3>Typing Test</h3>
+                <p>
+                    Test your typing speed and accuracy, track your performance
+                    and challenge yourself to become a faster typist.
+                </p>
+                <ul class="service-points">
+                    <li>Measure words per minute</li>
+                    <li>Check typing accuracy</li>
+                    <li>Practice and improve</li>
+                </ul>
+                <a href="typing-test.html" class="service-link">
+                    Take the Typing Test →
+                </a>
+            </article>
+
+            <!-- CV MAKER -->
+            <article class="service-card reveal">
+                <div class="service-icon">🧾</div>
+                <span class="service-number">04 / CAREER DEVELOPMENT</span>
+                <h3>Professional CV Maker</h3>
+                <p>
+                    Create a polished CV that presents your education,
+                    experience, skills and achievements in a clear format.
+                </p>
+                <ul class="service-points">
+                    <li>Structured CV sections</li>
+                    <li>Professional formatting</li>
+                    <li>Career and internship preparation</li>
+                </ul>
+                <a href="cv-maker.html" class="service-link">
+                    Create Your CV →
+                </a>
+            </article>
+
+            <!-- GIVEAWAY -->
+            <article class="service-card reveal">
+                <div class="service-icon">🎁</div>
+                <span class="service-number">05 / COMMUNITY</span>
+                <h3>Giveaway Campaign</h3>
+                <p>
+                    Stay connected to exciting ZAKU giveaways, campaign
+                    announcements, participation opportunities and prizes.
+                </p>
+                <ul class="service-points">
+                    <li>Discover current campaigns</li>
+                    <li>Learn how to participate</li>
+                    <li>Follow winner announcements</li>
+                </ul>
+                <a href="giveaway.html" class="service-link">
+                    View Giveaway Campaigns →
+                </a>
+            </article>
+
+            <!-- CONTACT SUPPORT -->
+            <article class="service-card reveal">
+                <div class="service-icon">💬</div>
+                <span class="service-number">NEED ASSISTANCE?</span>
+                <h3>We're Here to Help</h3>
+                <p>
+                    Unsure which service is right for you? Reach out to
+                    our team and get directions on how to get started.
+                </p>
+                <ul class="service-points">
+                    <li>Ask service-related questions</li>
+                    <li>Get submission guidance</li>
+                    <li>Know your next steps</li>
+                </ul>
+                <a href="#contact" class="service-link">
+                    Contact ZAKU →
+                </a>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+    <div class="container about-grid">
+
+        <div class="about-visual reveal-left">
+            <div class="about-center">Z</div>
+            <div class="about-chip chip-a">Academic Support</div>
+            <div class="about-chip chip-b">Career Tools</div>
+            <div class="about-chip chip-c">Digital Skills</div>
+            <div class="about-chip chip-d">Community</div>
+        </div>
+
+        <div class="about-content reveal-right">
+            <span class="section-label">About ZAKU</span>
+            <h2>A Digital Space Built Around <span class="accent">Your Progress.</span></h2>
+
+            <p>
+                ZAKU is a student-focused digital service platform created
+                to make useful academic, professional and online services
+                easier to discover and access.
+            </p>
+
+            <p>
+                We bring together tools and support for document refinement,
+                registration assistance, career preparation, typing practice
+                and community engagement.
+            </p>
+
+            <p>
+                Our goal is simple: make everyday processes more convenient
+                and help people take confident steps toward their goals.
+            </p>
+
+            <a href="#services" class="btn">Explore What We Offer →</a>
+        </div>
+
+    </div>
+</section>
+
+<!-- GIVEAWAY HIGHLIGHT -->
+<section class="giveaway-section" id="giveaway">
+    <div class="container giveaway-layout">
+
+        <div class="giveaway-content reveal-left">
+            <span class="section-label">Something Exciting Is Coming</span>
+            <h2>Good Things.<br><span>Great Surprises.</span></h2>
+            <p>
+                ZAKU Giveaway Campaigns are all about opportunities to
+                participate, connect and win. Visit our giveaway page
+                to find campaign details, eligibility, participation rules
+                and announcements.
+            </p>
+            <a href="giveaway.html" class="btn btn-light">
+                Discover the Giveaway →
+            </a>
+        </div>
+
+        <div class="giveaway-bubble reveal-right">
+            <div>
+                <div class="gift-icon">🎁</div>
+                <h3>Be Part of the Excitement</h3>
+                <p>Follow the campaign. Participate. Stay tuned.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="process" id="process">
+    <div class="container">
+
+        <div class="section-heading reveal">
+            <span class="section-label">Getting Started</span>
+            <h2>Simple Steps. <span class="accent">Clear Direction.</span></h2>
+            <p>Getting started with ZAKU is easy.</p>
+        </div>
 
         <div class="process-grid">
-
             <div class="process-card reveal">
-
                 <div class="process-number">01</div>
-
-                <h3>Choose a Service</h3>
-
-                <p>
-                    Browse our services and select
-                    the one that meets your needs.
-                </p>
-
+                <h3>Choose Your Service</h3>
+                <p>Explore our five services and select the one that fits your needs.</p>
             </div>
 
-
             <div class="process-card reveal">
-
                 <div class="process-number">02</div>
-
-                <h3>Submit Your Details</h3>
-
-                <p>
-                    Complete the relevant form and provide
-                    the necessary documents or information.
-                </p>
-
+                <h3>Follow the Instructions</h3>
+                <p>Visit the service page and complete the required steps or details.</p>
             </div>
-
 
             <div class="process-card reveal">
-
                 <div class="process-number">03</div>
+                <h3>Take Your Next Step</h3>
+                <p>Use the tool, submit your request or follow the campaign instructions.</p>
+            </div>
+        </div>
 
-                <h3>Get Updates</h3>
+    </div>
+</section>
 
+<!-- FAQ -->
+<section class="faq-section" id="faq">
+    <div class="container">
+
+        <div class="section-heading reveal">
+            <span class="section-label">Questions & Answers</span>
+            <h2>Frequently Asked <span class="accent">Questions.</span></h2>
+            <p>Some quick answers to help you navigate ZAKU.</p>
+        </div>
+
+        <div class="faq-list">
+
+            <div class="faq-item">
+                <button class="faq-question">
+                    What services does ZAKU offer?
+                    <span>+</span>
+                </button>
+                <div class="faq-answer">
+                    ZAKU currently highlights AI Reduction, NERD Registration,
+                    Typing Test, CV Maker and Giveaway Campaigns.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">
+                    How do I use a service?
+                    <span>+</span>
+                </button>
+                <div class="faq-answer">
+                    Select the service you need from the homepage and follow
+                    the instructions on its dedicated page.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">
+                    How can I participate in a giveaway?
+                    <span>+</span>
+                </button>
+                <div class="faq-answer">
+                    Visit the Giveaway page to review the current campaign,
+                    eligibility requirements, participation instructions
+                    and official announcements.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">
+                    Can I contact ZAKU for assistance?
+                    <span>+</span>
+                </button>
+                <div class="faq-answer">
+                    Yes. Use the contact options provided on this website
+                    to ask questions about services and their processes.
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="final-cta" id="contact">
+    <div class="container">
+        <div class="cta-box reveal">
+            <span class="section-label" style="color:#ffd2a8">Your Next Step Starts Here</span>
+            <h2>Ready to Get Started with ZAKU?</h2>
+            <p>
+                Explore our services, find the support you need and take
+                the next step toward your academic, professional or personal goals.
+            </p>
+            <a href="https://wa.me/2349083309825" class="btn btn-light" target="_blank" rel="noopener">
+                Chat with ZAKU on WhatsApp ↗
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container">
+
+        <div class="footer-grid">
+
+            <div class="footer-brand">
+                <a href="#home" class="brand">
+                    <div class="brand-mark">Z</div>
+                    <div class="brand-name" style="color:white">ZA<span>KU</span></div>
+                </a>
                 <p>
-                    Follow the submission instructions
-                    and receive email notifications about
-                    your service request.
+                    Practical digital services and student-focused
+                    support, bringing useful solutions together.
                 </p>
+            </div>
 
+            <div>
+                <h4>Our Services</h4>
+                <ul class="footer-links">
+                    <li><a href="report-review.html">AI Reduction</a></li>
+                    <li><a href="nerd-registration.html">NERD Registration</a></li>
+                    <li><a href="typing-test.html">Typing Test</a></li>
+                    <li><a href="cv-maker.html">CV Maker</a></li>
+                    <li><a href="giveaway.html">Giveaway Campaign</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4>Explore</h4>
+                <ul class="footer-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#about">About ZAKU</a></li>
+                    <li><a href="#giveaway">Giveaway</a></li>
+                    <li><a href="#faq">FAQs</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4>Connect</h4>
+                <ul class="footer-links">
+                    <li><a href="mailto:officialzaku1@gmail.com">Email Us</a></li>
+                   <!-- <li><a href="https://wa.me/2349083309825" target="_blank" rel="noopener">WhatsApp</a></li>  -->
+                    <li><a href="https://instagram.com/theofficial_zaku" target="_blank" rel="noopener">Instagram</a></li>
+                </ul>
             </div>
 
         </div>
 
-    </div>
-
-</section>
-
-
-<!-- =====================================
-     CALL TO ACTION
-===================================== -->
-
-<section class="cta">
-
-    <div class="container cta-content reveal">
-
-        <span class="section-label" style="color:#f4c69f;">
-            Your Next Step Starts Here
-        </span>
-
-        <h2>Ready to Get Started?</h2>
-
-        <p>
-            Whatever your academic or professional needs,
-            ZAKU is ready to help you take the next step.
-        </p>
-
-        <a href="#services" class="btn btn-light">
-            Explore Our Services →
-        </a>
-
-    </div>
-
-</section>
-
-
-<!-- =====================================
-     FOOTER
-===================================== -->
-
-<footer class="main-footer" id="contact">
-
-    <div class="container footer-grid">
-
-
-        <div class="footer-brand">
-
-            <h3>ZAKU</h3>
-
-            <p>
-                Academic support and practical student
-                solutions, all in one place.
-            </p>
-
-        </div>
-
-
-        <div>
-
-            <h4>Our Services</h4>
-
-            <ul>
-                <li><a href="report-review.html">AI Report Review</a></li>
-                <li><a href="physics-project.html">Physics Projects</a></li>
-                <li><a href="cv-maker.html">CV Maker</a></li>
-                <li><a href="typing-test.html">Typing Test</a></li>
-                <li><a href="survey.html">Survey Distribution</a></li>
-            </ul>
-
-        </div>
-
-
-        <div>
-
-            <h4>Quick Links</h4>
-
-            <ul>
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About Us</a></li>
-                <li><a href="#services">Services</a></li>
-                <li><a href="terms.html">Terms</a></li>
-                <li><a href="privacy.html">Privacy</a></li>
-            </ul>
-
-        </div>
-
-
-        <div>
-
-            <h4>Contact</h4>
-
-            <p>
-                Email:
-                <a href="mailto:officialzaku1@gmail.com">
-                    officialzaku1@gmail.com
-                </a>
-            </p>
-
-            <p>
-                Instagram:
-                <a href="https://www.instagram.com/theofficial_zaku/"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    @theofficial_zaku
-                </a>
-            </p>
-
-            <p>
-                For enquiries and service assistance,
-                contact our team.
-            </p>
-
+        <div class="footer-bottom">
+            <p>© <span id="year"></span> ZAKU. All rights reserved.</p>
+            <p>Designed to support your next step.</p>
         </div>
 
     </div>
-
-
-    <div class="footer-bottom">
-
-        <div class="container">
-
-            <p>
-                © <span id="year"></span> ZAKU.
-                All rights reserved.
-            </p>
-
-        </div>
-
-    </div>
-
 </footer>
 
+<!-- FLOATING WHATSAPP -->
+  <!--  <a class="whatsapp-float"
+   href="https://wa.me/2349083309825"
+   target="_blank"
+   rel="noopener"
+   aria-label="Chat with ZAKU on WhatsApp">
+    ☎
+</a>   -->
 
-<!-- =====================================
-     JAVASCRIPT
-===================================== -->
+<button class="back-top" id="backTop" aria-label="Back to top">↑</button>
 
 <script>
+/* MOBILE NAVIGATION */
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
 
-/* =====================================
-   1. PRELOADER TYPEWRITER
-===================================== */
-
-const text = "ZAKU";
-const typeText = document.getElementById("typeText");
-const preloader = document.querySelector(".preloader");
-
-let index = 0;
-let preloaderFinished = false;
-
-function hidePreloader() {
-
-    if (preloaderFinished) return;
-
-    preloaderFinished = true;
-
-    preloader.classList.add("hide");
-
-    setTimeout(() => {
-        preloader.remove();
-    }, 750);
-
-}
-
-function typeWriter() {
-
-    if (!typeText || !preloader) return;
-
-    if (index < text.length) {
-
-        typeText.textContent += text.charAt(index);
-
-        index++;
-
-        setTimeout(typeWriter, 130);
-
-    } else {
-
-        setTimeout(hidePreloader, 600);
-
-    }
-
-}
-
-window.addEventListener("load", typeWriter);
-
-/* Safety fallback if a resource takes too long to load */
-
-setTimeout(hidePreloader, 7000);
-
-
-/* =====================================
-   2. MOBILE NAVIGATION
-===================================== */
-
-const menuBtn = document.querySelector(".menu-btn");
-const navLinks = document.querySelector(".nav-links");
-
-function closeMenu() {
-
-    navLinks.classList.remove("active");
-
-    menuBtn.textContent = "☰";
-
-    menuBtn.setAttribute("aria-expanded", "false");
-
-    document.body.classList.remove("menu-open");
-
-}
-
-menuBtn.addEventListener("click", () => {
-
-    const isOpen = navLinks.classList.toggle("active");
-
-    menuBtn.setAttribute("aria-expanded", isOpen);
-
-    menuBtn.textContent = isOpen ? "✕" : "☰";
-
+menuToggle.addEventListener("click", () => {
+    const isOpen = navLinks.classList.toggle("open");
     document.body.classList.toggle("menu-open", isOpen);
-
+    menuToggle.setAttribute("aria-expanded", isOpen);
+    menuToggle.innerHTML = isOpen ? "✕" : "☰";
 });
-
-
-/* Close navigation after selecting a link */
 
 document.querySelectorAll(".nav-links a").forEach(link => {
-
-    link.addEventListener("click", closeMenu);
-
+    link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        document.body.classList.remove("menu-open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.innerHTML = "☰";
+    });
 });
 
-
-/* Close menu when screen becomes desktop-sized */
-
-window.addEventListener("resize", () => {
-
-    if (window.innerWidth > 760) {
-        closeMenu();
-    }
-
-});
-
-
-/* =====================================
-   3. SCROLL REVEAL
-===================================== */
-
+/* SCROLL REVEAL */
 const revealElements = document.querySelectorAll(
-    ".reveal, .reveal-left, .reveal-right"
+    ".reveal,.reveal-left,.reveal-right"
 );
 
 if ("IntersectionObserver" in window) {
-
-    const observer = new IntersectionObserver((entries, observer) => {
-
+    const observer = new IntersectionObserver(entries => {
         entries.forEach(entry => {
-
             if (entry.isIntersecting) {
-
-                entry.target.classList.add("active");
-
+                entry.target.classList.add("visible");
                 observer.unobserve(entry.target);
-
             }
-
         });
-
     }, {
         threshold: 0.12
     });
 
-    revealElements.forEach(element => {
-        observer.observe(element);
-    });
-
+    revealElements.forEach(element => observer.observe(element));
 } else {
+    revealElements.forEach(element => element.classList.add("visible"));
+}
 
-    revealElements.forEach(element => {
-        element.classList.add("active");
+/* FAQ ACCORDION */
+document.querySelectorAll(".faq-question").forEach(button => {
+    button.addEventListener("click", () => {
+        const item = button.closest(".faq-item");
+        const wasActive = item.classList.contains("active");
+
+        document.querySelectorAll(".faq-item").forEach(faq => {
+            faq.classList.remove("active");
+        });
+
+        if (!wasActive) {
+            item.classList.add("active");
+        }
     });
-
-}
-
-
-/* =====================================
-   4. FOOTER YEAR
-===================================== */
-
-document.getElementById("year").textContent =
-    new Date().getFullYear();
-
-
-/* =====================================
-   5. HEADER SCROLL EFFECT
-===================================== */
-
-const header = document.getElementById("header");
-
-function updateHeader() {
-
-    if (window.scrollY > 25) {
-
-        header.style.boxShadow =
-            "0 5px 25px rgba(32, 63, 54, .09)";
-
-    } else {
-
-        header.style.boxShadow = "none";
-
-    }
-
-}
-
-window.addEventListener("scroll", updateHeader, {
-    passive: true
 });
 
-updateHeader();
+/* BACK TO TOP */
+const backTop = document.getElementById("backTop");
 
+window.addEventListener("scroll", () => {
+    if (window.scrollY > 450) {
+        backTop.classList.add("show");
+    } else {
+        backTop.classList.remove("show");
+    }
+});
 
-/* =====================================
-   6. IMAGE FALLBACK
-===================================== */
-
-document.querySelectorAll("img").forEach(img => {
-
-    img.addEventListener("error", () => {
-
-        img.style.backgroundColor = "#e3ece6";
-
-        img.style.objectFit = "contain";
-
+backTop.addEventListener("click", () => {
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
     });
+});
 
+/* CURRENT YEAR */
+document.getElementById("year").textContent = new Date().getFullYear();
+
+/* ZAKU PRELOADER */
+window.addEventListener("load", function () {
+    const preloader = document.getElementById("zaku-preloader");
+
+    if (!preloader) return;
+
+    setTimeout(function () {
+        preloader.classList.add("hide-preloader");
+
+        setTimeout(function () {
+            preloader.remove();
+        }, 900);
+
+    }, 2600);
 });
 
 </script>
