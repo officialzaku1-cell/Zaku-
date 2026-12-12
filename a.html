@@ -1,0 +1,1214 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZAKU Professional CV Maker</title>
+
+<style>
+:root {
+    --bg: #0b1110;
+    --panel: #121b18;
+    --panel2: #18231f;
+    --text: #f2f5f1;
+    --muted: #8c9a92;
+    --accent: #f4a261;
+    --green: #4ade80;
+    --border: rgba(255,255,255,.08);
+    --paper: #ffffff;
+    --ink: #202820;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Inter, Arial, Helvetica, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+button, input, textarea, select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.app {
+    max-width: 1500px;
+    margin: auto;
+    padding: 24px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 35px;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: 900;
+    letter-spacing: 4px;
+}
+
+.logo span {
+    color: var(--accent);
+}
+
+.header-label {
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.hero {
+    margin-bottom: 28px;
+}
+
+.eyebrow {
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 11px;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.hero h1 {
+    font-size: clamp(30px, 4vw, 45px);
+    letter-spacing: -1.5px;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    color: var(--muted);
+    max-width: 650px;
+    line-height: 1.7;
+}
+
+.top-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 25px 0;
+}
+
+.btn {
+    border: none;
+    border-radius: 10px;
+    padding: 12px 17px;
+    font-weight: 800;
+    transition: .2s;
+}
+
+.btn-primary {
+    background: var(--accent);
+    color: #17120d;
+}
+
+.btn-primary:hover {
+    background: #ffc18d;
+    transform: translateY(-1px);
+}
+
+.btn-secondary {
+    background: var(--panel2);
+    border: 1px solid var(--border);
+    color: var(--text);
+}
+
+.btn-secondary:hover {
+    border-color: var(--accent);
+}
+
+.btn-danger {
+    background: rgba(255,100,100,.1);
+    color: #ff9292;
+    border: 1px solid rgba(255,100,100,.2);
+}
+
+.builder-layout {
+    display: grid;
+    grid-template-columns: minmax(320px, 0.95fr) minmax(400px, 1.05fr);
+    gap: 24px;
+    align-items: start;
+}
+
+.editor {
+    min-width: 0;
+}
+
+.editor-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.editor-heading h2 {
+    font-size: 20px;
+}
+
+.editor-heading span {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.form-section {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    margin-bottom: 15px;
+    overflow: hidden;
+}
+
+.section-head {
+    padding: 17px 19px;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+    font-weight: 800;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.section-body {
+    padding: 19px;
+}
+
+.fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.field.full {
+    grid-column: 1 / -1;
+}
+
+label {
+    color: #aebbb2;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+input, textarea, select {
+    width: 100%;
+    background: #0d1511;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 12px;
+    outline: none;
+    transition: .2s;
+}
+
+input:focus, textarea:focus, select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(244,162,97,.07);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 110px;
+    line-height: 1.6;
+}
+
+input::placeholder, textarea::placeholder {
+    color: #58665d;
+}
+
+.helper {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.entry {
+    border: 1px solid var(--border);
+    background: #0e1713;
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 14px;
+}
+
+.entry-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 13px;
+    gap: 10px;
+}
+
+.entry-top strong {
+    font-size: 13px;
+}
+
+.remove-entry {
+    border: none;
+    background: transparent;
+    color: #ff8585;
+    font-size: 12px;
+}
+
+.add-btn {
+    width: 100%;
+    padding: 12px;
+    background: transparent;
+    color: var(--accent);
+    border: 1px dashed rgba(244,162,97,.45);
+    border-radius: 9px;
+    font-weight: 800;
+}
+
+.add-btn:hover {
+    background: rgba(244,162,97,.05);
+}
+
+.preview-column {
+    position: sticky;
+    top: 15px;
+    min-width: 0;
+}
+
+.preview-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    gap: 10px;
+}
+
+.preview-top h2 {
+    font-size: 20px;
+}
+
+.preview-top span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.preview-shell {
+    background: #d9dfdb;
+    padding: 20px;
+    border-radius: 14px;
+    overflow: auto;
+    max-height: calc(100vh - 130px);
+}
+
+.resume {
+    background: var(--paper);
+    color: var(--ink);
+    width: 100%;
+    max-width: 800px;
+    min-height: 1050px;
+    margin: auto;
+    padding: 48px 52px;
+    box-shadow: 0 10px 35px rgba(0,0,0,.15);
+    font-family: Arial, Helvetica, sans-serif;
+    overflow-wrap: anywhere;
+}
+
+.resume-header {
+    border-bottom: 3px solid #244d3a;
+    padding-bottom: 20px;
+    margin-bottom: 24px;
+}
+
+.resume-name {
+    font-size: 32px;
+    line-height: 1.15;
+    font-weight: 800;
+    color: #183c2b;
+    text-transform: uppercase;
+    letter-spacing: .3px;
+}
+
+.resume-title {
+    color: #bd7138;
+    font-size: 15px;
+    font-weight: 700;
+    margin-top: 7px;
+}
+
+.resume-contact {
+    color: #58645c;
+    font-size: 10px;
+    line-height: 1.8;
+    margin-top: 12px;
+}
+
+.resume-section {
+    margin: 0 0 20px;
+}
+
+.resume-section h3 {
+    color: #244d3a;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    border-bottom: 1px solid #d6dfd9;
+    padding-bottom: 7px;
+    margin-bottom: 11px;
+}
+
+.resume-section p {
+    font-size: 11px;
+    line-height: 1.65;
+    color: #38443c;
+    white-space: pre-line;
+}
+
+.resume-item {
+    margin-bottom: 13px;
+    break-inside: avoid;
+}
+
+.resume-item-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: baseline;
+    margin-bottom: 3px;
+}
+
+.resume-item-title {
+    font-size: 12px;
+    font-weight: 800;
+    color: #202b23;
+}
+
+.resume-item-date {
+    font-size: 10px;
+    color: #657168;
+    white-space: nowrap;
+}
+
+.resume-item-sub {
+    color: #bd7138;
+    font-size: 10.5px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.resume-item ul {
+    padding-left: 16px;
+    margin-top: 5px;
+}
+
+.resume-item li {
+    font-size: 10.5px;
+    line-height: 1.55;
+    color: #38443c;
+    margin-bottom: 3px;
+}
+
+.skills-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.skill-chip {
+    background: #edf3ee;
+    border: 1px solid #dce7df;
+    color: #244d3a;
+    padding: 5px 8px;
+    border-radius: 4px;
+    font-size: 10px;
+}
+
+.empty-preview {
+    color: #6b776f;
+    font-style: italic;
+}
+
+.saved-note {
+    color: var(--muted);
+    font-size: 12px;
+    margin: 12px 0;
+    min-height: 16px;
+}
+
+@media(max-width: 1000px) {
+    .builder-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .preview-column {
+        position: static;
+    }
+
+    .preview-shell {
+        max-height: none;
+    }
+
+    .resume {
+        min-height: 900px;
+    }
+}
+
+@media(max-width: 600px) {
+    .app {
+        padding: 15px;
+    }
+
+    header {
+        margin-bottom: 25px;
+    }
+
+    .header-label {
+        display: none;
+    }
+
+    .fields {
+        grid-template-columns: 1fr;
+    }
+
+    .field.full {
+        grid-column: auto;
+    }
+
+    .section-body {
+        padding: 14px;
+    }
+
+    .preview-shell {
+        padding: 8px;
+    }
+
+    .resume {
+        padding: 28px 22px;
+        min-height: 700px;
+    }
+
+    .resume-name {
+        font-size: 25px;
+    }
+
+    .resume-item-head {
+        flex-direction: column;
+        gap: 3px;
+    }
+
+    .top-actions .btn {
+        flex: 1;
+    }
+}
+
+/* PRINT / PDF */
+
+@page {
+    size: A4;
+    margin: 15mm;
+}
+
+@media print {
+    body {
+        background: white !important;
+        color: black !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    header,
+    .hero,
+    .top-actions,
+    .editor,
+    .preview-top,
+    footer,
+    .saved-note {
+        display: none !important;
+    }
+
+    .app {
+        max-width: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .builder-layout {
+        display: block;
+    }
+
+    .preview-column {
+        position: static;
+    }
+
+    .preview-shell {
+        padding: 0;
+        background: white;
+        max-height: none;
+        overflow: visible;
+        border-radius: 0;
+    }
+
+    .resume {
+        width: 100%;
+        max-width: none;
+        min-height: 0;
+        padding: 0;
+        margin: 0;
+        box-shadow: none;
+        overflow: visible;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .resume-section,
+    .resume-item,
+    .resume-header {
+        break-inside: avoid;
+    }
+
+    .resume-section h3,
+    .resume-header {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<header>
+    <div class="logo">ZA<span>K</span>U</div>
+    <div class="header-label">PROFESSIONAL CV BUILDER</div>
+</header>
+
+<section class="hero">
+    <div class="eyebrow">Career Studio</div>
+    <h1>Your experience deserves a better presentation.</h1>
+    <p>
+        Create a professional CV, see your document update in real time,
+        and print or save your finished resume as a PDF.
+        Your information stays in your browser.
+    </p>
+</section>
+
+<div class="top-actions">
+    <button class="btn btn-primary" id="printBtn">Download / Print PDF</button>
+    <button class="btn btn-secondary" id="previewBtn">View CV Preview</button>
+    <button class="btn btn-secondary" id="exampleBtn">Load Example</button>
+    <button class="btn btn-danger" id="clearBtn">Clear CV</button>
+</div>
+
+<div class="saved-note" id="saveStatus">Your CV is saved locally in this browser.</div>
+
+<div class="builder-layout">
+
+<!-- EDITOR -->
+
+<div class="editor">
+    <div class="editor-heading">
+        <h2>Build your CV</h2>
+        <span>Fill in what applies</span>
+    </div>
+
+    <!-- PERSONAL DETAILS -->
+
+    <section class="form-section">
+        <div class="section-head">01 · Personal Information</div>
+        <div class="section-body">
+            <div class="fields">
+                <div class="field full">
+                    <label>Full Name *</label>
+                    <input id="fullName" placeholder="e.g. Akunna Ihesiulo">
+                </div>
+
+                <div class="field full">
+                    <label>Professional Title</label>
+                    <input id="jobTitle" placeholder="e.g. Web Developer | Project Manager">
+                </div>
+
+                <div class="field">
+                    <label>Email Address</label>
+                    <input id="email" type="email" placeholder="you@example.com">
+                </div>
+
+                <div class="field">
+                    <label>Phone Number</label>
+                    <input id="phone" placeholder="+234 ...">
+                </div>
+
+                <div class="field">
+                    <label>Location</label>
+                    <input id="location" placeholder="City, Country">
+                </div>
+
+                <div class="field">
+                    <label>LinkedIn</label>
+                    <input id="linkedin" placeholder="linkedin.com/in/yourname">
+                </div>
+
+                <div class="field full">
+                    <label>Portfolio / Website</label>
+                    <input id="website" placeholder="yourwebsite.com">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SUMMARY -->
+
+    <section class="form-section">
+        <div class="section-head">02 · Professional Summary</div>
+        <div class="section-body">
+            <div class="field">
+                <label>About You</label>
+                <textarea id="summary" placeholder="Write 3–5 concise sentences describing your experience, strengths, achievements, and career direction."></textarea>
+                <div class="helper">Tip: Tailor your summary to the role you are applying for.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+
+    <section class="form-section">
+        <div class="section-head">03 · Work Experience</div>
+        <div class="section-body">
+            <div id="experienceList"></div>
+            <button class="add-btn" data-add="experience">+ Add Work Experience</button>
+            <p class="helper" style="margin-top:10px">
+                Use achievement-focused bullet points. Start each bullet on a new line.
+            </p>
+        </div>
+    </section>
+
+    <!-- EDUCATION -->
+
+    <section class="form-section">
+        <div class="section-head">04 · Education</div>
+        <div class="section-body">
+            <div id="educationList"></div>
+            <button class="add-btn" data-add="education">+ Add Education</button>
+        </div>
+    </section>
+
+    <!-- SKILLS -->
+
+    <section class="form-section">
+        <div class="section-head">05 · Skills</div>
+        <div class="section-body">
+            <div class="field">
+                <label>Skills</label>
+                <textarea id="skills" placeholder="HTML, CSS, JavaScript, Python, Project Management"></textarea>
+                <div class="helper">Separate skills with commas.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS -->
+
+    <section class="form-section">
+        <div class="section-head">06 · Projects</div>
+        <div class="section-body">
+            <div id="projectList"></div>
+            <button class="add-btn" data-add="project">+ Add Project</button>
+        </div>
+    </section>
+
+    <!-- CERTIFICATIONS -->
+
+    <section class="form-section">
+        <div class="section-head">07 · Certifications</div>
+        <div class="section-body">
+            <div id="certificationList"></div>
+            <button class="add-btn" data-add="certification">+ Add Certification</button>
+        </div>
+    </section>
+
+    <!-- LANGUAGES -->
+
+    <section class="form-section">
+        <div class="section-head">08 · Languages</div>
+        <div class="section-body">
+            <div class="field">
+                <label>Languages and proficiency</label>
+                <textarea id="languages" placeholder="English — Fluent&#10;French — Beginner"></textarea>
+            </div>
+        </div>
+    </section>
+
+    <!-- ADDITIONAL -->
+
+    <section class="form-section">
+        <div class="section-head">09 · Additional Information</div>
+        <div class="section-body">
+            <div class="field">
+                <label>Awards, Volunteering, Leadership, Interests, etc.</label>
+                <textarea id="additional" placeholder="Add relevant achievements, volunteering, professional memberships, or leadership activities."></textarea>
+            </div>
+        </div>
+    </section>
+
+    <button class="btn btn-primary" style="width:100%" id="bottomPrintBtn">
+        Finish & Download / Print PDF
+    </button>
+</div>
+
+<!-- LIVE PREVIEW -->
+
+<div class="preview-column" id="previewColumn">
+    <div class="preview-top">
+        <h2>Live Preview</h2>
+        <span>A4 · Professional</span>
+    </div>
+
+    <div class="preview-shell">
+        <article class="resume" id="resume">
+
+            <div class="resume-header">
+                <div class="resume-name" id="pvName">YOUR NAME</div>
+                <div class="resume-title" id="pvTitle">Professional Title</div>
+                <div class="resume-contact" id="pvContact">
+                    Email · Phone · Location
+                </div>
+            </div>
+
+            <div id="pvSections"></div>
+
+        </article>
+    </div>
+</div>
+
+</div>
+
+<footer style="text-align:center;color:#8c9a92;font-size:12px;margin:35px 0">
+    Build your future with <strong style="color:#f4a261">ZAKU</strong>
+</footer>
+
+</div>
+
+<script>
+(() => {
+"use strict";
+
+const STORAGE_KEY = "zaku_professional_cv_v1";
+
+const state = {
+    experience: [],
+    education: [],
+    project: [],
+    certification: []
+};
+
+const fields = [
+    "fullName", "jobTitle", "email", "phone", "location",
+    "linkedin", "website", "summary", "skills", "languages", "additional"
+];
+
+const $ = id => document.getElementById(id);
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+function safeText(value) {
+    return escapeHTML(value.trim());
+}
+
+function makeId() {
+    return "entry_" + Math.random().toString(36).slice(2, 10);
+}
+
+const schemas = {
+    experience: {
+        title: "Work Experience",
+        fields: [
+            ["role", "Job Title", "e.g. Frontend Developer"],
+            ["company", "Company / Organization", "Organization name"],
+            ["location", "Location", "City, Country"],
+            ["date", "Dates", "Jan 2024 – Present"],
+            ["description", "Responsibilities & Achievements", "One achievement per line"]
+        ]
+    },
+    education: {
+        title: "Education",
+        fields: [
+            ["degree", "Degree / Qualification", "e.g. B.Sc. Industrial Physics"],
+            ["school", "Institution", "University or school"],
+            ["location", "Location", "City, Country"],
+            ["date", "Dates", "2022 – 2026"],
+            ["description", "Details", "Relevant coursework, honors, or achievements"]
+        ]
+    },
+    project: {
+        title: "Project",
+        fields: [
+            ["name", "Project Name", "Project title"],
+            ["role", "Your Role", "e.g. Project Lead"],
+            ["date", "Date", "2025"],
+            ["link", "Project Link", "Optional URL"],
+            ["description", "Project Description", "One contribution or result per line"]
+        ]
+    },
+    certification: {
+        title: "Certification",
+        fields: [
+            ["name", "Certification", "Certificate name"],
+            ["issuer", "Issuing Organization", "Organization"],
+            ["date", "Date", "2025"],
+            ["description", "Additional Details", "Optional details"]
+        ]
+    }
+};
+
+function addEntry(type, data = {}) {
+    const list = $(type + "List");
+    const id = data.id || makeId();
+
+    const entry = {
+        id,
+        ...Object.fromEntries(schemas[type].fields.map(f => [f[0], data[f[0]] || ""]))
+    };
+
+    state[type].push(entry);
+
+    const wrapper = document.createElement("div");
+    wrapper.className = "entry";
+    wrapper.dataset.id = id;
+
+    wrapper.innerHTML = `
+        <div class="entry-top">
+            <strong>${schemas[type].title} ${state[type].length}</strong>
+            <button type="button" class="remove-entry">Remove</button>
+        </div>
+        <div class="fields">
+            ${schemas[type].fields.map(field => {
+                const [key, label, placeholder] = field;
+                const isLong = key === "description";
+                return `
+                    <div class="field ${isLong ? "full" : ""}">
+                        <label>${label}</label>
+                        ${isLong
+                            ? `<textarea data-field="${key}" placeholder="${escapeHTML(placeholder)}">${escapeHTML(entry[key])}</textarea>`
+                            : `<input data-field="${key}" placeholder="${escapeHTML(placeholder)}" value="${escapeHTML(entry[key])}">`
+                        }
+                    </div>
+                `;
+            }).join("")}
+        </div>
+    `;
+
+    list.appendChild(wrapper);
+
+    wrapper.querySelectorAll("[data-field]").forEach(input => {
+        input.addEventListener("input", () => {
+            const item = state[type].find(x => x.id === id);
+            if (!item) return;
+            item[input.dataset.field] = input.value;
+            updatePreview();
+            saveDraft();
+        });
+    });
+
+    wrapper.querySelector(".remove-entry").addEventListener("click", () => {
+        state[type] = state[type].filter(x => x.id !== id);
+        wrapper.remove();
+        renumber(type);
+        updatePreview();
+        saveDraft();
+    });
+
+    renumber(type);
+    updatePreview();
+}
+
+function renumber(type) {
+    $(type + "List").querySelectorAll(".entry").forEach((el, index) => {
+        const strong = el.querySelector(".entry-top strong");
+        strong.textContent = schemas[type].title + " " + (index + 1);
+    });
+}
+
+document.querySelectorAll("[data-add]").forEach(button => {
+    button.addEventListener("click", () => addEntry(button.dataset.add));
+});
+
+function readFields() {
+    const result = {};
+    fields.forEach(id => result[id] = $(id).value.trim());
+    return result;
+}
+
+function lineList(value) {
+    return value.split(/\n/).map(x => x.trim()).filter(Boolean);
+}
+
+function section(title, content) {
+    if (!content || !content.trim()) return "";
+    return `
+        <section class="resume-section">
+            <h3>${escapeHTML(title)}</h3>
+            ${content}
+        </section>
+    `;
+}
+
+function itemHTML(title, subtitle, date, description, link) {
+    const lines = lineList(description);
+    const desc = lines.length
+        ? `<ul>${lines.map(line => `<li>${safeText(line.replace(/^[-•*]\s*/, ""))}</li>`).join("")}</ul>`
+        : "";
+
+    const linkHTML = link
+        ? `<div class="resume-item-sub">${safeText(link)}</div>`
+        : "";
+
+    return `
+        <div class="resume-item">
+            <div class="resume-item-head">
+                <div class="resume-item-title">${safeText(title || "Untitled")}</div>
+                <div class="resume-item-date">${safeText(date)}</div>
+            </div>
+            ${subtitle ? `<div class="resume-item-sub">${safeText(subtitle)}</div>` : ""}
+            ${linkHTML}
+            ${desc}
+        </div>
+    `;
+}
+
+function updatePreview() {
+    const f = readFields();
+
+    $("pvName").textContent = f.fullName || "YOUR NAME";
+    $("pvTitle").textContent = f.jobTitle || "Professional Title";
+
+    const contact = [
+        f.email,
+        f.phone,
+        f.location,
+        f.linkedin,
+        f.website
+    ].filter(Boolean);
+
+    $("pvContact").textContent = contact.join("  |  ") || "Email · Phone · Location";
+
+    let html = "";
+
+    html += section("Professional Summary",
+        f.summary ? `<p>${safeText(f.summary)}</p>` : ""
+    );
+
+    if (state.experience.length) {
+        const content = state.experience.map(x =>
+            itemHTML(x.role, [x.company, x.location].filter(Boolean).join(" · "), x.date, x.description)
+        ).join("");
+        html += section("Professional Experience", content);
+    }
+
+    if (state.education.length) {
+        const content = state.education.map(x =>
+            itemHTML(x.degree, [x.school, x.location].filter(Boolean).join(" · "), x.date, x.description)
+        ).join("");
+        html += section("Education", content);
+    }
+
+    const skills = f.skills.split(",").map(x => x.trim()).filter(Boolean);
+    if (skills.length) {
+        html += section("Core Skills",
+            `<div class="skills-list">${skills.map(s => `<span class="skill-chip">${safeText(s)}</span>`).join("")}</div>`
+        );
+    }
+
+    if (state.project.length) {
+        const content = state.project.map(x =>
+            itemHTML(x.name, x.role, x.date, x.description, x.link)
+        ).join("");
+        html += section("Projects", content);
+    }
+
+    if (state.certification.length) {
+        const content = state.certification.map(x =>
+            itemHTML(x.name, x.issuer, x.date, x.description)
+        ).join("");
+        html += section("Certifications", content);
+    }
+
+    html += section("Languages",
+        f.languages ? `<p>${safeText(f.languages)}</p>` : ""
+    );
+
+    html += section("Additional Information",
+        f.additional ? `<p>${safeText(f.additional)}</p>` : ""
+    );
+
+    $("pvSections").innerHTML = html ||
+        `<p class="empty-preview">Your CV sections will appear here as you fill them in.</p>`;
+}
+
+function saveDraft() {
+    try {
+        const data = {
+            fields: readFields(),
+            state
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        $("saveStatus").textContent = "✓ Your CV is saved locally in this browser.";
+    } catch {
+        $("saveStatus").textContent = "Autosave unavailable in this browser.";
+    }
+}
+
+function loadDraft() {
+    try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return false;
+
+        const data = JSON.parse(raw);
+        if (data.fields) {
+            fields.forEach(id => {
+                if (data.fields[id] !== undefined) $(id).value = data.fields[id];
+            });
+        }
+
+        if (data.state) {
+            Object.keys(state).forEach(type => {
+                state[type] = [];
+                $(type + "List").innerHTML = "";
+                (data.state[type] || []).forEach(entry => addEntry(type, entry));
+            });
+        }
+
+        updatePreview();
+        return true;
+    } catch {
+        return false;
+    }
+}
+
+fields.forEach(id => {
+    $(id).addEventListener("input", () => {
+        updatePreview();
+        saveDraft();
+    });
+});
+
+function printCV() {
+    const name = $("fullName").value.trim();
+
+    if (!name) {
+        alert("Please enter your full name before printing or saving your CV.");
+        $("fullName").focus();
+        return;
+    }
+
+    updatePreview();
+    window.print();
+}
+
+$("printBtn").addEventListener("click", printCV);
+$("bottomPrintBtn").addEventListener("click", printCV);
+
+$("previewBtn").addEventListener("click", () => {
+    $("previewColumn").scrollIntoView({ behavior: "smooth", block: "start" });
+});
+
+$("clearBtn").addEventListener("click", () => {
+    if (!confirm("Clear all your CV information? This will remove your saved draft from this browser.")) return;
+
+    fields.forEach(id => $(id).value = "");
+
+    Object.keys(state).forEach(type => {
+        state[type] = [];
+        $(type + "List").innerHTML = "";
+    });
+
+    localStorage.removeItem(STORAGE_KEY);
+    updatePreview();
+    $("saveStatus").textContent = "CV cleared.";
+});
+
+$("exampleBtn").addEventListener("click", () => {
+    if (!confirm("Load fictional example information? This will replace your current form content.")) return;
+
+    fields.forEach(id => $(id).value = "");
+
+    Object.keys(state).forEach(type => {
+        state[type] = [];
+        $(type + "List").innerHTML = "";
+    });
+
+    $("fullName").value = "Alex Morgan";
+    $("jobTitle").value = "Digital Project Coordinator";
+    $("email").value = "alex.morgan@example.com";
+    $("phone").value = "+234 800 000 0000";
+    $("location").value = "Lagos, Nigeria";
+    $("linkedin").value = "linkedin.com/in/alexmorgan";
+    $("website").value = "alexmorgan.example";
+    $("summary").value = "Organized and results-focused digital professional with experience coordinating web projects, supporting teams, and improving operational workflows. Skilled in communication, project planning, and practical problem solving. Committed to delivering quality work and continuously developing professional skills.";
+    $("skills").value = "Project Coordination, HTML, CSS, JavaScript, Communication, Research, Team Collaboration, Problem Solving";
+    $("languages").value = "English — Fluent";
+    $("additional").value = "Volunteer contributor to community digital literacy activities.";
+
+    addEntry("experience", {
+        role: "Digital Project Assistant",
+        company: "Example Creative Studio",
+        location: "Lagos",
+        date: "2024 – 2025",
+        description: "Coordinated project tasks and monitored delivery timelines.\nSupported website updates and quality checks.\nPrepared progress reports and communicated project updates."
+    });
+
+    addEntry("education", {
+        degree: "B.Sc. Information Technology",
+        school: "Example University",
+        location: "Nigeria",
+        date: "2021 – 2025",
+        description: "Relevant coursework: Web Development, Information Systems, Project Management."
+    });
+
+    addEntry("project", {
+        name: "Community Resource Website",
+        role: "Project Coordinator",
+        date: "2025",
+        link: "https://example.com",
+        description: "Organized project requirements and coordinated delivery.\nSupported content review and usability testing."
+    });
+
+    addEntry("certification", {
+        name: "Foundations of Project Management",
+        issuer: "Example Learning Institute",
+        date: "2024",
+        description: ""
+    });
+
+    updatePreview();
+    saveDraft();
+});
+
+const restored = loadDraft();
+
+if (!restored) {
+    updatePreview();
+    $("saveStatus").textContent = "Start filling in your details. Your CV will autosave locally.";
+}
+
+})();
+</script>
+</body>
+</html>
